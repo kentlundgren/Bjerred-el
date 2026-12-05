@@ -94,6 +94,7 @@ Kent ser månaden som två deluppgifter, och steg 0–2 nedan hör ihop så här
 | Del | När | Vad | Steg |
 |-----|-----|-----|------|
 | **A. Gissa** | De första dagarna i nästa månad (t.ex. 1–5 november), **innan fakturan** (kommer cirka den 10:e) | Månadens kWh är fastställd. M4b används för att förutsäga fakturans spotpris (och därmed allt elpris), och förutsägelsen **skrivs ned med datum innan fakturan öppnas** | 1 (kWh-facit) + **1b** (förutsägelsen) |
+| **Diagram och medlemstext** | Efter A och efter B | Diagram 1 och delningsbilden uppdateras och kontrolleras, och Kent får tre textförslag till medlemmarna | **2l**, **2n** och **2m** |
 | **B. Facit och analys** | Cirka den 10:e, när fakturan kommit | Fakturan läses och läggs in överallt. Sedan analyseras hur väl M4b gissade, och det beskrivs på Spotpris | 2a–2h, framför allt 2c och **2i** (analysen), samt **2j** (mail till ekonomiansvarig) |
 
 Steg 0 (Kents egen kWh-prognos före månadsskiftet, cirka den 27:e) är ett tredje, tidigare tillfälle och en annan sak:
@@ -315,6 +316,43 @@ Den kan hämtas igen via knappen "Månadens flash" i menyn, där också tidigare
 5. Testa på lokal server med `?flash=1` (tvingar fram rutan) och rensa `localStorage` (`bjerredFlashSett`, `bjerredFlashOppnad`)
    efteråt. Stoppa servern.
 
+#### 2l. Diagram 1 på Spotpris (görs två gånger per månad: efter Del A och efter Del B)
+[Diagram 1](https://kentlundgren.github.io/Bjerred-el/Spotpris/spotpris.html#Diagram1) skickas till medlemmar och ska kunna läsas utan förklaring.
+Det ritas ur `data/gissningar_data.js`, så det uppdateras med `python bygg_gissningar_data.py` (från `Spotpris/`):
+- **Efter Del A (steg 1b):** den nya månaden syns som gissning på orange bakgrund ("Bara gissning").
+- **Efter Del B (steg 2i):** månaden får fakturans heldragna linjer (spotpris och allt elpris) och flyttas till det grå fältet. Den streckade gissningen ligger kvar för jämförelse.
+
+Kontrollera sedan, helst i webbläsare:
+1. Orange bakgrund täcker bara månader utan faktura.
+2. De heldragna linjerna når sista månaden med faktura, och värdena stämmer med `data/utfall_ÅÅÅÅ-MM.md`.
+3. Bildtexten nämner rätt månader. Meningen om gissningarna skrivs av `spotpris.js`; resten står i `spotpris.html`, där påslaget och
+   uppgiften om blindprovet kontrolleras för hand (ändras påslaget igen måste texten ändras).
+4. Har sidans text eller kod ändrats: höj `VERSION` och `VERSIONSDATUM` i `spotpris.js`.
+5. Efter Kents push: den publicerade sidan visar rätt version (ladda om med Ctrl+F5) innan länken skickas.
+
+Säg vad som är testat och hur. Ett test av koden är inte samma sak som att ha sett diagrammet.
+
+#### 2n. Delningsbilden för Spotpris (og-bilden; efter 2l, före 2m)
+Bilden och texten som visas när länken till Spotpris delas. Görs **både efter Del A och efter Del B**, direkt efter `bygg_gissningar_data.py`:
+1. `python bygg_og_bild_spotpris.py` (från `Spotpris/`). Skriptet ritar `og-spotpris.jpg` och skriver `og:`- och `twitter:`-taggarna i `spotpris.html`.
+   Redigera inte de taggarna för hand.
+2. Öppna `og-spotpris.jpg` och titta: rätt två månader, "faktura" respektive "gissning", värdena lika med diagrammets, ingen text som krockar.
+3. Höj `VERSION`/`VERSIONSDATUM` i `spotpris.js` (sidan har ändrats).
+4. Efter Kents push: en delningstjänst kan visa en sparad förhandsvisning. Bildadressen byts av sig själv (`?v=ÅÅÅÅ-MM`, med `-faktura` när fakturan finns),
+   men ett redan skickat inlägg ändras normalt inte. Klistra in länken på nytt, eller hämta om den i LinkedIn Post Inspector.
+
+#### 2m. Förslag på text till medlemmarna om månadens elpris
+Ge Kent **tre förslag** när diagrammet (2l) och delningsbilden (2n) är kontrollerade. Kent väljer och skickar själv.
+1. **Länkar i varje förslag:** Diagram 1 och en extern sida om månadens elpriser i SE4. Sök upp en ny varje månad (till exempel ett elbolag i SE4 eller
+   en branschnyhet), läs den i originaltexten, kontrollera länken och säg vem avsändaren är. Ange gärna en reservkälla.
+2. **Tre olika upplägg:** (a) kort: vad som hände och två länkar, (b) med orsakerna enligt källan, (c) vad det betyder för badet (kWh och fakturabelopp mot föregående månad).
+3. **Siffror:** läs dem ur filerna och källan. Säg om beloppet är fakturans eller en gissning. Håll isär månadens enkla spotprissnitt (det källorna brukar ange)
+   och badets förbrukningsvägda pris. Beloppet gäller hela fakturan (bad och restaurang).
+4. **Språk och innehåll:** enkel svenska, Kent som avsändare, inga personnamn utöver hans, inget Eneas-pris i texten, inga orsaker utan källa.
+5. **Efter förslagen:** rekommendera ett, och påpeka sådant i diagrammet eller siffrorna som kan missförstås.
+
+Före fakturan går det att skicka med gissningen, om texten säger att den är en gissning.
+
 ### Steg 3 – Avslut varje månad
 1. Verifiera alla berörda sidor på en lokal server (Spotpris, intern debitering, `index.html`).
 2. Stoppa servern. Ta bort `__pycache__`.
@@ -425,6 +463,12 @@ och hanteras i `kraftringen.json` (Spotpris) och `STANDARD` (intern debitering).
   Skriptet räknar inte med månadsavgiften 47,20 kr (cirka 59 kr inkl moms), vilket gav −58 kr i oktober. Spotpris tabell 3 har en novemberrad (v2.1).
 - **Kvar för november (cirka 10 december):** läs fakturan extra noga (avtalsraderna och alla priser mot oktober), steg 2a–2k, Del B (`forutsag_manad.py 2026-11 --facit ...`),
   `bygg_gissningar_data.py`, och justera kWh om fakturan avviker från uppskattningen.
+
+### Diagram 1 och medlemstext, november 2026 (före fakturan, 2026-12-05)
+- **2l:** Diagram 1 visar oktobers faktura och novembers gissning; orange bakgrund bara för november (Spotpris v2.3). Testat i Node, inte sett i webbläsare av Claude.
+- **2m:** tre textförslag givna med länk till Diagram 1 och Falkenberg Energis artikel om novemberpriserna. Om och vad Kent skickat är inte noterat.
+- **2n:** delningsbilden visar november (gissning) mot oktober (faktura), og-taggarna skrivna av skriptet (Spotpris v2.4). Bilden är tittad på; förhandsvisningen i delningstjänst är inte testad.
+- **Kvar efter fakturan:** 2l och 2n en gång till, och 2m om Kent vill ha en ny text.
 
 ## Ännu inte gjort / öppna beslut
 
