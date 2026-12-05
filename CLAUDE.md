@@ -3,6 +3,27 @@
 Den här filen ger kontext och riktlinjer för AI-assistenter som arbetar med projektet
 "Elenergiförbrukning – Bjerreds Saltsjöbad".
 
+## Molnsession eller lokal session: säg till först (Kent, 2026-12-05)
+
+Kent är van vid att Claude Code arbetar direkt i mappen `Bjerred-el` på hans dator (Windows, `D:\VåraFiler_primära_på_SSD\Kent_dokument\Data\HTML\kentlundgren_se\program\Bjerred\El`),
+och att han sedan själv committar och pushar i Cursor. En **molnsession** fungerar annorlunda, och det ska aldrig komma som en överraskning.
+
+**Gör i sessionens första svar, innan något annat arbete (och inte i varje meddelande):**
+1. **Avgör var sessionen körs** med ett kommando, gissa inte: `echo "$CLAUDE_CODE_REMOTE"`. Svaret `true` betyder molnsession. Tom rad betyder att sessionen körs lokalt.
+   Sökvägar som börjar med `/home/user/` och en gren som heter `claude/…` pekar också på molnet.
+2. **Är det en molnsession, säg det tydligt och kort till Kent**, på svenska:
+   - Att sessionen körs i molnet och **inte** ser hans lokala mapp. Claude arbetar i en egen kopia, klonad från GitHub.
+   - Att ändringar hamnar på en egen gren (`claude/…`), att Kent skapar en pull request (PR) på GitHub, granskar och mergar, och sedan kör `git pull` i Cursor.
+   - Att lokala filer inte är tillgängliga (till exempel skillen `bjerred-ekonommail` och filer som inte ligger på GitHub), och att nätverket är begränsat till tillåtna webbadresser.
+   - **Fördelarna**: sessionen fortsätter när datorn är avstängd, flera uppgifter kan köra parallellt, allt körs isolerat (inte på hans dator), PR:en är ett granskningssteg före `main`, och starten är ren från GitHub.
+   - Att han kan välja lokal session i stället (starta Claude Code i Cursor i mappen) om han vill jobba som förut, utan grenar.
+   - Länk till förklaringen: https://kentlundgren.github.io/Bjerred-el/Arbetssatt/molnsession_pr.html (källa i `Arbetssatt/README.md`).
+3. **Är det en lokal session**, behövs ingen varning. Arbeta direkt i mappen och lämna commit och push till Kent.
+4. **Fråga om arbetssätt innan arbetet startar** om uppgiften beror på något som bara finns lokalt (Excel-underlag, lokala skills, mejlutkast). Då är lokal session det rätta valet.
+
+Den här regeln gäller i just det här repot. Vill Kent ha samma påminnelse i alla projekt hör den hemma i hans personliga `CLAUDE.md` eller i skillen `kent-meta-regler`
+(regel 5, mappkontroll vid sessionsstart). Dessa ligger utanför repot och ändras inte härifrån utan Kents godkännande.
+
 ## Vad projektet är
 
 Ett HTML/CSS/JavaScript-projekt (inga ramverk, ingen byggprocess) som visualiserar
@@ -25,6 +46,7 @@ Alla filer är fristående – öppnas direkt i webbläsaren.
 | `prognoser.md` | **Backup och referens** – logg över prognoser, utfall och avvikelser. |
 | `images/elforbrukning-og.png` / `bygg_og_bild.py` | Delningsbilden (1200×630) som visas när `index.html` delas i sociala medier (`og:`/`twitter:`-taggar i `<head>`). Bilden har inga månadssiffror och behöver inte göras om varje månad. |
 | `manadens_flash_data.js` | Månadens flash: nyheterna (nyast först). Ett nytt inlägg per månad, se steg 2k i skillen `bjerred-manadsrutin`. |
+| `Arbetssatt/` | Förklaring av molnsession + pull request mot lokal mapp (`molnsession_pr.html/.css/.js`, `README.md`), med skärmbilder ur `Bilder/`. Live: https://kentlundgren.github.io/Bjerred-el/Arbetssatt/molnsession_pr.html |
 | `manadens_flash.js` / `manadens_flash.css` | Logik och stil för flashen (ruta i hörnet ~8 s, menyknapp, arkiv). `?flash=1` visar rutan igen. `index.html#flash` öppnar fönstret direkt (länk att skicka vidare). |
 
 ## Prognosuppföljning

@@ -65,6 +65,18 @@ Därefter: granska *Files changed*, kontrollera *No conflicts with base branch*,
 3. Klicka **Delete branch** direkt efter mergen. Då finns bara `main` kvar på GitHub.
 4. I Cursor: `git switch main`, `git pull`, `git fetch --prune`, `git branch -a`, `git status`.
 
+## Fördelar och begränsningar med molnet
+
+**Fördelar:** sessionen fortsätter när du stänger datorn och kan följas från telefon eller webb; flera uppgifter kan köra parallellt; allt körs i en isolerad dator
+(inte på din); granskningssteget (PR) ger ett säkerhetsnät före `main`; sessionen startar rent från GitHub; ingen extra avgift för den virtuella datorn.
+
+**Begränsningar:** sessionen ser inte dina lokala filer (till exempel den lokala skillen `bjerred-ekonommail`); nätverket är begränsat till tillåtna webbadresser;
+extra steg (gren, PR, merge, `git pull`); funktionen att låta en molnsession använda en mapp på din dator gäller enligt dokumentationen Mac och Linux, inte Windows.
+
+Detaljer och en tabell över vad du bör välja när finns på förklaringssidan: [Fördelar och begränsningar](https://kentlundgren.github.io/Bjerred-el/Arbetssatt/molnsession_pr.html#fordelar).
+
+**Så vet du att du är i molnet:** Claude säger till i första svaret (regel i `CLAUDE.md`), sökvägarna börjar med `/home/user/` i stället för `D:\`, och ändringarna syns inte i Cursor förrän du kör `git pull`.
+
 ## Varför jobbade Claude inte i den lokala mappen?
 
 Sessionen startades som en **molnsession**. Den körs hos Anthropic och kan inte se din dator, så den klonade repot från GitHub och arbetade på en gren.
@@ -72,7 +84,7 @@ Vill du jobba som förut, direkt i den lokala mappen och utan extra grenar, star
 körs på din dator). Då ändras filerna i mappen och du committar och pushar själv. Se avsnittet på förklaringssidan:
 [Varför jobbade Claude inte i din lokala mapp](https://kentlundgren.github.io/Bjerred-el/Arbetssatt/molnsession_pr.html#lokalt).
 
-## De sex bilderna (2026-12-05)
+## De fjorton bilderna (2026-12-05)
 
 | Bild | Visar |
 |------|-------|
@@ -82,6 +94,14 @@ körs på din dator). Då ändras filerna i mappen och du committar och pushar s
 | [bild 04](https://github.com/kentlundgren/Bjerred-el/blob/main/Bilder/Claude_skapar_underlag_for_PR_261205_bild_04.jpg) | Repots förstasida efter merge, med mapparna som ändrats |
 | [bild 05](https://github.com/kentlundgren/Bjerred-el/blob/main/Bilder/Claude_skapar_underlag_for_PR_261205_bild_05.jpg) | Elöversikten med november 2026 som ny punkt i diagrammen |
 | [bild 06](https://github.com/kentlundgren/Bjerred-el/blob/main/Bilder/Claude_skapar_underlag_for_PR_261205_bild_06_branches.jpg) | Sidan Branches, med Kents frågor om vilken gren som kan raderas |
+| [bild 07](https://github.com/kentlundgren/Bjerred-el/blob/main/Bilder/Claude_skapar_underlag_for_PR_261205_bild_07_branches.jpg) | Samma Branches-bild som bild 06 (visas inte två gånger på förklaringssidan) |
+| [bild 08](https://github.com/kentlundgren/Bjerred-el/blob/main/Bilder/Claude_skapar_underlag_for_PR_261205_bild_08_contribute.jpg) | Grenens sida: "4 commits ahead of main" och knappen *Contribute* |
+| [bild 09](https://github.com/kentlundgren/Bjerred-el/blob/main/Bilder/Claude_skapar_underlag_for_PR_261205_bild_09_create_PR.jpg) | *Open a pull request*: base `main`, "Able to merge", knappen *Create pull request* |
+| [bild 10](https://github.com/kentlundgren/Bjerred-el/blob/main/Bilder/Claude_skapar_underlag_for_PR_261205_bild_10_merge_PR.jpg) | PR #3 öppen, "No conflicts with base branch", knappen *Merge pull request* |
+| [bild 11](https://github.com/kentlundgren/Bjerred-el/blob/main/Bilder/Claude_skapar_underlag_for_PR_261205_bild_11_confirm_PR.jpg) | *Confirm merge* |
+| [bild 12](https://github.com/kentlundgren/Bjerred-el/blob/main/Bilder/Claude_skapar_underlag_for_PR_261205_bild_12_delete_branch.jpg) | PR #3 mergad, knappen *Delete branch* |
+| [bild 13](https://github.com/kentlundgren/Bjerred-el/blob/main/Bilder/Claude_skapar_underlag_for_PR_261205_bild_13_bara_main_kvar.jpg) | Sidan Branches: bara `main` kvar |
+| [bild 14](https://github.com/kentlundgren/Bjerred-el/blob/main/Bilder/Claude_skapar_underlag_for_PR_261205_bild_14_Cursor.jpg) | Cursors källkontroll: 5↓ 1↑ och sju ocommittade bilder |
 
 ## Filer
 
@@ -89,7 +109,7 @@ körs på din dator). Då ändras filerna i mappen och du committar och pushar s
 |-----|----------|
 | [`molnsession_pr.html`](https://github.com/kentlundgren/Bjerred-el/blob/main/Arbetssatt/molnsession_pr.html) | Förklaringssidan. |
 | [`molnsession_pr.css`](https://github.com/kentlundgren/Bjerred-el/blob/main/Arbetssatt/molnsession_pr.css) | Stil. |
-| [`molnsession_pr.js`](https://github.com/kentlundgren/Bjerred-el/blob/main/Arbetssatt/molnsession_pr.js) | Version och datum i sidfoten, kopieringsknapparna. Version 1.3. |
+| [`molnsession_pr.js`](https://github.com/kentlundgren/Bjerred-el/blob/main/Arbetssatt/molnsession_pr.js) | Version och datum i sidfoten, kopieringsknapparna. Version 1.4. |
 
 ## Källor
 

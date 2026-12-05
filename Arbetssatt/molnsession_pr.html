@@ -210,6 +210,52 @@ git push</code></pre>
         </figure>
     </section>
 
+    <!-- ===================== PR #3 SOM KENT GJORDE SJÄLV: BILD 08-14 ===================== -->
+    <section id="pr3">
+        <h2>Så gjorde du PR #3 själv, steg för steg (bilder 08–14)</h2>
+        <p>Det här är hela flödet för den andra PR:en, med dina egna skärmbilder. Gör likadant nästa gång.
+        (Bild 07 är samma Branches-bild som bild 6 och visas därför inte en gång till.)</p>
+
+        <figure>
+            <img src="../Bilder/Claude_skapar_underlag_for_PR_261205_bild_08_contribute.jpg" alt="Grenens sida på GitHub: texten 'This branch is 4 commits ahead of main' och knappen Contribute, båda markerade med gröna pilar.">
+            <figcaption><strong>Bild 8. Börja på grenens sida.</strong> Där står "This branch is <em>4 commits ahead</em> of <code>main</code>": grenen har fyra commits som <code>main</code> saknar.
+            Klicka på <strong>Contribute</strong> och välj <strong>Open pull request</strong>.</figcaption>
+        </figure>
+
+        <figure>
+            <img src="../Bilder/Claude_skapar_underlag_for_PR_261205_bild_09_create_PR.jpg" alt="Sidan Open a pull request med base main, compare claude/determined-ramanujan, texten 'Able to merge' och knappen Create pull request markerad med en grön pil.">
+            <figcaption><strong>Bild 9. Skapa pull requesten.</strong> Kontrollera överst att <em>base</em> är <code>main</code> och att det står <em>Able to merge</em> (inga konflikter).
+            Titeln fylls i av GitHub från grennamnet, och beskrivningen får vara tom. Klicka <strong>Create pull request</strong>.</figcaption>
+        </figure>
+
+        <figure>
+            <img src="../Bilder/Claude_skapar_underlag_for_PR_261205_bild_10_merge_PR.jpg" alt="PR nummer 3 är öppen med fyra commits och fyra ändrade filer. Rutan 'No conflicts with base branch' och knappen Merge pull request är markerade med gröna pilar.">
+            <figcaption><strong>Bild 10. PR #3 finns men är inte mergad.</strong> Statusen är <em>Open</em>, med fyra commits och fyra ändrade filer. Rutan <em>No conflicts with base branch</em> betyder att merge kan göras
+            automatiskt. Klicka <strong>Merge pull request</strong>.</figcaption>
+        </figure>
+
+        <figure>
+            <img src="../Bilder/Claude_skapar_underlag_for_PR_261205_bild_11_confirm_PR.jpg" alt="Bekräftelseruta med commit-meddelandet Merge pull request #3 och knappen Confirm merge markerad med en grön pil.">
+            <figcaption><strong>Bild 11. Bekräfta.</strong> Klicka <strong>Confirm merge</strong>. Nu tas ändringarna in i <code>main</code>.</figcaption>
+        </figure>
+
+        <figure>
+            <img src="../Bilder/Claude_skapar_underlag_for_PR_261205_bild_12_delete_branch.jpg" alt="PR nummer 3 har statusen Merged. Rutan 'Pull request successfully merged and closed' har knappen Delete branch markerad med en grön pil.">
+            <figcaption><strong>Bild 12. Mergad, städa.</strong> Statusen är lila <em>Merged</em>. GitHub skriver att grenen "can be safely deleted". Klicka <strong>Delete branch</strong>.</figcaption>
+        </figure>
+
+        <figure>
+            <img src="../Bilder/Claude_skapar_underlag_for_PR_261205_bild_13_bara_main_kvar.jpg" alt="Sidan Branches visar bara en gren, main, markerad med en grön pil och texten 'bara en gren, branch, kvar - och det är main'.">
+            <figcaption><strong>Bild 13. Bara <code>main</code> kvar.</strong> Efter raderingen finns bara standardgrenen kvar på GitHub.</figcaption>
+        </figure>
+
+        <figure>
+            <img src="../Bilder/Claude_skapar_underlag_for_PR_261205_bild_14_Cursor.jpg" alt="Källkontrollen i Cursor: sju nya bilder under Changes, en graf med merge-commits och statusraden main med 5 att hämta och 1 att pusha.">
+            <figcaption><strong>Bild 14. Samma läge i Cursor.</strong> Statusraden visar <em>5↓ 1↑</em>: fem commits att hämta från GitHub (<code>git pull</code>) och en lokal commit att pusha.
+            De sju nya bilderna under <em>Changes</em> är ännu inte committade. Gör <code>git pull</code> först, sedan commit och push.</figcaption>
+        </figure>
+    </section>
+
     <!-- ===================== EFTER MERGE: ÄR DATORN I FAS? ===================== -->
     <section id="i-fas">
         <h2>Efter merge: är min lokala mapp i fas med GitHub?</h2>
@@ -333,6 +379,52 @@ git fetch --prune</code></pre>
         </ol>
         <p>Båda arbetssätten ger samma resultat i <code>main</code>. Skillnaden är <em>var</em> ändringarna uppstår och <em>vem</em> som för över dem till GitHub.
         Rutinen i <code>bjerred-manadsrutin</code> är densamma. Använd molnsession när datorn inte är på eller när du vill ha ett granskningssteg (PR); använd lokal mapp när du vill se allt i Cursor direkt.</p>
+    </section>
+
+    <!-- ===================== FÖRDELAR MED MOLNET + SÅ VET DU ATT DU ÄR I MOLNET ===================== -->
+    <section id="fordelar">
+        <h2>Fördelar och begränsningar med att arbeta i molnet</h2>
+
+        <h3>Fördelar</h3>
+        <ul>
+            <li><strong>Sessionen fortsätter när du stänger datorn.</strong> Den körs hos Anthropic, och du kan följa eller styra den från vilken enhet som helst (webben, telefonen, appen).</li>
+            <li><strong>Flera uppgifter samtidigt.</strong> Varje molnsession är oberoende, så du kan starta flera parallella uppgifter.</li>
+            <li><strong>Isolerad miljö.</strong> Kommandon och filändringar sker i en avskild virtuell dator, inte på din dator. Det som går fel stannar där.</li>
+            <li><strong>Granskningssteget.</strong> Allt hamnar på en gren och blir en PR som du läser och godkänner innan <code>main</code> ändras. Det är ett extra säkerhetsnät, särskilt för sidor som hela föreningen ser.</li>
+            <li><strong>Ren start varje gång.</strong> Sessionen klonar repot från GitHub, så den bygger på det som faktiskt finns på GitHub och inte på halvfärdiga lokala ändringar.</li>
+            <li><strong>Ingen extra avgift för den virtuella datorn.</strong> Den räknas mot din vanliga användning.</li>
+        </ul>
+
+        <h3>Begränsningar (så märkte du dem i dag)</h3>
+        <ul>
+            <li><strong>Sessionen ser inte dina lokala filer.</strong> Allt som inte ligger på GitHub finns inte för den. Exempel: skillen <code>bjerred-ekonommail</code> ligger bara på din dator och kan inte användas i en molnsession.</li>
+            <li><strong>Nätverket är begränsat.</strong> Molnet får bara nå tillåtna webbadresser. I dag fick <code>www.elprisetjustnu.se</code>, <code>docs.github.com</code> och <code>kentlundgren.github.io</code> läggas till i miljön <code>bjerred-el</code>.</li>
+            <li><strong>Extra steg:</strong> gren, PR, merge och <code>git pull</code> hos dig.</li>
+            <li><strong>Mapp på din dator från molnet:</strong> det finns en funktion som låter en molnsession använda en mapp på din dator via Claude Desktop, men enligt dokumentationen gäller den
+                Mac och Linux. Du har Windows, så räkna inte med den.</li>
+        </ul>
+
+        <h3>Vilket ska du välja?</h3>
+        <table>
+            <thead><tr><th>Situation</th><th>Välj</th></tr></thead>
+            <tbody>
+                <tr><td>Månadsrutinen med mejl, lokala skills, Excel och filer som bara finns på din dator</td><td>Lokal session i Cursor</td></tr>
+                <tr><td>Du vill se och styra allt direkt i Cursor och slippa grenar</td><td>Lokal session i Cursor</td></tr>
+                <tr><td>Längre uppgifter när du inte sitter vid datorn, eller flera saker parallellt</td><td>Molnsession</td></tr>
+                <tr><td>Du vill ha ett granskningssteg (PR) före <code>main</code></td><td>Molnsession</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="ar-jag-i-molnet">
+        <h2>Så vet du att Claude arbetar i molnet</h2>
+        <p>Claude ska själv säga till i första svaret i en ny session (regeln står i <code>CLAUDE.md</code> i repot). Du kan också se det på tre tecken:</p>
+        <ul>
+            <li>Claude skriver att sessionen körs i en <em>molncontainer</em> eller på en <em>gren</em> som <code>claude/…</code>.</li>
+            <li>Filsökvägarna börjar med <code>/home/user/…</code> (Linux) i stället för <code>D:\VåraFiler_primära_på_SSD\…</code>.</li>
+            <li>Ändringarna syns inte i Cursor förrän du har kört <code>git pull</code>.</li>
+        </ul>
+        <p>Claude kontrollerar det med kommandot <code>echo "$CLAUDE_CODE_REMOTE"</code>. Svaret <code>true</code> betyder molnsession.</p>
     </section>
 
     <!-- ===================== 5. CHECKLISTA ===================== -->

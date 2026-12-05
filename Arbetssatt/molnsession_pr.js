@@ -7,13 +7,14 @@
 // UPPDATERING 2026-12-05: Version 1.1. Fem skärmbilder från PR #2, avsnittet "Efter merge", länk till index.html och rättad formulering om PR-underlaget.
 // UPPDATERING 2026-12-05: Version 1.2. Avsnitt om grenar (Branches-sidan) och om att jobba i den lokala mappen, samt källa om Remote Control.
 // UPPDATERING 2026-12-05: Version 1.3. Bild 6 (Branches-sidan), avsnittet "Hittar du inte knappen", steg för steg för att städa grenar och återvända till main.
+// UPPDATERING 2026-12-05: Version 1.4. Bild 8–14 (PR #3 steg för steg), avsnitt om fördelar/begränsningar med molnet och hur man känner igen en molnsession.
 // Ingen ES2023+ används.
 
 (function () {
     'use strict';
 
     // Version och datum. Höjs varje gång sidan ändras.
-    var VERSION = '1.3';
+    var VERSION = '1.4';
     var VERSIONSDATUM = '2026-12-05';
 
     // 1) Versionsraden i sidfoten.
