@@ -341,6 +341,28 @@ Bilden och texten som visas när länken till Spotpris delas. Görs **både efte
 4. Efter Kents push: en delningstjänst kan visa en sparad förhandsvisning. Bildadressen byts av sig själv (`?v=ÅÅÅÅ-MM`, med `-faktura` när fakturan finns),
    men ett redan skickat inlägg ändras normalt inte. Klistra in länken på nytt, eller hämta om den i LinkedIn Post Inspector.
 
+#### 2o. Generell regel: allt som nämner månad eller period uppdateras (varje gång en månad läggs in)
+En ny månad är inte klar förrän rubriker, titlar, beskrivningar och länktexter stämmer med datan. Det gäller både efter Del A och efter Del B.
+
+| Var | Hur det uppdateras |
+|-----|--------------------|
+| Spotpris: rubrik, `meta description`, filhuvud och rubriken i `Spotpris/README.md` (period t.o.m. senaste månaden, även gissad) | Av `bygg_og_bild_spotpris.py` (2n) |
+| Spotpris: delningsbild och `og:`/`twitter:`-taggar | Av samma skript |
+| Spotpris: Diagram 1 och dess bildtext | 2l |
+| Spotpris: källan "E-faktura …, januari–[månad]" och fakturalänken (bara månader med faktura) | För hand, 2g |
+| Intern debitering: perioder i källor, teknikruta och `intern_underlag.js` | För hand, 2d och 2e |
+| Eneas jämförelsesida: tabell 1 (forts.), rubrik och källor för månader efter juni | För hand, 2f |
+| `data.md`: raden "Dataperiod" | För hand, 2b / `bjerred-manadsdata` |
+| Länktexter på Eneas-sidorna till `spotpris.html#Oktober` ("oktober i korthet", i `dokument.json` och sidorna) | Läs igenom; fråga Kent om de ska ändras |
+
+**Sök alltid efter rester** innan månaden kallas klar, med föregående månads namn:
+`git grep -niE "januari.{1,3}oktober|oktober i korthet|mot september"` (byt månader efter behov). Avgör för varje träff om den ska ändras:
+perioder som bygger på fakturor ska inte nämna en månad utan faktura, och historiska perioder (till exempel januari–juni för anpassningen
+och Eneas-jämförelsen) ändras inte.
+
+**Länk till ett avsnitt:** ett tillägg i adressen skrivs **före** ankaret: `spotpris.html?v=2026-11#Diagram1`. Länken utan tillägg
+(`spotpris.html#Diagram1`) räcker normalt.
+
 #### 2m. Förslag på text till medlemmarna om månadens elpris
 Ge Kent **tre förslag** när diagrammet (2l) och delningsbilden (2n) är kontrollerade. Kent väljer och skickar själv.
 1. **Länkar i varje förslag:** Diagram 1 och en extern sida om månadens elpriser i SE4. Sök upp en ny varje månad (till exempel ett elbolag i SE4 eller
@@ -468,7 +490,8 @@ och hanteras i `kraftringen.json` (Spotpris) och `STANDARD` (intern debitering).
 - **2l:** Diagram 1 visar oktobers faktura och novembers gissning; orange bakgrund bara för november (Spotpris v2.3). Testat i Node, inte sett i webbläsare av Claude.
 - **2m:** tre textförslag givna med länk till Diagram 1 och Falkenberg Energis artikel om novemberpriserna. Om och vad Kent skickat är inte noterat.
 - **2n:** delningsbilden visar november (gissning) mot oktober (faktura), og-taggarna skrivna av skriptet (Spotpris v2.4). Bilden är tittad på; förhandsvisningen i delningstjänst är inte testad.
-- **Kvar efter fakturan:** 2l och 2n en gång till, och 2m om Kent vill ha en ny text.
+- **2o:** Spotpris-rubrikerna går t.o.m. november (v2.5). Ankaret i adressen är testat som textlogik, inte i webbläsare. Länktexterna "oktober i korthet" på Eneas-sidorna är inte ändrade.
+- **Kvar efter fakturan:** 2l, 2n och 2o en gång till, och 2m om Kent vill ha en ny text.
 
 ## Ännu inte gjort / öppna beslut
 

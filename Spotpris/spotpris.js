@@ -34,7 +34,8 @@
   // UPPDATERING 2026-12-05: Version 2.2. Diagram 1: oktobers faktura i diagrammet, bildtexten nämner oktober och november.
   // UPPDATERING 2026-12-05: Version 2.3. Diagram 1: orange bakgrund bara för månader utan faktura; oktober ligger i det grå fältet.
   // UPPDATERING 2026-12-05: Version 2.4. Ny delningsbild (november mot oktober); bygg_og_bild_spotpris.py skriver även og-taggarna.
-  var VERSION = '2.4';
+  // UPPDATERING 2026-12-05: Version 2.5. Rubriken januari–november; ankaret fungerar även med tillägg efter det.
+  var VERSION = '2.5';
   var VERSIONSDATUM = '2026-12-05';
   var LAGRING = 'spotpris_v1';                    // egen lagringsnyckel för Eneas pris (bara i den här webbläsaren)
   var LAGRING_JAMFORELSE = 'enea_jamforelse_v1';  // jämförelsesidans nyckel; läses (aldrig skrivs) om fältet här är tomt
@@ -1040,5 +1041,15 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { ov.classList.remove('show'); } });
   }
 
+  // UPPDATERING 2026-12-05: gå till avsnittet i adressen även om något står efter ankaret (t.ex. #Diagram1?v=2026-11),
+  // och först när tabeller och diagram är ritade, så att sidan inte förskjuts efter hoppet.
+  function tillAnkare() {
+    var id = window.location.hash.slice(1).split(/[?&]/)[0], mal = id ? document.getElementById(id) : null;
+    if (mal) { mal.scrollIntoView(); }
+  }
+
   start();
+  tillAnkare();
+  window.addEventListener('load', tillAnkare);
+  window.addEventListener('hashchange', tillAnkare);
 })();

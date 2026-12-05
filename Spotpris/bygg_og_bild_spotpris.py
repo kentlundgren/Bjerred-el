@@ -3,7 +3,8 @@
 bygg_og_bild_spotpris.py (version 1.1, SKAPAD 2026-11-06, UPPDATERAD 2026-12-05)
 
 Bygger delningsbilden og-spotpris.jpg (1200 x 630 px) som visas när spotpris.html delas (Open Graph), och skriver
-motsvarande og- och twitter-taggar i spotpris.html.
+motsvarande og- och twitter-taggar i spotpris.html, samt periodens slutmånad i sidans rubrik, beskrivning
+och filhuvud och i rubriken i README.md.
 
 Bilden visar allt elpris för den senaste månaden i data/gissningar_data.js mot månaden före. Har en månad faktura
 (facit) visas fakturans värden, annars den frusna gissningen (M4b ver. 1) med streckad orange ram.
@@ -79,6 +80,12 @@ def las_data():
     return manadsvarde(fd.year, fd.month, g), manadsvarde(ar, mn, g)
 
 
+def periodtext(nyckel):
+    """'januari–november 2026', eller 'januari 2026–januari 2027' när året har bytts."""
+    ar, mn = int(nyckel[:4]), int(nyckel[5:7])
+    return f"januari–{MAN[mn].lower()} 2026" if ar == 2026 else f"januari 2026–{MAN[mn].lower()} {ar}"
+
+
 def skriv_taggar(fore, ny, alt):
     """Skriver rubrik, beskrivning, alt-text och bildadress i spotpris.html, så att de stämmer med bilden."""
     fil = HERE / "spotpris.html"
@@ -94,7 +101,18 @@ def skriv_taggar(fore, ny, alt):
                         ('property="og:image:alt"', alt)):
         t, n = re.subn(f'(<meta {attr} content=")[^"]*(")', lambda m_: m_.group(1) + varde + m_.group(2), t)
         assert n == 1, attr
+    # Rubrik och sidbeskrivning: perioden går från januari 2026 till senaste månaden i gissningar_data.js
+    period = periodtext(ny["nyckel"])
+    for monster in (r'(<h1 id="Start">Spotpris månad för månad, )[^<]*(</h1>)',
+                    r'(<meta name="description" content="Spotpris för elområde SE4 månad för månad, )[^,]*(,)',
+                    r'(Spotpris månad för månad \(elområde SE4\), )[^,]*(,)'):
+        t, n = re.subn(monster, lambda m_: m_.group(1) + period + m_.group(2), t)
+        assert n == 1, monster
     fil.write_bytes(t.encode("utf-8"))
+    readme = HERE / "README.md"
+    r, n = re.subn(r'\A(# Spotpris månad för månad, ).*?(?=\r?$)', lambda m_: m_.group(1) + period, readme.read_bytes().decode("utf-8"), flags=re.M)
+    assert n == 1, "README-rubriken"
+    readme.write_bytes(r.encode("utf-8"))
 
 
 def stapel(d, x0, bredd, botten, skala, spot, pas, streckad):
