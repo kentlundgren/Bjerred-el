@@ -946,7 +946,11 @@
             // UPPDATERING 2026-11-06: Oktober 2026 tillagd (bad: 12088 kWh, restaurang: 9730 kWh, totalt: 21818 kWh, 704 kWh/dag).
             // UPPDATERING 2026-11-09: Oktober 2026 justerad till fakturans kWh (totalt 21810, restaurang 9722) och kostnad tillagd (74150 kr, 3,40 kr/kWh). Källa: Kraftringens faktura 3219468000 (summa exkl moms 59 320,11 + moms 14 830,05).
             //   Kostnad ännu okänd – fakturan kommer kring 10 nov → cost/costPerKwh null (inte 0).
-            { month: "Okt 2026", fullMonth: "Oktober 2026", totalKWh: 21810, daysInMonth: 31, kwhPerDay: 704, type: "Restaurang och bad", bad: 12088, restaurant: 9722, cost: 74150, costPerKwh: 3.40 }
+            { month: "Okt 2026", fullMonth: "Oktober 2026", totalKWh: 21810, daysInMonth: 31, kwhPerDay: 704, type: "Restaurang och bad", bad: 12088, restaurant: 9722, cost: 74150, costPerKwh: 3.40 },
+            // UPPDATERING 2026-12-05: November 2026 tillagd (bad: 15498 kWh, restaurang: 11010 kWh, totalt: 26508 kWh, 884 kWh/dag).
+            //   Mätarna lästes av 2026-12-04 och är av Kent justerade till månadsskiftet (uppskattning, kan justeras mot fakturan).
+            //   Kostnad ännu okänd – fakturan kommer kring 10 dec → cost/costPerKwh null (inte 0).
+            { month: "Nov 2026", fullMonth: "November 2026", totalKWh: 26508, daysInMonth: 30, kwhPerDay: 884, type: "Restaurang och bad", bad: 15498, restaurant: 11010, cost: null, costPerKwh: null }
         ];
 
         // ====================================

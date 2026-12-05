@@ -414,6 +414,18 @@ och hanteras i `kraftringen.json` (Spotpris) och `STANDARD` (intern debitering).
 - De publika sidorna `Eneas_Samkop_av_El/sammanfattning.html` och `alternativ.html` säger fortfarande att oktoberfakturan väntas och att läget sedan 1 oktober är osäkert.
   Inte ändrade (kräver version och datum enligt regel 19). Kent avgör om de ska uppdateras.
 
+### Det som gjordes den 2026-12-05, kort (november 2026, före fakturan)
+- **Steg 1, kWh:** november 2026 inlagd i `data.md`, `index.html`, `data.html` och `fore_och_efter_ombyggnad.js` ur Kents debiteringsunderlag: huvudmätare 430 548 → 457 056 = 26 508 kWh,
+  bastu 12 590 plus varmvatten 2 908 = bad 15 498, restaurang 11 010, 884 kWh/dag, `cost: null`. Mätarna lästes av 2026-12-04 och är av Kent justerade till månadsskiftet, så kWh är en
+  uppskattning som kan justeras mot fakturan (som oktober gjordes). Ingen egen prognos (steg 0) gjordes för november, och ingen `preliminär: true` sattes. Testat: `node --check`, inga fel i konsolen,
+  kWh-LÅT går t.o.m. november (310 162 kWh), kostnads-LÅT väntar (nov 2025–okt 2026).
+- **Steg 1b, Del A:** `hamta_spotpris.py 2026-11` (30 dygn, 2 880 kvartar, inga avvikelser; elprisetjustnu.se behövde läggas till som tillåten värd i molnmiljön) och
+  `forutsag_manad.py 2026-11 --huvud 26508 --bastu 12590 --varm 2908 --paslag 2.50` kl 09:07, före fakturan. Frusen gissning (`Spotpris/data/forutsagelse_2026-11.json` och `.md`):
+  faktura inkl moms 125 069 kr (ver. 1, spann 124 694–126 575) och 126 229 kr (ver. 2); spot 274,92 respektive 278,25 öre/kWh (simpelt månadsmedel 264 öre mot 157 i oktober).
+  Skriptet räknar inte med månadsavgiften 47,20 kr (cirka 59 kr inkl moms), vilket gav −58 kr i oktober. Spotpris tabell 3 har en novemberrad (v2.1).
+- **Kvar för november (cirka 10 december):** läs fakturan extra noga (avtalsraderna och alla priser mot oktober), steg 2a–2k, Del B (`forutsag_manad.py 2026-11 --facit ...`),
+  `bygg_gissningar_data.py`, och justera kWh om fakturan avviker från uppskattningen.
+
 ## Ännu inte gjort / öppna beslut
 
 Här samlas sådant som Kent har sagt ska göras men som inte är gjort, eller som inte är avgjort.

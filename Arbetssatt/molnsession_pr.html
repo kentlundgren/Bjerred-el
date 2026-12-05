@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<!--
+  molnsession_pr.html
+  Förklaringssida: två sätt att arbeta med Claude i projektet Bjerred-el.
+    A) Lokal mapp: Claude ändrar filerna på Kents dator, Kent committar och pushar i Cursor.
+    B) Molnsession: Claude jobbar i en egen kopia i molnet, pushar till en egen gren,
+       och Kent tar in ändringarna via en pull request (PR) på GitHub.
+  Skapad 2026-12-05 efter att Kents första molnsession (november 2026) pushade grenen
+  claude/determined-ramanujan-qntb8y. Stilen ligger i molnsession_pr.css, koden (version, kopieringsknappar)
+  i molnsession_pr.js. Sidan har inga inmatningsfält, därför används ingen gul bakgrund
+  (gult är reserverat för fält som användaren fyller i, se CLAUDE.md).
+-->
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lokal mapp eller molnsession med pull request – Bjerred-el</title>
+    <link rel="stylesheet" href="molnsession_pr.css">
+</head>
+<body>
+<main>
+
+    <header>
+        <h1>Två sätt att arbeta med Claude i Bjerred-el</h1>
+        <p class="ingress">
+            Det här är en förklaring på "metaplan" av vad som hände när Claude arbetade med november 2026 i en
+            <strong>molnsession</strong>, och varför det ser annorlunda ut än när Claude ändrar i mappen på din dator.
+        </p>
+    </header>
+
+    <!-- ===================== 1. KORTA SVAR ===================== -->
+    <section>
+        <h2>1. Korta svar på frågorna</h2>
+
+        <div class="fraga">
+            <h3>Har Claude skapat en pull request?</h3>
+            <p><strong>Nej.</strong> Kontrollen mot GitHub (2026-12-05) visade 0 pull requests för grenen. Den gula rutan på
+            GitHub ("had recent pushes … Compare &amp; pull request") är <em>GitHubs egen påminnelse</em> som visas för varje
+            gren som nyss har pushats. Först när du trycker på knappen skapas en PR.</p>
+        </div>
+
+        <div class="fraga">
+            <h3>Måste jag godkänna något?</h3>
+            <p>Inget händer med din sajt eller din <code>main</code>-gren förrän <strong>du</strong> väljer att ta in ändringarna
+            (en så kallad <em>merge</em>). Du kan också låta bli och radera grenen. Ingenting har ändrats i det du
+            publicerar idag.</p>
+        </div>
+
+        <div class="fraga">
+            <h3>Varför en egen gren?</h3>
+            <p>Molnsessionen har en <em>egen kopia</em> av repot och får bara skriva till sin egen gren. Det är ett
+            säkerhetsnät: det som Claude gör kan granskas innan det blir en del av <code>main</code>, och sajten på
+            GitHub Pages påverkas inte av misstag.</p>
+        </div>
+
+        <div class="fraga">
+            <h3>Kan Claude inte ändra i mina lokala filer?</h3>
+            <p><strong>Jo, men inte i den här sessionen.</strong> För att Claude ska kunna arbeta i mappen på din dator måste den
+            mappen delas med sessionen. Sessionen frågade efter delade mappar och fick en tom lista, så det fanns ingen
+            lokal mapp att koppla till. Därför arbetade Claude i molnet. Båda arbetssätten fungerar, de är olika
+            sätt att få ändringarna till GitHub.</p>
+        </div>
+    </section>
+
+    <!-- ===================== 2. DE TVÅ ARBETSSÄTTEN ===================== -->
+    <section>
+        <h2>2. De två arbetssätten, steg för steg</h2>
+
+        <div class="tva-kolumner">
+            <div class="ruta ruta-a">
+                <h3>A. Lokal mapp (som vanligt)</h3>
+                <ol>
+                    <li>Du och Claude arbetar i mappen <code>Bjerred-el</code> på din dator (till exempel via Cursor).</li>
+                    <li>Claude ändrar filerna <em>direkt i mappen</em>.</li>
+                    <li>Du ser ändringarna i Cursor (källkontroll, röd/grön diff).</li>
+                    <li>Du committar och pushar själv till GitHub, ofta direkt till <code>main</code>.</li>
+                    <li>GitHub Pages publicerar.</li>
+                </ol>
+                <p class="liten">Du är den som för över ändringarna. Allt ligger på din dator innan du pushar.</p>
+            </div>
+
+            <div class="ruta ruta-b">
+                <h3>B. Molnsession + pull request</h3>
+                <ol>
+                    <li>Sessionen körs på en tillfällig dator i molnet och <em>klonar</em> repot från GitHub.</li>
+                    <li>Claude skapar en egen gren och ändrar filer <em>där</em>.</li>
+                    <li>Claude committar och pushar grenen till GitHub (efter att du bett om det).</li>
+                    <li>På GitHub visas grenen. Du granskar och trycker <em>Compare &amp; pull request</em>.</li>
+                    <li>Du väljer <em>Merge</em>, och först då hamnar ändringarna i <code>main</code>.</li>
+                    <li>I Cursor kör du <code>git pull</code> så att din dator får samma filer.</li>
+                </ol>
+                <p class="liten">GitHub är mötesplatsen. Dina lokala filer ändras inte förrän du hämtar dem.</p>
+            </div>
+        </div>
+
+        <h3>Jämförelse</h3>
+        <table>
+            <thead>
+                <tr><th>Fråga</th><th>A. Lokal mapp</th><th>B. Molnsession + PR</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Var ändras filerna?</td><td>På din dator, i mappen</td><td>I molnet, i en kopia på en egen gren</td></tr>
+                <tr><td>Vem för över till GitHub?</td><td>Du (commit och push i Cursor)</td><td>Claude pushar grenen, du tar in den (merge)</td></tr>
+                <tr><td>Var granskar du?</td><td>I Cursor, innan du committar</td><td>På GitHub (diff i PR) eller i Cursor efter <code>git fetch</code></td></tr>
+                <tr><td>Skydd mot misstag</td><td>Du ser allt före push</td><td>Allt ligger på en gren, <code>main</code> rörs inte förrän merge</td></tr>
+                <tr><td>Behöver datorn vara på?</td><td>Ja</td><td>Nej, sessionen kan köra utan din dator</td></tr>
+                <tr><td>Nätverk och verktyg</td><td>Din dators</td><td>Molnmiljöns regler (t.ex. vilka webbadresser som får nås)</td></tr>
+                <tr><td>Risk för krock</td><td>Låg</td><td>Om du ändrar samma fil lokalt medan grenen väntar kan en <em>merge-konflikt</em> uppstå</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- ===================== 3. VAD HÄNDE I DAG ===================== -->
+    <section>
+        <h2>3. Vad hände i dag (2026-12-05)?</h2>
+        <ol class="tidslinje">
+            <li><strong>Molnsessionen klonade repot.</strong> Utgångspunkt var <code>main</code> vid commit <code>0934ec9</code>.</li>
+            <li><strong>Claude lade in kWh för november</strong> i <code>data.md</code>, <code>index.html</code>, <code>data.html</code> och
+                <code>fore_och_efter_ombyggnad.js</code>, och gjorde en frusen kostnadsgissning (Spotpris).</li>
+            <li><strong>Du bad om commit och push.</strong> Claude skapade grenen <code>claude/determined-ramanujan-qntb8y</code>
+                och pushade commit <code>df0de01</code>.</li>
+            <li><strong>GitHub visade den gula rutan.</strong> Det är bara ett erbjudande om att skapa en PR.</li>
+            <li><strong>Samtidigt pushade du själv</strong> en ny bild till <code>main</code> (commit <code>716b1e5</code>). Det är en annan fil
+                än de Claude ändrade, så den krockar inte, men det visar att <code>main</code> kan flytta på sig medan en gren väntar.</li>
+        </ol>
+    </section>
+
+    <!-- ===================== 4. TRE SÄTT ATT TA IN ÄNDRINGARNA ===================== -->
+    <section>
+        <h2>4. Tre sätt att hantera grenen</h2>
+
+        <h3>Väg 1: Pull request på GitHub (det "vanliga" i molnarbetssättet)</h3>
+        <ol>
+            <li>Tryck <em>Compare &amp; pull request</em>.</li>
+            <li>Titta på fliken <em>Files changed</em>: grönt är tillagt, rött borttaget.</li>
+            <li>Är du nöjd: <em>Create pull request</em> och sedan <em>Merge pull request</em>.</li>
+            <li>Gå till Cursor och hämta in resultatet:</li>
+        </ol>
+        <div class="kod">
+            <button class="kopiera" data-kopiera="git switch main&#10;git pull">Kopiera</button>
+            <pre><code>git switch main
+git pull</code></pre>
+        </div>
+
+        <h3>Väg 2: Granska i Cursor först</h3>
+        <p>Du kan hämta grenen till din dator och titta i lugn och ro innan något tas in:</p>
+        <div class="kod">
+            <button class="kopiera" data-kopiera="git fetch origin&#10;git switch claude/determined-ramanujan-qntb8y">Kopiera</button>
+            <pre><code>git fetch origin
+git switch claude/determined-ramanujan-qntb8y</code></pre>
+        </div>
+        <p>Vill du sedan ta in den i <code>main</code> själv:</p>
+        <div class="kod">
+            <button class="kopiera" data-kopiera="git switch main&#10;git pull&#10;git merge claude/determined-ramanujan-qntb8y&#10;git push">Kopiera</button>
+            <pre><code>git switch main
+git pull
+git merge claude/determined-ramanujan-qntb8y
+git push</code></pre>
+        </div>
+
+        <h3>Väg 3: Avstå</h3>
+        <p>Vill du inte ha ändringarna kan grenen raderas på GitHub. <code>main</code> påverkas inte. Det är därför en gren är
+        ett säkert sätt att "föreslå" ändringar.</p>
+    </section>
+
+    <!-- ===================== 5. CHECKLISTA ===================== -->
+    <section>
+        <h2>5. Checklista innan du trycker på knappen</h2>
+        <ul class="checklista">
+            <li>Jag vet att knappen <em>skapar en PR</em> men inte ändrar <code>main</code> förrän jag väljer Merge.</li>
+            <li>Jag har tittat på <em>Files changed</em>: rätt filer (<code>data.md</code>, <code>index.html</code>, <code>data.html</code>,
+                <code>fore_och_efter_ombyggnad.js</code>, Spotpris-filerna, skillen <code>bjerred-manadsrutin</code>).</li>
+            <li>Jag har märkt att GitHub inte visar några merge-konflikter.</li>
+            <li>Jag vet att sajten på GitHub Pages normalt uppdateras från <code>main</code>, alltså efter merge (kontrollera i
+                <em>Settings &rarr; Pages</em> vilken gren som publiceras).</li>
+            <li>Jag kör <code>git pull</code> i Cursor efter merge, så att min lokala mapp matchar GitHub.</li>
+        </ul>
+    </section>
+
+    <!-- ===================== 6. TÄNK PÅ ===================== -->
+    <section>
+        <h2>6. Att tänka på när man växlar mellan arbetssätten</h2>
+        <ul>
+            <li><strong>Hämta först, ändra sedan.</strong> Kör <code>git pull</code> i Cursor innan du börjar arbeta lokalt, så att du inte
+                bygger på en gammal <code>main</code>.</li>
+            <li><strong>En sak i taget.</strong> Ändra inte samma filer lokalt medan en molngren väntar på merge. Då slipper du konflikter.</li>
+            <li><strong>Molnmiljön har egna regler.</strong> Där ligger t.ex. vilka webbadresser som får nås. För november lades
+                <code>www.elprisetjustnu.se</code> (spotpriser) och <code>docs.github.com</code> (källkontroll) till i en egen miljö
+                som heter <code>bjerred-el</code>.</li>
+            <li><strong>Du bestämmer arbetssättet.</strong> Vill du fortsätta som vanligt är det lika möjligt: starta Claude i Cursor på din dator,
+                eller dela mappen med sessionen. Rutinen i <code>bjerred-manadsrutin</code> är densamma i båda fallen.</li>
+        </ul>
+    </section>
+
+    <!-- ===================== 7. KÄLLOR ===================== -->
+    <section>
+        <h2>Källor</h2>
+        <p class="liten">Länkarna kontrollerades 2026-12-05: alla svarade och hade rätt sidrubrik.</p>
+        <ul class="kallor">
+            <li>Anthropic (u.å.) <em>Use Claude Code in the cloud</em>. Tillgänglig:
+                <a href="https://code.claude.com/docs/en/claude-code-on-the-web">https://code.claude.com/docs/en/claude-code-on-the-web</a>
+                (Hämtad 2026-12-05). <span class="relevans">Beskriver att molnsessioner klonar kod från GitHub och pushar grenar.</span></li>
+            <li>GitHub (u.å.) <em>About branches</em>. GitHub Docs. Tillgänglig:
+                <a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches">https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches</a>
+                (Hämtad 2026-12-05). <span class="relevans">Förklarar vad en gren är och att man arbetar på en funktionsgren.</span></li>
+            <li>GitHub (u.å.) <em>About pull requests</em>. GitHub Docs. Tillgänglig:
+                <a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests">https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests</a>
+                (Hämtad 2026-12-05). <span class="relevans">Förklarar vad en pull request är.</span></li>
+            <li>GitHub (u.å.) <em>Configuring a publishing source for your GitHub Pages site</em>. GitHub Docs. Tillgänglig:
+                <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site</a>
+                (Hämtad 2026-12-05). <span class="relevans">Visar att Pages publicerar från en vald gren och mapp.</span></li>
+        </ul>
+    </section>
+
+    <footer>
+        <p id="versionsrad">Version</p>
+    </footer>
+
+</main>
+<script src="molnsession_pr.js"></script>
+</body>
+</html>

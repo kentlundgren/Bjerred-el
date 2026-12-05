@@ -41,6 +41,40 @@ window.GISSNINGAR = {
     "kwh_faktura": 21810.3,
     "faktura_kr": 74150.0
    }
+  },
+  "2026-11": {
+   "gjord": "2026-12-05T09:07",
+   "retrospektiv": false,
+   "kwh_huvud": 26508.0,
+   "ver1": {
+    "spot_ore": 274.9200832849135,
+    "spann_min_ore": 274.9200832849135,
+    "spann_max_ore": 278.3764280286172,
+    "allt_elpris_ore": 281.6581205494476,
+    "allt_min_ore": 280.58008328491354,
+    "allt_max_ore": 285.98642802861724,
+    "faktura_kr": 125069.25753564888,
+    "faktura_min_kr": 124694.34954810016,
+    "faktura_max_kr": 126574.50888445915
+   },
+   "ver2": {
+    "spot_ore": 278.25345549261147,
+    "spann_min_ore": 278.25345549261147,
+    "spann_max_ore": 278.57284579073377,
+    "allt_elpris_ore": 284.9914927571455,
+    "allt_min_ore": 283.9134554926115,
+    "allt_max_ore": 286.1828457907338,
+    "faktura_kr": 126228.50119748933,
+    "faktura_min_kr": 125853.5932099406,
+    "faktura_max_kr": 126642.81690157186
+   },
+   "rorliga": {
+    "snitt_ore": 4.238037264534036,
+    "min_ore": 3.16,
+    "max_ore": 5.11
+   },
+   "m1_ore": 264.06952430555555,
+   "m2_ore": 291.2627427083336
   }
  }
 };
