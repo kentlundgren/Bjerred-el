@@ -32,7 +32,8 @@
 
   // UPPDATERING 2026-12-05: Version 2.1. Novembers gissning (före faktura) tillagd som egen rad i tabell 3.
   // UPPDATERING 2026-12-05: Version 2.2. Diagram 1: oktobers faktura i diagrammet, bildtexten nämner oktober och november.
-  var VERSION = '2.2';
+  // UPPDATERING 2026-12-05: Version 2.3. Diagram 1: orange bakgrund bara för månader utan faktura; oktober ligger i det grå fältet.
+  var VERSION = '2.3';
   var VERSIONSDATUM = '2026-12-05';
   var LAGRING = 'spotpris_v1';                    // egen lagringsnyckel för Eneas pris (bara i den här webbläsaren)
   var LAGRING_JAMFORELSE = 'enea_jamforelse_v1';  // jämförelsesidans nyckel; läses (aldrig skrivs) om fältet här är tomt
@@ -570,17 +571,18 @@
     var alla = [];
     serier.forEach(function (s) { s.varden.forEach(function (v) { if (v !== null) { alla.push(v); } }); });
     var opt = { tips: true, inset: gg.length > 0 };
-    if (blind.length) { opt.skugga = { fran: MAN.length, text: 'Blindprov' }; }
-    if (gg.length) { opt.skugga2 = { fran: antalFore, text: 'Gissat i förväg' }; }
+    if (blind.length) { opt.skugga = { fran: MAN.length, text: 'Förutsagt i förväg, faktura finns' }; }
+    var forstaUtan = utfall.map(function (u) { return u.spot === null; }).indexOf(true);   // första gissade månaden utan faktura
+    if (forstaUtan >= 0) { opt.skugga2 = { fran: antalFore + forstaUtan, text: 'Bara gissning' }; }
     // UPPDATERING 2026-12-05: bildtextens mening om gissade månader, uppdelad på om fakturan har kommit eller inte.
     var namnen = function (lista) { return lista.map(function (u) { return lang(u.m).toLowerCase(); }).join(' och '); };
     var storst = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
     var harFaktura = utfall.filter(function (u) { return u.spot !== null; }), vantar = utfall.filter(function (u) { return u.spot === null; });
     var txt = '';
     if (gg.length) {
-      txt = storst(namnen(utfall)) + ' (orange bakgrund) gissades före fakturan: de streckade linjerna märkta ”förutsagd” och ”förutsagt” är gissningarna för spotpriset (M4b ver. 1) och för Kraftringens allt elpris. M1 och M2 är verkliga medelvärden av månadens spotpriser.';
+      txt = storst(namnen(utfall)) + ' gissades före fakturan: de streckade linjerna märkta ”förutsagd” och ”förutsagt” är gissningarna för spotpriset (M4b ver. 1) och för Kraftringens allt elpris. M1 och M2 är verkliga medelvärden av månadens spotpriser.';
       if (harFaktura.length) { txt += ' Fakturan för ' + namnen(harFaktura) + ' har kommit, och dess värden visas med heldragna linjer.'; }
-      if (vantar.length) { txt += ' Fakturan för ' + namnen(vantar) + ' har inte kommit, så där finns bara gissningen.'; }
+      if (vantar.length) { txt += ' Fakturan för ' + namnen(vantar) + ' har inte kommit, så där finns bara gissningen (orange bakgrund).'; }
     }
     el('diag1-gissning').textContent = txt;
     el('diagram-manad').innerHTML = linjediagram(MAN.map(lang).concat(blind.map(function (b) { return lang(b.m); })).concat(gm.map(lang)), serier, 0, niceMax(Math.max.apply(null, alla)), 'öre/kWh', opt);
