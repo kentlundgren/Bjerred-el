@@ -21,6 +21,7 @@
 <main>
 
     <header>
+        <p class="liten"><a href="../index.html">&larr; Tillbaka till elöversikten (index.html)</a></p>
         <h1>Två sätt att arbeta med Claude i Bjerred-el</h1>
         <p class="ingress">
             Det här är en förklaring på "metaplan" av vad som hände när Claude arbetade med november 2026 i en
@@ -34,7 +35,9 @@
 
         <div class="fraga">
             <h3>Har Claude skapat en pull request?</h3>
-            <p><strong>Nej.</strong> Kontrollen mot GitHub (2026-12-05) visade 0 pull requests för grenen. Den gula rutan på
+            <p><strong>Claude skapar underlaget, inte själva PR:en.</strong> Underlaget är en egen gren
+            (<code>claude/determined-ramanujan-qntb8y</code>) med Claudes commits. Kontrollen mot GitHub (2026-12-05) visade 0 pull requests för grenen
+            innan du själv tryckte på knappen. Den gula rutan på
             GitHub ("had recent pushes … Compare &amp; pull request") är <em>GitHubs egen påminnelse</em> som visas för varje
             gren som nyss har pushats. Först när du trycker på knappen skapas en PR.</p>
         </div>
@@ -163,6 +166,175 @@ git push</code></pre>
         ett säkert sätt att "föreslå" ändringar.</p>
     </section>
 
+    <!-- ===================== BILDER: SÅ SÅG DET UT PÅ GITHUB ===================== -->
+    <section id="bilder">
+        <h2>Så såg det ut på GitHub, steg för steg (bilder 2026-12-05)</h2>
+        <p>Fem skärmbilder från när PR #2 skapades och togs in. De visar exakt de ställen där du klickar. Bilderna ligger i mappen
+        <code>Bilder</code> i repot.</p>
+
+        <figure>
+            <img src="../Bilder/Claude_skapar_underlag_for_PR_261205_bild_01.jpg"
+                 alt="GitHub visar pull request nummer 2, öppen, med två commits från grenen claude/determined-ramanujan-qntb8y in i main, 13 ändrade filer och rutan No conflicts with base branch med knappen Merge pull request.">
+            <figcaption><strong>Bild 1. PR #2 är skapad men inte mergad.</strong> Statusen är <em>Open</em>. Här syns de två commits Claude gjorde,
+            att 13 filer ändrats (<em>Files changed 13</em>) och den gröna rutan <em>No conflicts with base branch</em>: inga konflikter, så merge kan göras automatiskt.
+            Först när du trycker <em>Merge pull request</em> tas ändringarna in.</figcaption>
+        </figure>
+
+        <figure>
+            <img src="../Bilder/Claude_skapar_underlag_for_PR_261205_bild_02.jpg"
+                 alt="Efter klick på Merge pull request visar GitHub en ruta med commit-meddelande och knappen Confirm merge, markerad med en grön pil.">
+            <figcaption><strong>Bild 2. Bekräfta merge.</strong> GitHub frågar en gång till. Meddelandet "Merge pull request #2 from …" är det som hamnar i historiken.
+            Den gröna pilen pekar på <em>Confirm merge</em>, som är den knapp som gör det som inte går att ångra utan att göra en <em>Revert</em>.</figcaption>
+        </figure>
+
+        <figure>
+            <img src="../Bilder/Claude_skapar_underlag_for_PR_261205_bild_03.jpg"
+                 alt="Pull request nummer 2 har statusen Merged (lila) och GitHub visar att kentlundgren merged commit 22b0565 into main, med knappen Revert.">
+            <figcaption><strong>Bild 3. Mergad.</strong> Statusen har blivit lila <em>Merged</em>. Det finns nu en ny commit på <code>main</code> (<code>22b0565</code>),
+            och knappen <em>Revert</em> finns kvar om du vill backa.</figcaption>
+        </figure>
+
+        <figure>
+            <img src="../Bilder/Claude_skapar_underlag_for_PR_261205_bild_04.jpg"
+                 alt="Repots förstasida på main efter merge. Gröna pilar pekar på mapparna Arbetssatt, Kraftringen och Spotpris, som nyligen ändrats, och på texten Merge pull request #2.">
+            <figcaption><strong>Bild 4. Resultatet i repot.</strong> Förstasidan på <code>main</code> visar nu <em>Merge pull request #2</em> som senaste commit. Pilarna pekar på
+            mapparna som ändrats: <code>Arbetssatt</code> (den nya förklaringssidan), <code>Spotpris</code> (novemberraden) och <code>Kraftringen</code> (din bild från debiteringsunderlaget).</figcaption>
+        </figure>
+
+        <figure>
+            <img src="../Bilder/Claude_skapar_underlag_for_PR_261205_bild_05.jpg"
+                 alt="Elöversiktens fyra diagram med gröna pratbubblor märkta uppdaterad vid sista punkten för november 2026 i diagrammen Månadsförbrukning och Fördelning bad mot restaurang.">
+            <figcaption><strong>Bild 5. Det du ser på sajten.</strong> Diagrammen på <code>index.html</code> har nu en ny punkt för november 2026:
+            förbrukningen är 26 508 kWh och badet cirka 15 500 kWh. Kostnadsdiagrammen slutar fortfarande på oktober, eftersom novembers faktura inte har kommit
+            (kostnaden är <code>null</code> tills dess).</figcaption>
+        </figure>
+    </section>
+
+    <!-- ===================== EFTER MERGE: ÄR DATORN I FAS? ===================== -->
+    <section id="i-fas">
+        <h2>Efter merge: är min lokala mapp i fas med GitHub?</h2>
+        <p>GitHub har den senaste versionen på <code>main</code>. Din dator har den först när du har hämtat den. Du kontrollerar det i Cursor:</p>
+        <div class="kod">
+            <button class="kopiera" data-kopiera="git switch main&#10;git pull&#10;git status">Kopiera</button>
+            <pre><code>git switch main
+git pull
+git status</code></pre>
+        </div>
+        <ul>
+            <li><code>git pull</code> hämtar det som finns på GitHub men inte hos dig, till exempel mergen och bilderna.</li>
+            <li><code>git status</code> ska säga <em>Your branch is up to date with 'origin/main'</em> och <em>nothing to commit, working tree clean</em>.</li>
+            <li>Säger den att du ligger <em>ahead</em> (före) har du commits som inte är pushade. Säger den <em>behind</em> (efter) saknar du något från GitHub.</li>
+        </ul>
+    </section>
+
+    <!-- ===================== HITTAR DU INTE KNAPPEN COMPARE & PULL REQUEST? ===================== -->
+    <section id="hittar-inte-knappen">
+        <h2>Hittar du inte knappen "Compare &amp; pull request"?</h2>
+        <p>Den gula rutan med knappen är bara en <em>genväg</em> som GitHub visar ibland, till exempel strax efter att en gren pushats. Den kan saknas, till exempel när
+        en tidigare PR från samma gren redan har mergats. PR:en kan alltid skapas på två andra sätt:</p>
+
+        <h3>Sätt 1: via grenens egen sida (det du redan hittat)</h3>
+        <ol>
+            <li>Gå till <em>Branches</em> och klicka på grenens namn, eller välj grenen i listan uppe till vänster på repots förstasida.</li>
+            <li>Ovanför fillistan står "This branch is <em>2 commits ahead</em> of <code>main</code>". Klicka på knappen <strong>Contribute</strong> (till höger).</li>
+            <li>Välj <strong>Open pull request</strong>.</li>
+        </ol>
+
+        <h3>Sätt 2: via fliken Pull requests</h3>
+        <ol>
+            <li>Klicka på <strong>Pull requests</strong> i menyn och sedan <strong>New pull request</strong>.</li>
+            <li>Välj <em>base</em>: <code>main</code> och <em>compare</em>: <code>claude/determined-ramanujan-qntb8y</code>.</li>
+            <li>Klicka <strong>Create pull request</strong>.</li>
+        </ol>
+
+        <p>Därefter är stegen som förut: titta på <em>Files changed</em>, kontrollera <em>No conflicts with base branch</em>, tryck <strong>Merge pull request</strong> och
+        <strong>Confirm merge</strong>.</p>
+        <p class="liten">Står det att grenen är "1 commit behind" <code>main</code> är det inget problem: det är bara en ny bild som du lagt på <code>main</code> medan grenen väntade. GitHub kan slå ihop dem ändå
+        om de inte ändrar samma filer.</p>
+    </section>
+
+    <!-- ===================== GRENAR: HUR DU HANTERAR BRANCHES-SIDAN ===================== -->
+    <section id="grenar">
+        <h2>Grenar (branches): så hanterar du sidan Branches på GitHub</h2>
+        <p>Förut fanns bara <code>main</code>. Nu kan det finnas fler grenar, och det är normalt. En <strong>gren</strong> är en parallell kopia av projektet där ändringar
+        görs utan att <code>main</code> påverkas (se källorna). <code>main</code> är den enda "riktiga" grenen: det är den som publiceras på GitHub Pages.</p>
+
+        <h3>Läs tabellen på sidan Branches</h3>
+        <ul>
+            <li><strong>Behind</strong> = så många commits finns på <code>main</code> men inte på grenen.</li>
+            <li><strong>Ahead</strong> = så många commits finns på grenen men <em>inte</em> på <code>main</code> ännu. Är Ahead 0 är allt på grenen redan inne i <code>main</code>.</li>
+        </ul>
+
+        <figure>
+            <img src="../Bilder/Claude_skapar_underlag_for_PR_261205_bild_06_branches.jpg"
+                 alt="GitHubs sida Branches med Kents anteckningar: main är standardgrenen, frågan om den gamla grenen claude/add-claude-documentation kan raderas, och att grenen claude/determined-ramanujan verkar vara den mest aktuella.">
+            <figcaption><strong>Bild 6. Sidan Branches.</strong> Det finns bara <strong>tre grenar</strong>. Samma gren (<code>claude/determined-ramanujan-qntb8y</code>)
+            visas två gånger, under <em>Your branches</em> och under <em>Active branches</em>, eftersom sidan har flera vyer. Svaret på frågan i bilden: ja, den gamla
+            grenen <code>claude/add-claude-documentation-whziW</code> kan raderas (se tabellen nedan). Den mest aktuella grenen är rätt utpekad, men den ska
+            <em>tas in i <code>main</code></em> och inte användas som huvudgren.</figcaption>
+        </figure>
+
+        <h3>Exempel: Kents Branches-sida 2026-12-05</h3>
+        <table>
+            <thead><tr><th>Gren</th><th>Behind / Ahead</th><th>Vad det betyder</th><th>Vad du gör</th></tr></thead>
+            <tbody>
+                <tr><td><code>main</code></td><td>Default</td><td>Standardgrenen. Den du arbetar mot och som publiceras.</td><td>Rör den inte i onödan. Behåll alltid.</td></tr>
+                <tr><td><code>claude/determined-ramanujan-qntb8y</code></td><td>0 / 1</td><td>Claudes arbetsgren. Den första PR:en (#2) är mergad. Ahead 1 betyder att den har en ny commit (README, bilder, sidan version 1.1) som väntar på en ny PR.</td><td>Skapa en PR och merge. Därefter kan grenen raderas (se nedan), eller lämnas: Claude startar om den från <code>main</code> nästa gång.</td></tr>
+                <tr><td><code>claude/add-claude-documentation-whziW</code></td><td>171 / 1</td><td>En gammal gren (maj 2026) från en tidigare session. Den ligger 171 commits efter <code>main</code>. Dess enda egna commit lägger till en engelsk <code>CLAUDE.md</code> (105 rader, 2026-05-16). <code>main</code> har en nyare, svensk version (182 rader) som täcker samma områden.</td><td><strong>Kan raderas.</strong> Innehållet är ersatt. Klicka på papperskorgen på sidan Branches. Skulle du ångra dig visas <em>Restore</em>.</td></tr>
+            </tbody>
+        </table>
+
+        <h3>Städa och återvänd till <code>main</code>: steg för steg</h3>
+        <ol>
+            <li><strong>Radera den gamla grenen</strong> <code>claude/add-claude-documentation-whziW</code> på sidan Branches (papperskorgen till höger på raden). Bekräfta.</li>
+            <li><strong>Skapa PR och merge</strong> för <code>claude/determined-ramanujan-qntb8y</code> (se avsnittet ovan). Det tar in README, bilderna och den nya sidan i <code>main</code>.</li>
+            <li><strong>Klicka på Delete branch</strong> direkt efter mergen. Nu finns bara <code>main</code> kvar på GitHub (Claude skapar en ny gren nästa gång en molnsession pushar, om du väljer det arbetssättet).</li>
+            <li><strong>I Cursor:</strong> kör kommandona nedan. Du ska stå på <code>main</code> och <code>git status</code> ska säga <em>up to date with 'origin/main'</em>.</li>
+        </ol>
+        <div class="kod">
+            <button class="kopiera" data-kopiera="git switch main&#10;git pull&#10;git fetch --prune&#10;git branch -a&#10;git status">Kopiera</button>
+            <pre><code>git switch main
+git pull
+git fetch --prune
+git branch -a
+git status</code></pre>
+        </div>
+        <p class="liten">Efter detta ska <code>git branch -a</code> bara visa <code>main</code> och <code>remotes/origin/main</code> (och eventuellt <code>remotes/origin/HEAD</code>).</p>
+
+        <h3>Tumregler</h3>
+        <ol>
+            <li><strong>Efter en merge</strong> visar GitHub knappen <em>Delete branch</em> på PR-sidan. Klicka på den: grenens ändringar finns kvar i <code>main</code>, det är bara etiketten som tas bort.
+                Du kan också klicka på papperskorgen på sidan Branches. Raderar du fel gren visar GitHub en knapp <em>Restore</em> direkt efter.</li>
+            <li><strong>Ahead är större än 0 och ingen PR är gjord:</strong> det finns arbete som inte är infört. Skapa en PR, eller titta först på vad det är. Radera inte.</li>
+            <li><strong>Gammal gren med några få commits:</strong> öppna den, läs commit-meddelandet, jämför med <code>main</code> (knappen <em>Compare</em>). Är innehållet redan med eller inaktuellt kan den raderas.</li>
+            <li><strong>I Cursor</strong> kan du låta det vara på <code>main</code>. Vill du städa bort lokala etiketter för grenar som raderats på GitHub kör du <code>git fetch --prune</code>.</li>
+            <li><strong>Claude använder samma grennamn</strong> (<code>claude/determined-ramanujan-qntb8y</code>) tills sessionen är slut. Det är alltså normalt att den dyker upp igen. Efter en merge startas den om från senaste <code>main</code>.</li>
+        </ol>
+        <div class="kod">
+            <button class="kopiera" data-kopiera="git branch -a&#10;git fetch --prune">Kopiera</button>
+            <pre><code>git branch -a
+git fetch --prune</code></pre>
+        </div>
+        <p class="liten"><code>git branch -a</code> visar alla grenar (lokala och på GitHub). <code>git fetch --prune</code> tar bort lokala spår av grenar som raderats på GitHub.</p>
+    </section>
+
+    <!-- ===================== LOKAL MAPP: SÅ SLIPPER DU GRENARNA ===================== -->
+    <section id="lokalt">
+        <h2>Varför jobbade Claude inte i din lokala mapp, och hur gör vi det?</h2>
+        <p>Sessionen i dag <strong>startades som en molnsession</strong> (i Claude-appen/webben). En molnsession körs på en tillfällig dator hos Anthropic och kan inte se din dator.
+        Den såg ingen delad mapp (listan över mappar som kan kopplas var tom), därför klonade den repot från GitHub och arbetade på en gren.
+        Din lokala mapp, <code>D:\VåraFiler_primära_på_SSD\Kent_dokument\Data\HTML\kentlundgren_se\program\Bjerred\El</code>, har inget med det att göra förrän du själv kör <code>git pull</code>.</p>
+
+        <h3>Vill du jobba som förut, direkt i din lokala mapp?</h3>
+        <p>Då ska sessionen <em>köras på din dator</em>, inte i molnet. Det finns två vägar:</p>
+        <ol>
+            <li><strong>Starta Claude Code i Cursor</strong> (terminalen eller tillägget) i mappen <code>Bjerred\El</code>, som förut. Claude ändrar då filerna direkt i mappen, du ser ändringarna i källkontrollen i Cursor och committar och pushar själv till <code>main</code>. Inga extra grenar skapas.</li>
+            <li><strong>Remote Control</strong>: du startar sessionen på din dator (Claude Desktop-appen, eller <code>claude remote-control</code> i terminalen i mappen) och kan sedan styra den från Claude-appen eller webben. Filerna ändras fortfarande på din dator.</li>
+        </ol>
+        <p>Båda arbetssätten ger samma resultat i <code>main</code>. Skillnaden är <em>var</em> ändringarna uppstår och <em>vem</em> som för över dem till GitHub.
+        Rutinen i <code>bjerred-manadsrutin</code> är densamma. Använd molnsession när datorn inte är på eller när du vill ha ett granskningssteg (PR); använd lokal mapp när du vill se allt i Cursor direkt.</p>
+    </section>
+
     <!-- ===================== 5. CHECKLISTA ===================== -->
     <section>
         <h2>5. Checklista innan du trycker på knappen</h2>
@@ -203,6 +375,9 @@ git push</code></pre>
             <li>GitHub (u.å.) <em>About branches</em>. GitHub Docs. Tillgänglig:
                 <a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches">https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches</a>
                 (Hämtad 2026-12-05). <span class="relevans">Förklarar vad en gren är och att man arbetar på en funktionsgren.</span></li>
+            <li>Anthropic (u.å.) <em>Continue local sessions from any device with Remote Control</em>. Tillgänglig:
+                <a href="https://code.claude.com/docs/en/remote-control">https://code.claude.com/docs/en/remote-control</a>
+                (Hämtad 2026-12-05). <span class="relevans">Beskriver sessioner som körs på din egen dator och styrs från appen eller webben.</span></li>
             <li>GitHub (u.å.) <em>About pull requests</em>. GitHub Docs. Tillgänglig:
                 <a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests">https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests</a>
                 (Hämtad 2026-12-05). <span class="relevans">Förklarar vad en pull request är.</span></li>
