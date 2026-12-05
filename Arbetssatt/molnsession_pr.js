@@ -6,13 +6,14 @@
 // UPPDATERING 2026-12-05: Version 1.0, sidan skapad (regel 19: version och datum höjs vid varje ändring av sidan).
 // UPPDATERING 2026-12-05: Version 1.1. Fem skärmbilder från PR #2, avsnittet "Efter merge", länk till index.html och rättad formulering om PR-underlaget.
 // UPPDATERING 2026-12-05: Version 1.2. Avsnitt om grenar (Branches-sidan) och om att jobba i den lokala mappen, samt källa om Remote Control.
+// UPPDATERING 2026-12-05: Version 1.3. Bild 6 (Branches-sidan), avsnittet "Hittar du inte knappen", steg för steg för att städa grenar och återvända till main.
 // Ingen ES2023+ används.
 
 (function () {
     'use strict';
 
     // Version och datum. Höjs varje gång sidan ändras.
-    var VERSION = '1.2';
+    var VERSION = '1.3';
     var VERSIONSDATUM = '2026-12-05';
 
     // 1) Versionsraden i sidfoten.

@@ -44,10 +44,26 @@ Läget 2026-12-05 på [Branches](https://github.com/kentlundgren/Bjerred-el/bran
 |------|----------------|------------|
 | `main` | Default | Behåll alltid. |
 | `claude/determined-ramanujan-qntb8y` | 0 / 1 | Skapa en PR och merge. Därefter kan grenen raderas (knappen *Delete branch*) eller lämnas. |
-| `claude/add-claude-documentation-whziW` | 171 / 1 | Gammal (maj 2026). Dess enda commit lägger till `CLAUDE.md`, som finns i nyare version på `main`. Troligen obsolet: titta, och radera om du inte vill ha den. |
+| `claude/add-claude-documentation-whziW` | 172 / 1 | Gammal (maj 2026). Dess enda commit är en äldre engelsk `CLAUDE.md` (105 rader), ersatt av en svensk på `main` (182 rader). **Kan raderas.** |
 
 Tumregler: radera en gren efter att dess PR är mergad (ändringarna finns kvar i `main`, och GitHub visar *Restore* direkt efter om du raderar fel).
 Radera aldrig en gren med Ahead större än 0 utan att ha tittat på vad den innehåller. I Cursor tar `git fetch --prune` bort lokala spår av raderade grenar.
+
+## Hittar du inte knappen "Compare & pull request"?
+
+Den gula rutan är bara en genväg som GitHub ibland inte visar. Två andra vägar:
+
+1. **Via grenens sida:** klicka på grenen (till exempel `claude/determined-ramanujan-qntb8y`), tryck **Contribute** och sedan **Open pull request**.
+2. **Via fliken Pull requests:** **New pull request**, välj base `main` och compare `claude/determined-ramanujan-qntb8y`, sedan **Create pull request**.
+
+Därefter: granska *Files changed*, kontrollera *No conflicts with base branch*, och tryck **Merge pull request** och **Confirm merge**.
+
+## Städa grenar och återvänd till `main`
+
+1. Radera den gamla grenen `claude/add-claude-documentation-whziW` (papperskorgen på sidan Branches). Dess enda commit är en äldre `CLAUDE.md` som ersatts av en nyare på `main`.
+2. Skapa PR för `claude/determined-ramanujan-qntb8y` och merge.
+3. Klicka **Delete branch** direkt efter mergen. Då finns bara `main` kvar på GitHub.
+4. I Cursor: `git switch main`, `git pull`, `git fetch --prune`, `git branch -a`, `git status`.
 
 ## Varför jobbade Claude inte i den lokala mappen?
 
@@ -56,7 +72,7 @@ Vill du jobba som förut, direkt i den lokala mappen och utan extra grenar, star
 körs på din dator). Då ändras filerna i mappen och du committar och pushar själv. Se avsnittet på förklaringssidan:
 [Varför jobbade Claude inte i din lokala mapp](https://kentlundgren.github.io/Bjerred-el/Arbetssatt/molnsession_pr.html#lokalt).
 
-## De fem bilderna (2026-12-05)
+## De sex bilderna (2026-12-05)
 
 | Bild | Visar |
 |------|-------|
@@ -65,6 +81,7 @@ körs på din dator). Då ändras filerna i mappen och du committar och pushar s
 | [bild 03](https://github.com/kentlundgren/Bjerred-el/blob/main/Bilder/Claude_skapar_underlag_for_PR_261205_bild_03.jpg) | PR #2 mergad (lila *Merged*), commit `22b0565` på `main` |
 | [bild 04](https://github.com/kentlundgren/Bjerred-el/blob/main/Bilder/Claude_skapar_underlag_for_PR_261205_bild_04.jpg) | Repots förstasida efter merge, med mapparna som ändrats |
 | [bild 05](https://github.com/kentlundgren/Bjerred-el/blob/main/Bilder/Claude_skapar_underlag_for_PR_261205_bild_05.jpg) | Elöversikten med november 2026 som ny punkt i diagrammen |
+| [bild 06](https://github.com/kentlundgren/Bjerred-el/blob/main/Bilder/Claude_skapar_underlag_for_PR_261205_bild_06_branches.jpg) | Sidan Branches, med Kents frågor om vilken gren som kan raderas |
 
 ## Filer
 
@@ -72,7 +89,7 @@ körs på din dator). Då ändras filerna i mappen och du committar och pushar s
 |-----|----------|
 | [`molnsession_pr.html`](https://github.com/kentlundgren/Bjerred-el/blob/main/Arbetssatt/molnsession_pr.html) | Förklaringssidan. |
 | [`molnsession_pr.css`](https://github.com/kentlundgren/Bjerred-el/blob/main/Arbetssatt/molnsession_pr.css) | Stil. |
-| [`molnsession_pr.js`](https://github.com/kentlundgren/Bjerred-el/blob/main/Arbetssatt/molnsession_pr.js) | Version och datum i sidfoten, kopieringsknapparna. Version 1.2. |
+| [`molnsession_pr.js`](https://github.com/kentlundgren/Bjerred-el/blob/main/Arbetssatt/molnsession_pr.js) | Version och datum i sidfoten, kopieringsknapparna. Version 1.3. |
 
 ## Källor
 

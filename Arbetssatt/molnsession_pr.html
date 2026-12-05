@@ -227,6 +227,32 @@ git status</code></pre>
         </ul>
     </section>
 
+    <!-- ===================== HITTAR DU INTE KNAPPEN COMPARE & PULL REQUEST? ===================== -->
+    <section id="hittar-inte-knappen">
+        <h2>Hittar du inte knappen "Compare &amp; pull request"?</h2>
+        <p>Den gula rutan med knappen är bara en <em>genväg</em> som GitHub visar ibland, till exempel strax efter att en gren pushats. Den kan saknas, till exempel när
+        en tidigare PR från samma gren redan har mergats. PR:en kan alltid skapas på två andra sätt:</p>
+
+        <h3>Sätt 1: via grenens egen sida (det du redan hittat)</h3>
+        <ol>
+            <li>Gå till <em>Branches</em> och klicka på grenens namn, eller välj grenen i listan uppe till vänster på repots förstasida.</li>
+            <li>Ovanför fillistan står "This branch is <em>2 commits ahead</em> of <code>main</code>". Klicka på knappen <strong>Contribute</strong> (till höger).</li>
+            <li>Välj <strong>Open pull request</strong>.</li>
+        </ol>
+
+        <h3>Sätt 2: via fliken Pull requests</h3>
+        <ol>
+            <li>Klicka på <strong>Pull requests</strong> i menyn och sedan <strong>New pull request</strong>.</li>
+            <li>Välj <em>base</em>: <code>main</code> och <em>compare</em>: <code>claude/determined-ramanujan-qntb8y</code>.</li>
+            <li>Klicka <strong>Create pull request</strong>.</li>
+        </ol>
+
+        <p>Därefter är stegen som förut: titta på <em>Files changed</em>, kontrollera <em>No conflicts with base branch</em>, tryck <strong>Merge pull request</strong> och
+        <strong>Confirm merge</strong>.</p>
+        <p class="liten">Står det att grenen är "1 commit behind" <code>main</code> är det inget problem: det är bara en ny bild som du lagt på <code>main</code> medan grenen väntade. GitHub kan slå ihop dem ändå
+        om de inte ändrar samma filer.</p>
+    </section>
+
     <!-- ===================== GRENAR: HUR DU HANTERAR BRANCHES-SIDAN ===================== -->
     <section id="grenar">
         <h2>Grenar (branches): så hanterar du sidan Branches på GitHub</h2>
@@ -239,15 +265,41 @@ git status</code></pre>
             <li><strong>Ahead</strong> = så många commits finns på grenen men <em>inte</em> på <code>main</code> ännu. Är Ahead 0 är allt på grenen redan inne i <code>main</code>.</li>
         </ul>
 
+        <figure>
+            <img src="../Bilder/Claude_skapar_underlag_for_PR_261205_bild_06_branches.jpg"
+                 alt="GitHubs sida Branches med Kents anteckningar: main är standardgrenen, frågan om den gamla grenen claude/add-claude-documentation kan raderas, och att grenen claude/determined-ramanujan verkar vara den mest aktuella.">
+            <figcaption><strong>Bild 6. Sidan Branches.</strong> Det finns bara <strong>tre grenar</strong>. Samma gren (<code>claude/determined-ramanujan-qntb8y</code>)
+            visas två gånger, under <em>Your branches</em> och under <em>Active branches</em>, eftersom sidan har flera vyer. Svaret på frågan i bilden: ja, den gamla
+            grenen <code>claude/add-claude-documentation-whziW</code> kan raderas (se tabellen nedan). Den mest aktuella grenen är rätt utpekad, men den ska
+            <em>tas in i <code>main</code></em> och inte användas som huvudgren.</figcaption>
+        </figure>
+
         <h3>Exempel: Kents Branches-sida 2026-12-05</h3>
         <table>
             <thead><tr><th>Gren</th><th>Behind / Ahead</th><th>Vad det betyder</th><th>Vad du gör</th></tr></thead>
             <tbody>
                 <tr><td><code>main</code></td><td>Default</td><td>Standardgrenen. Den du arbetar mot och som publiceras.</td><td>Rör den inte i onödan. Behåll alltid.</td></tr>
                 <tr><td><code>claude/determined-ramanujan-qntb8y</code></td><td>0 / 1</td><td>Claudes arbetsgren. Den första PR:en (#2) är mergad. Ahead 1 betyder att den har en ny commit (README, bilder, sidan version 1.1) som väntar på en ny PR.</td><td>Skapa en PR och merge. Därefter kan grenen raderas (se nedan), eller lämnas: Claude startar om den från <code>main</code> nästa gång.</td></tr>
-                <tr><td><code>claude/add-claude-documentation-whziW</code></td><td>171 / 1</td><td>En gammal gren (maj 2026) från en tidigare session. Den ligger 171 commits efter <code>main</code>. Dess enda egna commit lägger till filen <code>CLAUDE.md</code> (2026-05-16), som numera finns i en nyare version på <code>main</code>.</td><td>Troligen obsolet. Titta på commiten, och radera grenen om du inte vill ha den. Radera inget du inte har tittat på.</td></tr>
+                <tr><td><code>claude/add-claude-documentation-whziW</code></td><td>171 / 1</td><td>En gammal gren (maj 2026) från en tidigare session. Den ligger 171 commits efter <code>main</code>. Dess enda egna commit lägger till en engelsk <code>CLAUDE.md</code> (105 rader, 2026-05-16). <code>main</code> har en nyare, svensk version (182 rader) som täcker samma områden.</td><td><strong>Kan raderas.</strong> Innehållet är ersatt. Klicka på papperskorgen på sidan Branches. Skulle du ångra dig visas <em>Restore</em>.</td></tr>
             </tbody>
         </table>
+
+        <h3>Städa och återvänd till <code>main</code>: steg för steg</h3>
+        <ol>
+            <li><strong>Radera den gamla grenen</strong> <code>claude/add-claude-documentation-whziW</code> på sidan Branches (papperskorgen till höger på raden). Bekräfta.</li>
+            <li><strong>Skapa PR och merge</strong> för <code>claude/determined-ramanujan-qntb8y</code> (se avsnittet ovan). Det tar in README, bilderna och den nya sidan i <code>main</code>.</li>
+            <li><strong>Klicka på Delete branch</strong> direkt efter mergen. Nu finns bara <code>main</code> kvar på GitHub (Claude skapar en ny gren nästa gång en molnsession pushar, om du väljer det arbetssättet).</li>
+            <li><strong>I Cursor:</strong> kör kommandona nedan. Du ska stå på <code>main</code> och <code>git status</code> ska säga <em>up to date with 'origin/main'</em>.</li>
+        </ol>
+        <div class="kod">
+            <button class="kopiera" data-kopiera="git switch main&#10;git pull&#10;git fetch --prune&#10;git branch -a&#10;git status">Kopiera</button>
+            <pre><code>git switch main
+git pull
+git fetch --prune
+git branch -a
+git status</code></pre>
+        </div>
+        <p class="liten">Efter detta ska <code>git branch -a</code> bara visa <code>main</code> och <code>remotes/origin/main</code> (och eventuellt <code>remotes/origin/HEAD</code>).</p>
 
         <h3>Tumregler</h3>
         <ol>
