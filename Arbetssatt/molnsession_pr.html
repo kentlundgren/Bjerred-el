@@ -227,6 +227,62 @@ git status</code></pre>
         </ul>
     </section>
 
+    <!-- ===================== GRENAR: HUR DU HANTERAR BRANCHES-SIDAN ===================== -->
+    <section id="grenar">
+        <h2>Grenar (branches): så hanterar du sidan Branches på GitHub</h2>
+        <p>Förut fanns bara <code>main</code>. Nu kan det finnas fler grenar, och det är normalt. En <strong>gren</strong> är en parallell kopia av projektet där ändringar
+        görs utan att <code>main</code> påverkas (se källorna). <code>main</code> är den enda "riktiga" grenen: det är den som publiceras på GitHub Pages.</p>
+
+        <h3>Läs tabellen på sidan Branches</h3>
+        <ul>
+            <li><strong>Behind</strong> = så många commits finns på <code>main</code> men inte på grenen.</li>
+            <li><strong>Ahead</strong> = så många commits finns på grenen men <em>inte</em> på <code>main</code> ännu. Är Ahead 0 är allt på grenen redan inne i <code>main</code>.</li>
+        </ul>
+
+        <h3>Exempel: Kents Branches-sida 2026-12-05</h3>
+        <table>
+            <thead><tr><th>Gren</th><th>Behind / Ahead</th><th>Vad det betyder</th><th>Vad du gör</th></tr></thead>
+            <tbody>
+                <tr><td><code>main</code></td><td>Default</td><td>Standardgrenen. Den du arbetar mot och som publiceras.</td><td>Rör den inte i onödan. Behåll alltid.</td></tr>
+                <tr><td><code>claude/determined-ramanujan-qntb8y</code></td><td>0 / 1</td><td>Claudes arbetsgren. Den första PR:en (#2) är mergad. Ahead 1 betyder att den har en ny commit (README, bilder, sidan version 1.1) som väntar på en ny PR.</td><td>Skapa en PR och merge. Därefter kan grenen raderas (se nedan), eller lämnas: Claude startar om den från <code>main</code> nästa gång.</td></tr>
+                <tr><td><code>claude/add-claude-documentation-whziW</code></td><td>171 / 1</td><td>En gammal gren (maj 2026) från en tidigare session. Den ligger 171 commits efter <code>main</code>. Dess enda egna commit lägger till filen <code>CLAUDE.md</code> (2026-05-16), som numera finns i en nyare version på <code>main</code>.</td><td>Troligen obsolet. Titta på commiten, och radera grenen om du inte vill ha den. Radera inget du inte har tittat på.</td></tr>
+            </tbody>
+        </table>
+
+        <h3>Tumregler</h3>
+        <ol>
+            <li><strong>Efter en merge</strong> visar GitHub knappen <em>Delete branch</em> på PR-sidan. Klicka på den: grenens ändringar finns kvar i <code>main</code>, det är bara etiketten som tas bort.
+                Du kan också klicka på papperskorgen på sidan Branches. Raderar du fel gren visar GitHub en knapp <em>Restore</em> direkt efter.</li>
+            <li><strong>Ahead är större än 0 och ingen PR är gjord:</strong> det finns arbete som inte är infört. Skapa en PR, eller titta först på vad det är. Radera inte.</li>
+            <li><strong>Gammal gren med några få commits:</strong> öppna den, läs commit-meddelandet, jämför med <code>main</code> (knappen <em>Compare</em>). Är innehållet redan med eller inaktuellt kan den raderas.</li>
+            <li><strong>I Cursor</strong> kan du låta det vara på <code>main</code>. Vill du städa bort lokala etiketter för grenar som raderats på GitHub kör du <code>git fetch --prune</code>.</li>
+            <li><strong>Claude använder samma grennamn</strong> (<code>claude/determined-ramanujan-qntb8y</code>) tills sessionen är slut. Det är alltså normalt att den dyker upp igen. Efter en merge startas den om från senaste <code>main</code>.</li>
+        </ol>
+        <div class="kod">
+            <button class="kopiera" data-kopiera="git branch -a&#10;git fetch --prune">Kopiera</button>
+            <pre><code>git branch -a
+git fetch --prune</code></pre>
+        </div>
+        <p class="liten"><code>git branch -a</code> visar alla grenar (lokala och på GitHub). <code>git fetch --prune</code> tar bort lokala spår av grenar som raderats på GitHub.</p>
+    </section>
+
+    <!-- ===================== LOKAL MAPP: SÅ SLIPPER DU GRENARNA ===================== -->
+    <section id="lokalt">
+        <h2>Varför jobbade Claude inte i din lokala mapp, och hur gör vi det?</h2>
+        <p>Sessionen i dag <strong>startades som en molnsession</strong> (i Claude-appen/webben). En molnsession körs på en tillfällig dator hos Anthropic och kan inte se din dator.
+        Den såg ingen delad mapp (listan över mappar som kan kopplas var tom), därför klonade den repot från GitHub och arbetade på en gren.
+        Din lokala mapp, <code>D:\VåraFiler_primära_på_SSD\Kent_dokument\Data\HTML\kentlundgren_se\program\Bjerred\El</code>, har inget med det att göra förrän du själv kör <code>git pull</code>.</p>
+
+        <h3>Vill du jobba som förut, direkt i din lokala mapp?</h3>
+        <p>Då ska sessionen <em>köras på din dator</em>, inte i molnet. Det finns två vägar:</p>
+        <ol>
+            <li><strong>Starta Claude Code i Cursor</strong> (terminalen eller tillägget) i mappen <code>Bjerred\El</code>, som förut. Claude ändrar då filerna direkt i mappen, du ser ändringarna i källkontrollen i Cursor och committar och pushar själv till <code>main</code>. Inga extra grenar skapas.</li>
+            <li><strong>Remote Control</strong>: du startar sessionen på din dator (Claude Desktop-appen, eller <code>claude remote-control</code> i terminalen i mappen) och kan sedan styra den från Claude-appen eller webben. Filerna ändras fortfarande på din dator.</li>
+        </ol>
+        <p>Båda arbetssätten ger samma resultat i <code>main</code>. Skillnaden är <em>var</em> ändringarna uppstår och <em>vem</em> som för över dem till GitHub.
+        Rutinen i <code>bjerred-manadsrutin</code> är densamma. Använd molnsession när datorn inte är på eller när du vill ha ett granskningssteg (PR); använd lokal mapp när du vill se allt i Cursor direkt.</p>
+    </section>
+
     <!-- ===================== 5. CHECKLISTA ===================== -->
     <section>
         <h2>5. Checklista innan du trycker på knappen</h2>
@@ -267,6 +323,9 @@ git status</code></pre>
             <li>GitHub (u.å.) <em>About branches</em>. GitHub Docs. Tillgänglig:
                 <a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches">https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches</a>
                 (Hämtad 2026-12-05). <span class="relevans">Förklarar vad en gren är och att man arbetar på en funktionsgren.</span></li>
+            <li>Anthropic (u.å.) <em>Continue local sessions from any device with Remote Control</em>. Tillgänglig:
+                <a href="https://code.claude.com/docs/en/remote-control">https://code.claude.com/docs/en/remote-control</a>
+                (Hämtad 2026-12-05). <span class="relevans">Beskriver sessioner som körs på din egen dator och styrs från appen eller webben.</span></li>
             <li>GitHub (u.å.) <em>About pull requests</em>. GitHub Docs. Tillgänglig:
                 <a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests">https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests</a>
                 (Hämtad 2026-12-05). <span class="relevans">Förklarar vad en pull request är.</span></li>

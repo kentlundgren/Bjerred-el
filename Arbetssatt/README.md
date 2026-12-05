@@ -27,6 +27,35 @@ Förklaringssidan har en länk tillbaka till elöversikten överst, och elövers
    git status
    ```
 
+## Grenar (branches): så hanterar du sidan Branches
+
+Förut fanns bara `main`. Nu kan fler grenar finnas, och det är normalt: en gren är en parallell kopia där ändringar görs utan att `main` påverkas.
+`main` är den enda som publiceras på GitHub Pages. Fullständig förklaring med exempel finns på
+[förklaringssidan](https://kentlundgren.github.io/Bjerred-el/Arbetssatt/molnsession_pr.html#grenar) (efter merge).
+
+| Kolumn på sidan Branches | Betyder |
+|--------------------------|---------|
+| **Behind** | commits som finns på `main` men inte på grenen |
+| **Ahead** | commits som finns på grenen men **inte** på `main` ännu (0 = allt är redan infört) |
+
+Läget 2026-12-05 på [Branches](https://github.com/kentlundgren/Bjerred-el/branches):
+
+| Gren | Behind / Ahead | Vad du gör |
+|------|----------------|------------|
+| `main` | Default | Behåll alltid. |
+| `claude/determined-ramanujan-qntb8y` | 0 / 1 | Skapa en PR och merge. Därefter kan grenen raderas (knappen *Delete branch*) eller lämnas. |
+| `claude/add-claude-documentation-whziW` | 171 / 1 | Gammal (maj 2026). Dess enda commit lägger till `CLAUDE.md`, som finns i nyare version på `main`. Troligen obsolet: titta, och radera om du inte vill ha den. |
+
+Tumregler: radera en gren efter att dess PR är mergad (ändringarna finns kvar i `main`, och GitHub visar *Restore* direkt efter om du raderar fel).
+Radera aldrig en gren med Ahead större än 0 utan att ha tittat på vad den innehåller. I Cursor tar `git fetch --prune` bort lokala spår av raderade grenar.
+
+## Varför jobbade Claude inte i den lokala mappen?
+
+Sessionen startades som en **molnsession**. Den körs hos Anthropic och kan inte se din dator, så den klonade repot från GitHub och arbetade på en gren.
+Vill du jobba som förut, direkt i den lokala mappen och utan extra grenar, startar du Claude Code i Cursor i mappen (eller använder Remote Control, där sessionen
+körs på din dator). Då ändras filerna i mappen och du committar och pushar själv. Se avsnittet på förklaringssidan:
+[Varför jobbade Claude inte i din lokala mapp](https://kentlundgren.github.io/Bjerred-el/Arbetssatt/molnsession_pr.html#lokalt).
+
 ## De fem bilderna (2026-12-05)
 
 | Bild | Visar |
@@ -43,11 +72,12 @@ Förklaringssidan har en länk tillbaka till elöversikten överst, och elövers
 |-----|----------|
 | [`molnsession_pr.html`](https://github.com/kentlundgren/Bjerred-el/blob/main/Arbetssatt/molnsession_pr.html) | Förklaringssidan. |
 | [`molnsession_pr.css`](https://github.com/kentlundgren/Bjerred-el/blob/main/Arbetssatt/molnsession_pr.css) | Stil. |
-| [`molnsession_pr.js`](https://github.com/kentlundgren/Bjerred-el/blob/main/Arbetssatt/molnsession_pr.js) | Version och datum i sidfoten, kopieringsknapparna. Version 1.1. |
+| [`molnsession_pr.js`](https://github.com/kentlundgren/Bjerred-el/blob/main/Arbetssatt/molnsession_pr.js) | Version och datum i sidfoten, kopieringsknapparna. Version 1.2. |
 
 ## Källor
 
 - Anthropic (u.å.) *Use Claude Code in the cloud*. Tillgänglig: https://code.claude.com/docs/en/claude-code-on-the-web (Hämtad 2026-12-05).
+- Anthropic (u.å.) *Continue local sessions from any device with Remote Control*. Tillgänglig: https://code.claude.com/docs/en/remote-control (Hämtad 2026-12-05).
 - GitHub (u.å.) *About pull requests*. GitHub Docs. Tillgänglig: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests (Hämtad 2026-12-05).
 - GitHub (u.å.) *About branches*. GitHub Docs. Tillgänglig: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches (Hämtad 2026-12-05).
 
