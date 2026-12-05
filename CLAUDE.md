@@ -18,7 +18,10 @@ och att han sedan själv committar och pushar i Cursor. En **molnsession** funge
    - **Fördelarna**: sessionen fortsätter när datorn är avstängd, flera uppgifter kan köra parallellt, allt körs isolerat (inte på hans dator), PR:en är ett granskningssteg före `main`, och starten är ren från GitHub.
    - Att han kan välja lokal session i stället (starta Claude Code i Cursor i mappen) om han vill jobba som förut, utan grenar.
    - Länk till förklaringen: https://kentlundgren.github.io/Bjerred-el/Arbetssatt/molnsession_pr.html (källa i `Arbetssatt/README.md`).
-3. **Är det en lokal session**, behövs ingen varning. Arbeta direkt i mappen och lämna commit och push till Kent.
+3. **Är det en lokal session, kontrollera sökvägen och säg var du arbetar.** Kör `git rev-parse --show-toplevel` och jämför med sökvägen överst i det här avsnittet
+   (`/` och `\` räknas som samma tecken, versaler och gemener spelar ingen roll).
+   - **Sökvägen stämmer:** skriv överst i första svaret `LOKAL SESSION – som vanligt: jag arbetar i din lokala mapp <sökvägen>`. Arbeta direkt i mappen och lämna commit och push till Kent.
+   - **Sökvägen avviker** (till exempel en annan kopia av repot eller en worktree, alltså en extra arbetskopia): **stanna**, visa både den förväntade och den faktiska sökvägen, och vänta på Kents besked innan något annat görs.
 4. **Fråga om arbetssätt innan arbetet startar** om uppgiften beror på något som bara finns lokalt (Excel-underlag, lokala skills, mejlutkast). Då är lokal session det rätta valet.
 
 Den här regeln gäller i just det här repot. Vill Kent ha samma påminnelse i alla projekt hör den hemma i hans personliga `CLAUDE.md` eller i skillen `kent-meta-regler`
