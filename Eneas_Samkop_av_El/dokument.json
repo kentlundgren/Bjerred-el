@@ -7,6 +7,6 @@
     {"fil": "alternativ.html", "namn": "Alternativen utförligt", "roll": "sida"}
   ],
   "se_ocksa": [
-    {"namn": "Spotpris månad för månad (oktober i korthet)", "href": "../Spotpris/spotpris.html#Oktober"}
+    {"namn": "Spotpris månad för månad", "href": "../Spotpris/spotpris.html"}
   ]
 }

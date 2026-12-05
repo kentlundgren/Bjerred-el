@@ -353,7 +353,7 @@ En ny månad är inte klar förrän rubriker, titlar, beskrivningar och länktex
 | Intern debitering: perioder i källor, teknikruta och `intern_underlag.js` | För hand, 2d och 2e |
 | Eneas jämförelsesida: tabell 1 (forts.), rubrik och källor för månader efter juni | För hand, 2f |
 | `data.md`: raden "Dataperiod" | För hand, 2b / `bjerred-manadsdata` |
-| Länktexter på Eneas-sidorna till `spotpris.html#Oktober` ("oktober i korthet", i `dokument.json` och sidorna) | Läs igenom; fråga Kent om de ska ändras |
+| Länktexter mellan sidorna (till exempel Eneas-sidornas länkar till Spotpris) | Skrivs utan månadsnamn och behöver då inte ändras |
 
 **Sök alltid efter rester** innan månaden kallas klar, med föregående månads namn:
 `git grep -niE "januari.{1,3}oktober|oktober i korthet|mot september"` (byt månader efter behov). Avgör för varje träff om den ska ändras:
@@ -490,7 +490,7 @@ och hanteras i `kraftringen.json` (Spotpris) och `STANDARD` (intern debitering).
 - **2l:** Diagram 1 visar oktobers faktura och novembers gissning; orange bakgrund bara för november (Spotpris v2.3). Testat i Node, inte sett i webbläsare av Claude.
 - **2m:** tre textförslag givna med länk till Diagram 1 och Falkenberg Energis artikel om novemberpriserna. Om och vad Kent skickat är inte noterat.
 - **2n:** delningsbilden visar november (gissning) mot oktober (faktura), og-taggarna skrivna av skriptet (Spotpris v2.4). Bilden är tittad på; förhandsvisningen i delningstjänst är inte testad.
-- **2o:** Spotpris-rubrikerna går t.o.m. november (v2.5). Ankaret i adressen är testat som textlogik, inte i webbläsare. Länktexterna "oktober i korthet" på Eneas-sidorna är inte ändrade.
+- **2o:** Spotpris-rubrikerna går t.o.m. november (v2.5). Ankaret i adressen är testat som textlogik, inte i webbläsare. Länkarna mellan Eneas-sidorna och Spotpris är skrivna utan månadsnamn (Eneas 2.7 och 1.5, Spotpris 2.6), och Spotpris har inget månadsavsnitt överst.
 - **Kvar efter fakturan:** 2l, 2n och 2o en gång till, och 2m om Kent vill ha en ny text.
 
 ## Ännu inte gjort / öppna beslut

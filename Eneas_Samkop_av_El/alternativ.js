@@ -14,8 +14,9 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.4';
-  var VERSIONSDATUM = '2026-11-23';
+  // UPPDATERING 2026-12-05: Version 1.5. Länkarna till Spotpris utan månadsnamn (alternativ.html och sammanfattning.html).
+  var VERSION = '1.5';
+  var VERSIONSDATUM = '2026-12-05';
 
   // (1) Varje td får en data-label från tabellens kolumnrubrik (används av CSS på smal skärm).
   function sattEtiketter() {

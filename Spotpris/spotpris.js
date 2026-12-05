@@ -35,7 +35,8 @@
   // UPPDATERING 2026-12-05: Version 2.3. Diagram 1: orange bakgrund bara för månader utan faktura; oktober ligger i det grå fältet.
   // UPPDATERING 2026-12-05: Version 2.4. Ny delningsbild (november mot oktober); bygg_og_bild_spotpris.py skriver även og-taggarna.
   // UPPDATERING 2026-12-05: Version 2.5. Rubriken januari–november; ankaret fungerar även med tillägg efter det.
-  var VERSION = '2.5';
+  // UPPDATERING 2026-12-05: Version 2.6. Avsnittet "Oktober i korthet" borttaget; hänvisningarna flyttade till inledningen.
+  var VERSION = '2.6';
   var VERSIONSDATUM = '2026-12-05';
   var LAGRING = 'spotpris_v1';                    // egen lagringsnyckel för Eneas pris (bara i den här webbläsaren)
   var LAGRING_JAMFORELSE = 'enea_jamforelse_v1';  // jämförelsesidans nyckel; läses (aldrig skrivs) om fältet här är tomt

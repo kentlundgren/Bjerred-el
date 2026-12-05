@@ -48,8 +48,9 @@
   // ===================================================================
   // 1. Version
   // ===================================================================
-  var VERSION = '2.6';              // UPPDATERING 2026-11-06: korsreferens "Se också" till Spotpris-sidan i brödsmulorna (2.4: länkar till avtalet och sammanställningen, brödsmulor i stället för knappen "← Elöversikt"; 2.3: juli–september under tabell 1)
-  var VERSIONSDATUM = '2026-11-09';
+  // UPPDATERING 2026-12-05: Version 2.7. Länken "Se också" till Spotpris utan månadsnamn.
+  var VERSION = '2.7';              // UPPDATERING 2026-11-06: korsreferens "Se också" till Spotpris-sidan i brödsmulorna (2.4: länkar till avtalet och sammanställningen, brödsmulor i stället för knappen "← Elöversikt"; 2.3: juli–september under tabell 1)
+  var VERSIONSDATUM = '2026-12-05';
 
   // ===================================================================
   // Uppgifter ur Isak Cerwéns mejl (Eneas Services AB), "Sv: Elhandel Kraftringen och Eneas", mottaget av Kent Lundgren och införda 2026-10-07.
