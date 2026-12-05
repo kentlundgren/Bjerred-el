@@ -24,12 +24,15 @@
   UPPDATERING 2026-11-09: länk till oktoberfakturan i källistan (spotpris.html). Version 1.8.
   UPPDATERING 2026-11-09: rubriken januari–oktober 2026. Blänkaren "Oktober i korthet" (renderBlanka) ersatt av en länk till Månadens flash på elöversikten. Version 1.9.
   UPPDATERING 2026-11-09: oktobers faktura (spot 167,41, rörliga 4,91, påslag 2,50) fylls i Tabell 3 ur data/gissningar_data.js (facit), och "allt elpris" räknas med månadens påslag. Version 2.0.
+  UPPDATERING 2026-12-05: diagram 1 visar fakturans spotpris och allt elpris även för gissade månader vars faktura har kommit (oktober),
+  bredvid den frusna gissningen. Bildtextens mening om gissningarna skrivs ur datan. Version 2.2.
 */
 (function () {
   'use strict';
 
   // UPPDATERING 2026-12-05: Version 2.1. Novembers gissning (före faktura) tillagd som egen rad i tabell 3.
-  var VERSION = '2.1';
+  // UPPDATERING 2026-12-05: Version 2.2. Diagram 1: oktobers faktura i diagrammet, bildtexten nämner oktober och november.
+  var VERSION = '2.2';
   var VERSIONSDATUM = '2026-12-05';
   var LAGRING = 'spotpris_v1';                    // egen lagringsnyckel för Eneas pris (bara i den här webbläsaren)
   var LAGRING_JAMFORELSE = 'enea_jamforelse_v1';  // jämförelsesidans nyckel; läses (aldrig skrivs) om fältet här är tomt
@@ -535,12 +538,20 @@
     var G = window.GISSNINGAR, gm = G ? Object.keys(G.manader).sort() : [], gg = gm.map(function (m) { return G.manader[m]; });
     var tom = function () { return gg.map(function () { return null; }); };
     var M = function (g, gb, gny) { return MAN.map(function (m) { return g(D.manadsnitt[m]); }).concat(blind.map(gb)).concat(gny ? gg.map(gny) : tom()); };
+    // UPPDATERING 2026-12-05: fakturans värden för gissade månader. Läses ur de gula fälten i tabell 3 (inmatat värde, annars
+    // facit ur data/gissningar_data.js), på samma sätt som för blindprovet. Saknas faktura blir värdet null (ingen punkt).
+    var utfall = gm.map(function (m, k) {
+      var inp = document.querySelector('#t3-' + m + ' input[data-f="spot"]'), rl = document.querySelector('#t3-' + m + ' input[data-f="rorliga"]');
+      var spot = inp ? tolka(inp.value) : null, rorl = rl ? tolka(rl.value) : null, fc = gg[k].facit || {};
+      var pas = fc.paslag_ore !== undefined ? fc.paslag_ore : FAST;      // månadens fasta påslag ur fakturan (oktober 2,50)
+      return { m: m, spot: spot, allt: spot !== null && rorl !== null ? spot + rorl + pas : null };
+    });
     var serier = [
       { namn: 'M1 spotpris, dygnet runt', varden: M(function (v) { return v.m1_ore; }, function (b) { return b.d.m1_ore; }, function (x) { return x.m1_ore; }), farg: '#6c8ea4', streck: '5 4' },
       { namn: 'M2 spotpris, kl. 06–22', varden: M(function (v) { return v.m2_ore; }, function (b) { return b.d.m2_ore; }, function (x) { return x.m2_ore; }), farg: '#8e6bbf', streck: '5 4' },
       { namn: 'M4b spotpris, uppskattad', varden: M(function (v) { return v.m4b.varde_ore; }, function (b) { return b.d.m4b_ore; }), farg: '#e76f51' },
-      { namn: 'Fakturans spotpris', varden: M(function (v) { return v.faktura.spot_ore; }, function (b) { return b.spot; }), farg: '#1c2a2a', tjocklek: 3 },
-      { namn: 'Kraftringens allt elpris (spot + rörliga + påslag)', varden: M(function (v) { return v.faktura.allt_elpris_ore; }, function (b) { return b.allt; }), farg: '#2a9d8f' }
+      { namn: 'Fakturans spotpris', varden: M(function (v) { return v.faktura.spot_ore; }, function (b) { return b.spot; }, function (x, k) { return utfall[k].spot; }), farg: '#1c2a2a', tjocklek: 3 },
+      { namn: 'Kraftringens allt elpris (spot + rörliga + påslag)', varden: M(function (v) { return v.faktura.allt_elpris_ore; }, function (b) { return b.allt; }, function (x, k) { return utfall[k].allt; }), farg: '#2a9d8f' }
     ];
     var antalFore = MAN.length + blind.length;
     if (gg.length && antalFore > 0) {
@@ -560,7 +571,18 @@
     serier.forEach(function (s) { s.varden.forEach(function (v) { if (v !== null) { alla.push(v); } }); });
     var opt = { tips: true, inset: gg.length > 0 };
     if (blind.length) { opt.skugga = { fran: MAN.length, text: 'Blindprov' }; }
-    if (gg.length) { opt.skugga2 = { fran: antalFore, text: 'Gissning' }; }
+    if (gg.length) { opt.skugga2 = { fran: antalFore, text: 'Gissat i förväg' }; }
+    // UPPDATERING 2026-12-05: bildtextens mening om gissade månader, uppdelad på om fakturan har kommit eller inte.
+    var namnen = function (lista) { return lista.map(function (u) { return lang(u.m).toLowerCase(); }).join(' och '); };
+    var storst = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
+    var harFaktura = utfall.filter(function (u) { return u.spot !== null; }), vantar = utfall.filter(function (u) { return u.spot === null; });
+    var txt = '';
+    if (gg.length) {
+      txt = storst(namnen(utfall)) + ' (orange bakgrund) gissades före fakturan: de streckade linjerna märkta ”förutsagd” och ”förutsagt” är gissningarna för spotpriset (M4b ver. 1) och för Kraftringens allt elpris. M1 och M2 är verkliga medelvärden av månadens spotpriser.';
+      if (harFaktura.length) { txt += ' Fakturan för ' + namnen(harFaktura) + ' har kommit, och dess värden visas med heldragna linjer.'; }
+      if (vantar.length) { txt += ' Fakturan för ' + namnen(vantar) + ' har inte kommit, så där finns bara gissningen.'; }
+    }
+    el('diag1-gissning').textContent = txt;
     el('diagram-manad').innerHTML = linjediagram(MAN.map(lang).concat(blind.map(function (b) { return lang(b.m); })).concat(gm.map(lang)), serier, 0, niceMax(Math.max.apply(null, alla)), 'öre/kWh', opt);
     el('tf-manad').innerHTML = teckenforklaring(serier.map(function (s) { return [s.namn, s.farg]; }));
   }
