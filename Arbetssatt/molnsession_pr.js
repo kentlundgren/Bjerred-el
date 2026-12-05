@@ -1,0 +1,43 @@
+// molnsession_pr.js
+// Logik för förklaringssidan molnsession_pr.html. Gör två saker:
+//   1) Skriver ut version och datum i sidfoten.
+//   2) Gör att knapparna "Kopiera" kopierar kommandona till urklipp.
+//
+// UPPDATERING 2026-12-05: Version 1.0, sidan skapad (regel 19: version och datum höjs vid varje ändring av sidan).
+// Ingen ES2023+ används.
+
+(function () {
+    'use strict';
+
+    // Version och datum. Höjs varje gång sidan ändras.
+    var VERSION = '1.0';
+    var VERSIONSDATUM = '2026-12-05';
+
+    // 1) Versionsraden i sidfoten.
+    var versionsrad = document.getElementById('versionsrad');
+    if (versionsrad) {
+        versionsrad.textContent = 'Sammanställd av Kent Lundgren. Version ' + VERSION + ', ' + VERSIONSDATUM + '.';
+    }
+
+    // 2) Kopieringsknappar. Texten som kopieras ligger i attributet data-kopiera.
+    //    Radbrytningar i attributet skrivs som &#10; i HTML-filen och blir riktiga radbrytningar här.
+    var knappar = document.querySelectorAll('button.kopiera');
+    for (var i = 0; i < knappar.length; i++) {
+        knappar[i].addEventListener('click', function (handelse) {
+            var knapp = handelse.currentTarget;
+            var text = knapp.getAttribute('data-kopiera');
+
+            // navigator.clipboard kräver säker anslutning (https eller localhost).
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(function () {
+                    knapp.textContent = 'Kopierat';
+                    setTimeout(function () { knapp.textContent = 'Kopiera'; }, 1500);
+                }, function () {
+                    knapp.textContent = 'Kunde inte kopiera';
+                });
+            } else {
+                knapp.textContent = 'Markera och kopiera manuellt';
+            }
+        });
+    }
+})();
