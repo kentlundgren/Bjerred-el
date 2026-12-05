@@ -28,8 +28,9 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.0';
-  var VERSIONSDATUM = '2026-11-09';
+  // UPPDATERING 2026-12-05: Version 2.1. Novembers gissning (före faktura) tillagd som egen rad i tabell 3.
+  var VERSION = '2.1';
+  var VERSIONSDATUM = '2026-12-05';
   var LAGRING = 'spotpris_v1';                    // egen lagringsnyckel för Eneas pris (bara i den här webbläsaren)
   var LAGRING_JAMFORELSE = 'enea_jamforelse_v1';  // jämförelsesidans nyckel; läses (aldrig skrivs) om fältet här är tomt
 

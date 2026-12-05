@@ -107,7 +107,8 @@ const efterData = [
     // FACIT 2026-11-06: Oktober 2026 kWh tillagd (badKwh 12088, totalKwh 21818). Kostnad kommer ~10 nov.
     // UPPDATERING 2026-11-09: Oktober 2026 justerad till fakturans kWh (totalKwh 21810) och kostnad tillagd (74150 kr).
     { manad:'Okt', manIdx:9,  ar:2026, badKwh:12088, totalKwh:21810, kostnad:74150, dagar:31 },
-    { manad:'Nov', manIdx:10, ar:2026, badKwh:null, totalKwh:null, kostnad:null, dagar:30 },
+    // UPPDATERING 2026-12-05: November 2026 kWh tillagd (badKwh 15498, totalKwh 26508). Mätarna avlästa 2026-12-04 och justerade av Kent till månadsskiftet. Kostnad kommer ~10 dec.
+    { manad:'Nov', manIdx:10, ar:2026, badKwh:15498, totalKwh:26508, kostnad:null, dagar:30 },
     { manad:'Dec', manIdx:11, ar:2026, badKwh:null, totalKwh:null, kostnad:null, dagar:31 },
 ];
 
