@@ -21,6 +21,7 @@
 <main>
 
     <header>
+        <p class="liten"><a href="../index.html">&larr; Tillbaka till elöversikten (index.html)</a></p>
         <h1>Två sätt att arbeta med Claude i Bjerred-el</h1>
         <p class="ingress">
             Det här är en förklaring på "metaplan" av vad som hände när Claude arbetade med november 2026 i en
@@ -34,7 +35,9 @@
 
         <div class="fraga">
             <h3>Har Claude skapat en pull request?</h3>
-            <p><strong>Nej.</strong> Kontrollen mot GitHub (2026-12-05) visade 0 pull requests för grenen. Den gula rutan på
+            <p><strong>Claude skapar underlaget, inte själva PR:en.</strong> Underlaget är en egen gren
+            (<code>claude/determined-ramanujan-qntb8y</code>) med Claudes commits. Kontrollen mot GitHub (2026-12-05) visade 0 pull requests för grenen
+            innan du själv tryckte på knappen. Den gula rutan på
             GitHub ("had recent pushes … Compare &amp; pull request") är <em>GitHubs egen påminnelse</em> som visas för varje
             gren som nyss har pushats. Först när du trycker på knappen skapas en PR.</p>
         </div>
@@ -161,6 +164,67 @@ git push</code></pre>
         <h3>Väg 3: Avstå</h3>
         <p>Vill du inte ha ändringarna kan grenen raderas på GitHub. <code>main</code> påverkas inte. Det är därför en gren är
         ett säkert sätt att "föreslå" ändringar.</p>
+    </section>
+
+    <!-- ===================== BILDER: SÅ SÅG DET UT PÅ GITHUB ===================== -->
+    <section id="bilder">
+        <h2>Så såg det ut på GitHub, steg för steg (bilder 2026-12-05)</h2>
+        <p>Fem skärmbilder från när PR #2 skapades och togs in. De visar exakt de ställen där du klickar. Bilderna ligger i mappen
+        <code>Bilder</code> i repot.</p>
+
+        <figure>
+            <img src="../Bilder/Claude_skapar_underlag_for_PR_261205_bild_01.jpg"
+                 alt="GitHub visar pull request nummer 2, öppen, med två commits från grenen claude/determined-ramanujan-qntb8y in i main, 13 ändrade filer och rutan No conflicts with base branch med knappen Merge pull request.">
+            <figcaption><strong>Bild 1. PR #2 är skapad men inte mergad.</strong> Statusen är <em>Open</em>. Här syns de två commits Claude gjorde,
+            att 13 filer ändrats (<em>Files changed 13</em>) och den gröna rutan <em>No conflicts with base branch</em>: inga konflikter, så merge kan göras automatiskt.
+            Först när du trycker <em>Merge pull request</em> tas ändringarna in.</figcaption>
+        </figure>
+
+        <figure>
+            <img src="../Bilder/Claude_skapar_underlag_for_PR_261205_bild_02.jpg"
+                 alt="Efter klick på Merge pull request visar GitHub en ruta med commit-meddelande och knappen Confirm merge, markerad med en grön pil.">
+            <figcaption><strong>Bild 2. Bekräfta merge.</strong> GitHub frågar en gång till. Meddelandet "Merge pull request #2 from …" är det som hamnar i historiken.
+            Den gröna pilen pekar på <em>Confirm merge</em>, som är den knapp som gör det som inte går att ångra utan att göra en <em>Revert</em>.</figcaption>
+        </figure>
+
+        <figure>
+            <img src="../Bilder/Claude_skapar_underlag_for_PR_261205_bild_03.jpg"
+                 alt="Pull request nummer 2 har statusen Merged (lila) och GitHub visar att kentlundgren merged commit 22b0565 into main, med knappen Revert.">
+            <figcaption><strong>Bild 3. Mergad.</strong> Statusen har blivit lila <em>Merged</em>. Det finns nu en ny commit på <code>main</code> (<code>22b0565</code>),
+            och knappen <em>Revert</em> finns kvar om du vill backa.</figcaption>
+        </figure>
+
+        <figure>
+            <img src="../Bilder/Claude_skapar_underlag_for_PR_261205_bild_04.jpg"
+                 alt="Repots förstasida på main efter merge. Gröna pilar pekar på mapparna Arbetssatt, Kraftringen och Spotpris, som nyligen ändrats, och på texten Merge pull request #2.">
+            <figcaption><strong>Bild 4. Resultatet i repot.</strong> Förstasidan på <code>main</code> visar nu <em>Merge pull request #2</em> som senaste commit. Pilarna pekar på
+            mapparna som ändrats: <code>Arbetssatt</code> (den nya förklaringssidan), <code>Spotpris</code> (novemberraden) och <code>Kraftringen</code> (din bild från debiteringsunderlaget).</figcaption>
+        </figure>
+
+        <figure>
+            <img src="../Bilder/Claude_skapar_underlag_for_PR_261205_bild_05.jpg"
+                 alt="Elöversiktens fyra diagram med gröna pratbubblor märkta uppdaterad vid sista punkten för november 2026 i diagrammen Månadsförbrukning och Fördelning bad mot restaurang.">
+            <figcaption><strong>Bild 5. Det du ser på sajten.</strong> Diagrammen på <code>index.html</code> har nu en ny punkt för november 2026:
+            förbrukningen är 26 508 kWh och badet cirka 15 500 kWh. Kostnadsdiagrammen slutar fortfarande på oktober, eftersom novembers faktura inte har kommit
+            (kostnaden är <code>null</code> tills dess).</figcaption>
+        </figure>
+    </section>
+
+    <!-- ===================== EFTER MERGE: ÄR DATORN I FAS? ===================== -->
+    <section id="i-fas">
+        <h2>Efter merge: är min lokala mapp i fas med GitHub?</h2>
+        <p>GitHub har den senaste versionen på <code>main</code>. Din dator har den först när du har hämtat den. Du kontrollerar det i Cursor:</p>
+        <div class="kod">
+            <button class="kopiera" data-kopiera="git switch main&#10;git pull&#10;git status">Kopiera</button>
+            <pre><code>git switch main
+git pull
+git status</code></pre>
+        </div>
+        <ul>
+            <li><code>git pull</code> hämtar det som finns på GitHub men inte hos dig, till exempel mergen och bilderna.</li>
+            <li><code>git status</code> ska säga <em>Your branch is up to date with 'origin/main'</em> och <em>nothing to commit, working tree clean</em>.</li>
+            <li>Säger den att du ligger <em>ahead</em> (före) har du commits som inte är pushade. Säger den <em>behind</em> (efter) saknar du något från GitHub.</li>
+        </ul>
     </section>
 
     <!-- ===================== 5. CHECKLISTA ===================== -->

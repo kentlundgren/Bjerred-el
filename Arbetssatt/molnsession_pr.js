@@ -4,13 +4,14 @@
 //   2) Gör att knapparna "Kopiera" kopierar kommandona till urklipp.
 //
 // UPPDATERING 2026-12-05: Version 1.0, sidan skapad (regel 19: version och datum höjs vid varje ändring av sidan).
+// UPPDATERING 2026-12-05: Version 1.1. Fem skärmbilder från PR #2, avsnittet "Efter merge", länk till index.html och rättad formulering om PR-underlaget.
 // Ingen ES2023+ används.
 
 (function () {
     'use strict';
 
     // Version och datum. Höjs varje gång sidan ändras.
-    var VERSION = '1.0';
+    var VERSION = '1.1';
     var VERSIONSDATUM = '2026-12-05';
 
     // 1) Versionsraden i sidfoten.
