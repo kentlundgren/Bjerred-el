@@ -1,0 +1,102 @@
+{
+  "metadata": {
+    "manad": "2026-11",
+    "gjord": "2026-12-10T18:18",
+    "skript_version": "1.0",
+    "gissning_gjord": "2026-12-05T09:07",
+    "retrospektiv": false,
+    "text": "Gissning (frusen) mot facit. Fel = modell minus faktura. En månad säger lite: ver. 1 och ver. 2 jämförs först efter oktober–december."
+  },
+  "indata": {
+    "kwh_huvud": 26508.0,
+    "kwh_bastu": 12590.0,
+    "kwh_varm": 2908.0,
+    "kwh_bad": null,
+    "uppdelning": "uppmatt"
+  },
+  "facit": {
+    "spot_ore": 277.69,
+    "rorliga_ore": 5.59,
+    "paslag_ore": 2.5,
+    "allt_elpris_ore": 285.78,
+    "eloverforing_ore": 29.88,
+    "skatt_ore": 36.0,
+    "fast_nat_kr": 7980.0,
+    "faktura_kr": 126556.0,
+    "kwh_faktura": 26508.42,
+    "kontrollrakning_kr": 126499.38721499997,
+    "kontrollrakning_avvikelse_kr": -56.61278500003391
+  },
+  "ver1": {
+    "spot_ore": {
+      "gissat": 274.9200832849135,
+      "min": 274.9200832849135,
+      "max": 278.3764280286172,
+      "facit": 277.69,
+      "fel": -2.769916715086481,
+      "inom_spannet": true
+    },
+    "allt_elpris_ore": {
+      "gissat": 281.6581205494476,
+      "min": 280.58008328491354,
+      "max": 285.98642802861724,
+      "facit": 285.78,
+      "fel": -4.121879450552399,
+      "inom_spannet": true
+    },
+    "eloverforing_ore": {
+      "gissat": 29.691381595260122,
+      "min": 29.637962733194733,
+      "max": 29.905857724994185,
+      "facit": 29.88,
+      "fel": -0.18861840473987712,
+      "inom_spannet": true
+    },
+    "faktura_kr": {
+      "gissat": 125069.25753564888,
+      "min": 124694.34954810016,
+      "max": 126574.50888445915,
+      "facit": 126556.0,
+      "fel": -1486.7424643511185,
+      "inom_spannet": true
+    }
+  },
+  "ver2": {
+    "spot_ore": {
+      "gissat": 278.25345549261147,
+      "min": 278.25345549261147,
+      "max": 278.57284579073377,
+      "facit": 277.69,
+      "fel": 0.5634554926114674,
+      "inom_spannet": false
+    },
+    "allt_elpris_ore": {
+      "gissat": 284.9914927571455,
+      "min": 283.9134554926115,
+      "max": 286.1828457907338,
+      "facit": 285.78,
+      "fel": -0.7885072428544504,
+      "inom_spannet": true
+    },
+    "eloverforing_ore": {
+      "gissat": 29.856556729769583,
+      "min": 29.803137867704194,
+      "max": 29.91559061056956,
+      "facit": 29.88,
+      "fel": -0.023443270230416147,
+      "inom_spannet": true
+    },
+    "faktura_kr": {
+      "gissat": 126228.50119748933,
+      "min": 125853.5932099406,
+      "max": 126642.81690157186,
+      "facit": 126556.0,
+      "fel": -327.49880251067225,
+      "inom_spannet": true
+    }
+  },
+  "enkla_jamforelser": {
+    "m1_spot_fel_ore": -13.620475694444451,
+    "m2_spot_fel_ore": 13.572742708333578
+  }
+}

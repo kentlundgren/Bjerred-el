@@ -36,6 +36,7 @@
   De tre månaderna ligger medvetet UTANFÖR MANADER, så jämförelsen med Eneas (tabell 2, summor, kopiering) gäller fortfarande bara
   januari–juni. Tabellen visas och döljs tillsammans med tabell 1. Version 2.3.
   UPPDATERING 2026-11-09: Oktober 2026 tillagd i MANADER_JUL_SEP (nytt påslag och månadsavgift, se kommentaren vid posten). Version 2.6.
+  UPPDATERING 2026-12-10: November 2026 tillagd i MANADER_JUL_SEP. Version 2.8.
 */
 (function () {
   'use strict';
@@ -49,8 +50,8 @@
   // 1. Version
   // ===================================================================
   // UPPDATERING 2026-12-05: Version 2.7. Länken "Se också" till Spotpris utan månadsnamn.
-  var VERSION = '2.7';              // UPPDATERING 2026-11-06: korsreferens "Se också" till Spotpris-sidan i brödsmulorna (2.4: länkar till avtalet och sammanställningen, brödsmulor i stället för knappen "← Elöversikt"; 2.3: juli–september under tabell 1)
-  var VERSIONSDATUM = '2026-12-05';
+  var VERSION = '2.8';              // UPPDATERING 2026-12-10: november 2026 under tabell 1. UPPDATERING 2026-11-06: korsreferens "Se också" till Spotpris-sidan i brödsmulorna (2.4: länkar till avtalet och sammanställningen, brödsmulor i stället för knappen "← Elöversikt"; 2.3: juli–september under tabell 1)
+  var VERSIONSDATUM = '2026-12-10';
 
   // ===================================================================
   // Uppgifter ur Isak Cerwéns mejl (Eneas Services AB), "Sv: Elhandel Kraftringen och Eneas", mottaget av Kent Lundgren och införda 2026-10-07.
@@ -138,7 +139,10 @@
     { key: '2026-09', namn: 'Sep', kwh: 21688.74, fakturaKr: 62294, krOre: 134.59, natOre: 22.39, skattOre: 36.00, fastNatKr: 7980 },
     // UPPDATERING 2026-11-09: oktober, faktura 3219468000 (21 810,30 kWh, 74 150 kr). krOre = spot 167,41 + rörliga 4,91 + påslag 2,50.
     //   Nytt från oktober: påslag 2,50 (tidigare 1,70) och månadsavgift 47,20 kr exkl moms (har ingen kolumn, ingår i fakturabeloppet).
-    { key: '2026-10', namn: 'Okt', kwh: 21810.30, fakturaKr: 74150, krOre: 174.82, natOre: 24.36, skattOre: 36.00, fastNatKr: 7980 }
+    { key: '2026-10', namn: 'Okt', kwh: 21810.30, fakturaKr: 74150, krOre: 174.82, natOre: 24.36, skattOre: 36.00, fastNatKr: 7980 },
+    // UPPDATERING 2026-12-10: november, faktura 3228066506 (26 508,42 kWh, 126 556 kr). krOre = spot 277,69 + rörliga 5,59 + påslag 2,50.
+    //   Villkoren som i oktober (påslag 2,50, månadsavgift 47,20 kr exkl moms, fast nätavgift 7 980 kr).
+    { key: '2026-11', namn: 'Nov', kwh: 26508.42, fakturaKr: 126556, krOre: 285.78, natOre: 29.88, skattOre: 36.00, fastNatKr: 7980 }
   ];
 
   // ===================================================================

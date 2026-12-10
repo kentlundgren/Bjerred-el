@@ -74,7 +74,14 @@ window.GISSNINGAR = {
     "max_ore": 5.11
    },
    "m1_ore": 264.06952430555555,
-   "m2_ore": 291.2627427083336
+   "m2_ore": 291.2627427083336,
+   "facit": {
+    "spot_ore": 277.69,
+    "rorliga_ore": 5.59,
+    "paslag_ore": 2.5,
+    "kwh_faktura": 26508.42,
+    "faktura_kr": 126556.0
+   }
   }
  }
 };

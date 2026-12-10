@@ -23,6 +23,7 @@
   UPPDATERING 2026-10-06: Första versionen (1.0).
   UPPDATERING 2026-10-08: Juli, augusti och september 2026 inlagda som fasta månader (se STANDARD).
   UPPDATERING 2026-11-09: Oktober 2026 inlagd som fast månad, med egen ingående huvudmätare (se startText).
+  UPPDATERING 2026-12-10: November 2026 inlagd som fast månad.
   UPPDATERING 2026-10-06: Raden "El inkl Elcert (1,7 öre/kWh)" heter nu "El (spot + rörliga + påslag)",
   eftersom fakturan inte säger att elcertifikat ingår (granskning 2, avsnitt 5a).
 */
@@ -95,7 +96,14 @@
     { key: '2026-10', faktura: '74150', nr: '3219468000', kwhFaktura: '21810,3', facit: 28582,
       s: { huvud: '408738' },
       e: { huvud: '430548', herr: '81670', dam: '71667', varm: '696618' },
-      p: { rorlig: '24,36', el: '174,82', skatt: '36,00' } }
+      p: { rorlig: '24,36', el: '174,82', skatt: '36,00' } },
+    // UPPDATERING 2026-12-10: november 2026. Ur Kraftringen/Intern_debitering/202611_Intern_debitering_när_priserna_är_klara.jpg
+    //   och fakturan 3228066506 (126 556 kr, 26 508,42 kWh, nätavgift 29,88, El inkl elcert 285,78 = spot 277,69 + rörliga 5,59
+    //   + påslag 2,50, skatt 36,00). Ingående ställningar = oktobers utgående (kedjan stämmer).
+    { key: '2026-11', faktura: '126556', nr: '3228066506', kwhFaktura: '26508,42', facit: 48399,
+      s: {},
+      e: { huvud: '457056', herr: '88482', dam: '77444', varm: '699526' },
+      p: { rorlig: '29,88', el: '285,78', skatt: '36,00' } }
   ];
 
   function kopia(o) { return JSON.parse(JSON.stringify(o)); }
@@ -104,7 +112,7 @@
   // 2. Tillstånd: data per månad (nyckel "ÅÅÅÅ-MM") och vald månad
   // ===================================================================
   var data = {};
-  var valt = '2026-10';   // UPPDATERING 2026-11-09: senaste fasta månad
+  var valt = '2026-11';   // UPPDATERING 2026-12-10: senaste fasta månad
 
   function laddaStandard() {
     data = {};
@@ -243,7 +251,7 @@
     el('p-el').value = d.p.el || '';
     el('p-skatt').value = d.p.skatt || '';
     // "Ta bort månaden" visas bara för en tillagd månad och bara för den sista (annars skulle
-    // kedjan av ingående mätarställningar brytas). Januari–oktober 2026 kan aldrig tas bort.
+    // kedjan av ingående mätarställningar brytas). Januari–november 2026 kan aldrig tas bort.
     var k = nycklar();
     var arSista = k[k.length - 1] === valt;
     el('btn-u-ta-bort').hidden = !(d.extra && arSista);
@@ -257,7 +265,7 @@
     if (!d.extra) {
       h += '<li><b>Återställ månaden:</b> sätter tillbaka de fasta värdena för ' + htmlEscape(namn) +
            ' (hämtade ur fakturan och dagens underlag). Det du själv har ändrat för månaden försvinner.</li>';
-      h += '<li>Januari–oktober 2026 är fasta månader och <b>kan inte tas bort</b>.</li>';
+      h += '<li>Januari–november 2026 är fasta månader och <b>kan inte tas bort</b>.</li>';
     } else {
       h += '<li><b>Återställ månaden:</b> tömmer alla fält för ' + htmlEscape(namn) + ' (månaden finns kvar).</li>';
       h += arSista

@@ -42,15 +42,16 @@ ett annat avtalsnamn eller en ny leverantör (Eneas eller annan), och stanna vid
 Kontrollera i ordning:
 1. **Avtalsraderna** på sida 1–2: elnätsavtal, elhandelsavtal, "Gäller t.o.m." för elhandeln, avtalsform. Oktober: "Rörligt
    kvartspris, Tillsvidare", inget slutdatum. Visas ett slutdatum, en bindningstid, ett annat avtalsnamn eller en ny leverantör?
-2. **Alla prisrader mot föregående faktura** (oktober, 3219468000): spotpris, rörliga kostnader (okt 4,91 öre/kWh), fast påslag
-   (2,50), månadsavgift elhandel (47,20 kr), elöverföring (okt 24,36 öre/kWh), energiskatt (36,00 öre/kWh), fast nätavgift
-   (7 980 kr/mån). Avviker något ska det anges och förklaras, inte bara läggas in.
+2. **Alla prisrader mot föregående faktura** (november, 3228066506): spotpris (nov 277,69), rörliga kostnader (nov 5,59 öre/kWh,
+   okt 4,91), fast påslag (2,50), månadsavgift elhandel (47,20 kr), elöverföring (nov 29,88 öre/kWh, okt 24,36), energiskatt
+   (36,00 öre/kWh), fast nätavgift (7 980 kr/mån). Spot, rörliga kostnader och elöverföring varierar varje månad; påslag,
+   månadsavgift, skatt och fast avgift är villkor. Avviker något ska det anges och förklaras, inte bara läggas in.
 3. **Räkna om fakturan med kod** (inte för hand): kWh × (öre) + fasta avgifter, moms 25 %, och att summa exkl. moms +
    moms = totalbeloppet (öresutjämning högst ±1 kr). Jämför med fakturans egna delsummor.
-4. **kWh och mätarställningar:** avläsning 2026-11-01 ska vara 430 548,26 (oktoberfakturans slutställning) och
+4. **kWh och mätarställningar:** avläsning 2026-12-01 ska vara 457 056,68 (novemberfakturans slutställning) och
    användningen ska stämma med elmätaren i `index.html` (±1 kWh). Mätarnummer och anläggnings-id ska vara samma
    (3838826777640425, 735 999 133 000 151 451).
-5. **Mottagare och uppgifter:** september och oktober har mottagaren "Föreningen Bjerreds Saltsjöbad, Kerstin Gosse,
+5. **Mottagare och uppgifter:** september–november har mottagaren "Föreningen Bjerreds Saltsjöbad, Kerstin Gosse,
    Apotekarevägen 50". Notera om den ändras. Kontrollera även
    fakturadatum, förfallodatum och att beloppet inte är dubbelfakturerat.
 6. **Andra steget:** läs PDF:en en gång till som text (inte bara med kod) och jämför varje belopp med steg 3. Skriv
@@ -492,6 +493,24 @@ och hanteras i `kraftringen.json` (Spotpris) och `STANDARD` (intern debitering).
 - **2n:** delningsbilden visar november (gissning) mot oktober (faktura), og-taggarna skrivna av skriptet (Spotpris v2.4). Bilden är tittad på; förhandsvisningen i delningstjänst är inte testad.
 - **2o:** Spotpris-rubrikerna går t.o.m. november (v2.5). Ankaret i adressen är testat som textlogik, inte i webbläsare. Länkarna mellan Eneas-sidorna och Spotpris är skrivna utan månadsnamn (Eneas 2.7 och 1.5, Spotpris 2.6), och Spotpris har inget månadsavsnitt överst.
 - **Kvar efter fakturan:** 2l, 2n och 2o en gång till, och 2m om Kent vill ha en ny text.
+
+### Det som gjordes den 2026-12-10, kort (november 2026, faktura 3228066506)
+- **Steg 2a:** fakturan (daterad 2026-12-08, förfaller 2027-01-07) läst med kod och kontrollräknad: summa exkl moms 101 245,16 + moms 25 311,30 = 126 556 kr
+  (öresutjämning −0,46). kWh 26 508,42 (430 548,26 → 457 056,68), samma som de 26 508 kWh som lades in 2026-12-05, så ingen justering.
+  Avtalet oförändrat ("Rörligt kvartspris, Tillsvidare", inget slutdatum), samma mottagare, mätare och anläggnings-id. Villkoren oförändrade (påslag 2,50,
+  månadsavgift 47,20, skatt 36,00, fast nätavgift 7 980). Rörliga poster: spot 277,69 (okt 167,41), rörliga kostnader 5,59 (okt 4,91), elöverföring 29,88 (okt 24,36;
+  fakturans belopp ger 29,876). Det empiriska sambandet för elöverföring ger 30,03.
+- **Steg 2b:** kostnad 126 556 kr, 4,77 kr/kWh i `index.html`, `data.html`, `data.md` och `fore_och_efter_ombyggnad.js`. `prognoser.*` berörs inte (ingen prognos för november).
+- **Steg 2i:** `forutsag_manad.py 2026-11 --facit …`: fakturan 126 556 kr mot gissning 125 069 (ver. 1, −1 487) och 126 229 (ver. 2, −327); spot −2,77 respektive +0,56 öre/kWh
+  (ver. 1 inom spannet, ver. 2 strax utanför); M1 −13,62, M2 +13,57. Kontrollräkningen −57 kr är månadsavgiften (som i oktober). `bygg_gissningar_data.py` körd: bara `facit`-blocket
+  för november tillkom i `gissningar_data.js`. Ver. 1 och ver. 2 bedöms efter december.
+- **Steg 2d och 2e:** november i `STANDARD` (`intern_underlag.js`), kedjan stämmer (ingående = oktobers utgående). Kents bild heter
+  `202611_Intern_debitering_när_priserna_är_klara.jpg` (och en tidigare `…_innan_priserna_är_klara.jpg`). Sidan räknar med heltalsställningar: bastu 12 589 (Excel 12 590),
+  restaurang 11 011 kWh och 48 402 kr mot Kents 48 399 kr (+3 kr), vilket ger en varning eftersom gränsen är 2 kr. Version 1.6.
+- **Steg 2f och 2g:** november i `MANADER_JUL_SEP` (Eneas-sidan v2.8, rubriken juli–november) och fakturalänk på Eneas-sidan, intern debitering och Spotpris.
+- **Steg 2l, 2n, 2o:** Diagram 1 får novembers faktura via `gissningar_data.js`; delningsbilden visar november (faktura) 285,78 mot oktober (faktura) 174,82; texten vid Tabell 3 gäller
+  oktober och november; Spotpris v2.7. Bilden är tittad på. Sidorna är **inte** testade i webbläsare (lokal server kunde inte startas i sessionen); `node --check` på alla ändrade JS-filer gick igenom.
+- **Kvar för november:** 2j mail till ekonomiansvarig (lokal skill), 2k flash (utkast visat för Kent), 2m medlemstexter, webbläsartest, och beslut om +3 kr på intern debitering.
 
 ## Ännu inte gjort / öppna beslut
 
