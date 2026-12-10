@@ -229,7 +229,8 @@ månaden för någon annan än Kent, och ingående mätarställning blir fel i e
    ("Januari–[månad] är förifyllda …") samt raden för filen i `Eneas_Samkop_av_El/README.md`.
 6. Lägg en kommentar `// UPPDATERING ÅÅÅÅ-MM-DD: ...` ovanför.
 7. **Verifiera lokalt:** sidan ska visa "✓ Huvudmätarens förbrukning … stämmer med fakturan" och
-   "✓ Totalt N kr mot tidigare debiterat N kr". Avvikelse upp till 2 kr är normal (avrundade ställningar).
+   "✓ Totalt N kr mot tidigare debiterat N kr". Avvikelse upp till 5 kr är normal och godtas av sidan (den räknar med heltalsställningar
+   från bilden, Kents Excel med decimaler; november 2026 gav +3 kr). Över 5 kr visar sidan en varning: leta då efter en felläst siffra.
    Pröva också att öppna med en tom, sparad månad i localStorage (en tom `extra`-månad ska ersättas av
    de fasta värdena, se `las()` i `intern_underlag.js`).
 
@@ -506,11 +507,11 @@ och hanteras i `kraftringen.json` (Spotpris) och `STANDARD` (intern debitering).
   för november tillkom i `gissningar_data.js`. Ver. 1 och ver. 2 bedöms efter december.
 - **Steg 2d och 2e:** november i `STANDARD` (`intern_underlag.js`), kedjan stämmer (ingående = oktobers utgående). Kents bild heter
   `202611_Intern_debitering_när_priserna_är_klara.jpg` (och en tidigare `…_innan_priserna_är_klara.jpg`). Sidan räknar med heltalsställningar: bastu 12 589 (Excel 12 590),
-  restaurang 11 011 kWh och 48 402 kr mot Kents 48 399 kr (+3 kr), vilket ger en varning eftersom gränsen är 2 kr. Version 1.6.
+  restaurang 11 011 kWh och 48 402 kr mot Kents 48 399 kr (+3 kr). Gränsen för varningen är 5 kr (beslut Kent 2026-12-10, tidigare 2 kr), så november visar ✓. Version 1.6.
 - **Steg 2f och 2g:** november i `MANADER_JUL_SEP` (Eneas-sidan v2.8, rubriken juli–november) och fakturalänk på Eneas-sidan, intern debitering och Spotpris.
 - **Steg 2l, 2n, 2o:** Diagram 1 får novembers faktura via `gissningar_data.js`; delningsbilden visar november (faktura) 285,78 mot oktober (faktura) 174,82; texten vid Tabell 3 gäller
   oktober och november; Spotpris v2.7. Bilden är tittad på. Sidorna är **inte** testade i webbläsare (lokal server kunde inte startas i sessionen); `node --check` på alla ändrade JS-filer gick igenom.
-- **Kvar för november:** 2j mail till ekonomiansvarig (lokal skill), 2k flash (utkast visat för Kent), 2m medlemstexter, webbläsartest, och beslut om +3 kr på intern debitering.
+- **Kvar för november:** 2j mail till ekonomiansvarig (lokal skill), 2k flash (utkast visat för Kent), 2m medlemstexter, och webbläsartest.
 
 ## Ännu inte gjort / öppna beslut
 

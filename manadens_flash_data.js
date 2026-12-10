@@ -23,6 +23,25 @@
      kalla      valfritt: var siffrorna kommer från
 */
 window.MANADENS_FLASH = [
+  // UPPDATERING 2026-12-10: november 2026 (faktura 3228066506).
+  {
+    id: '2026-11',
+    manad: 'November 2026',
+    publicerad: '2026-12-10',
+    rubrik: 'November: 71 % dyrare faktura, både mer el och högre pris',
+    nyckelrad: 'Elbörsens pris steg från 167,41 till 277,69 öre/kWh.',
+    text: [
+      'Fakturan för november blev 126 556 kr mot 74 150 kr i oktober, alltså 52 406 kr (cirka 71 %) mer.',
+      'Förbrukningen steg till 26 508 kWh från 21 810 kWh i oktober (+22 %). Med oktobers pris per kWh hade den ökningen kostat ' +
+        'cirka 16 000 kr. Resten, cirka 36 000 kr, beror på att varje kWh blev dyrare: 4,77 kr mot 3,40 kr i oktober. ' +
+        'Spotpriset på fakturan var 277,69 öre/kWh mot 167,41 öre/kWh i oktober.',
+      'Villkoren i elavtalet är desamma som i oktober (fast påslag 2,50 öre/kWh och månadsavgift 47,20 kr exkl. moms).'
+    ],
+    lar: 'Kronor per kWh är hela fakturan delad med förbrukningen: spotpris, påslag, nätavgifter, energiskatt och moms. ' +
+         'Därför är den betydligt högre än spotpriset.',
+    lank: { text: 'Spotpris månad för månad', href: 'Spotpris/spotpris.html' },
+    kalla: 'Kraftringens fakturor för oktober och november 2026.'
+  },
   {
     id: '2026-10',
     manad: 'Oktober 2026',

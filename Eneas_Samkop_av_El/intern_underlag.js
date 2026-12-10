@@ -23,7 +23,7 @@
   UPPDATERING 2026-10-06: Första versionen (1.0).
   UPPDATERING 2026-10-08: Juli, augusti och september 2026 inlagda som fasta månader (se STANDARD).
   UPPDATERING 2026-11-09: Oktober 2026 inlagd som fast månad, med egen ingående huvudmätare (se startText).
-  UPPDATERING 2026-12-10: November 2026 inlagd som fast månad.
+  UPPDATERING 2026-12-10: November 2026 inlagd som fast månad. Varning mot debiterat belopp först vid mer än 5 kr (tidigare gräns 2 kr).
   UPPDATERING 2026-10-06: Raden "El inkl Elcert (1,7 öre/kWh)" heter nu "El (spot + rörliga + påslag)",
   eftersom fakturan inte säger att elcertifikat ingår (granskning 2, avsnitt 5a).
 */
@@ -313,7 +313,9 @@
     }
     if (typeof d.facit === 'number' && b.tot !== null) {
       var avv = b.tot - d.facit;
-      h += Math.abs(avv) <= 2
+      // UPPDATERING 2026-12-10: gränsen höjd från 2 till 5 kr (Kent). Sidan räknar med heltalsställningar från bilderna,
+      //   Kents Excel med decimaler; november gav +3 kr (restaurang 11 011 mot 11 010,41 kWh).
+      h += Math.abs(avv) <= 5
         ? '<p class="ok">✓ Totalt ' + fmt(b.tot) + ' kr mot tidigare debiterat ' + fmt(d.facit) + ' kr (avvikelse ' + fmt(avv) + ' kr, avrundade mätarställningar).</p>'
         : '<p class="varning">⚠ Totalt ' + fmt(b.tot) + ' kr avviker från tidigare debiterat ' + fmt(d.facit) + ' kr med ' + fmt(avv) + ' kr.</p>';
     }
