@@ -1,4 +1,5 @@
-// Senare öppning av badet. Version 1.0, 2026-12-13.
+// Senare öppning av badet. Version 1.1, 2026-12-13.
+// UPPDATERING 2026-12-13: stapeldiagram även för kronor.
 // Data: oppettider_data.js (skapas av bygg_profiler.py).
 (function () {
   "use strict";
@@ -92,27 +93,31 @@
     document.getElementById("tabellrader").innerHTML = rader.join("");
   }
 
-  function diagramStaplar(m, vald) {
-    var alla = STEG.map(function (t) { return { t: t, kwh: rakna(m, t).kwh }; });
-    var max = Math.max.apply(null, alla.map(function (a) { return a.kwh; }));
-    var topp = Math.ceil(max / 1000) * 1000;
+  // falt: "kwh" eller "kr" (utan moms).
+  function diagramStaplar(m, vald, falt, id, etikett) {
+    var alla = STEG.map(function (t) { return { t: t, v: rakna(m, t)[falt] }; });
+    var max = Math.max.apply(null, alla.map(function (a) { return a.v; }));
+    var grov = max / 5;
+    var bas = Math.pow(10, Math.floor(Math.log10(grov)));
+    var steg = bas * [1, 2, 5, 10].filter(function (k) { return k * bas >= grov; })[0];
+    var topp = Math.ceil(max / steg) * steg;
     var y = function (v) { return 280 - v / topp * 260; };
-    var svg = '<svg viewBox="0 0 720 320" role="img" aria-label="Sparade kWh per månad för varje öppningstid">';
-    for (var v = 0; v <= topp; v += 1000) {
-      svg += '<line x1="60" x2="715" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#d5dde5"/>' +
-        '<text x="54" y="' + (y(v) + 5) + '" text-anchor="end">' + tal(v) + "</text>";
+    var svg = '<svg viewBox="0 0 720 320" role="img" aria-label="' + etikett + '">';
+    for (var v = 0; v <= topp; v += steg) {
+      svg += '<line x1="72" x2="715" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#d5dde5"/>' +
+        '<text x="66" y="' + (y(v) + 5) + '" text-anchor="end">' + tal(v) + "</text>";
     }
     alla.forEach(function (a, i) {
-      var x = 66 + i * 54;
-      svg += '<rect x="' + x + '" y="' + y(a.kwh * ANDEL.trolig) + '" width="40" height="' +
-        (280 - y(a.kwh * ANDEL.trolig)) + '" fill="' + (a.t === vald ? "#14568c" : "#8db8dc") + '"/>' +
-        '<line x1="' + (x + 20) + '" x2="' + (x + 20) + '" y1="' + y(a.kwh * ANDEL.hog) +
-        '" y2="' + y(a.kwh * ANDEL.lag) + '" stroke="#1c2833" stroke-width="2"/>';
+      var x = 78 + i * 53;
+      svg += '<rect x="' + x + '" y="' + y(a.v * ANDEL.trolig) + '" width="40" height="' +
+        (280 - y(a.v * ANDEL.trolig)) + '" fill="' + (a.t === vald ? "#14568c" : "#8db8dc") + '"/>' +
+        '<line x1="' + (x + 20) + '" x2="' + (x + 20) + '" y1="' + y(a.v * ANDEL.hog) +
+        '" y2="' + y(a.v * ANDEL.lag) + '" stroke="#1c2833" stroke-width="2"/>';
       if (i % 2 === 1) {
         svg += '<text x="' + (x + 20) + '" y="304" text-anchor="middle">' + klocka(a.t) + "</text>";
       }
     });
-    document.getElementById("diagram1").innerHTML = svg + "</svg>";
+    document.getElementById(id).innerHTML = svg + "</svg>";
   }
 
   function diagramDygn(m, vald) {
@@ -135,7 +140,7 @@
     for (var h = 0; h <= 24; h += 4) {
       svg += '<text x="' + Math.min(50 + h * 27.6, 700) + '" y="284" text-anchor="middle">' + h + "</text>";
     }
-    document.getElementById("diagram2").innerHTML =
+    document.getElementById("diagram3").innerHTML =
       svg + linje(p.idag, "#99a3ad", 5) + linje(p.ny, "#14568c", 2.5) + "</svg>";
   }
 
@@ -144,7 +149,8 @@
     var m = DATA[valManad.value];
     sammanfatta(m, NAMN[valManad.value], timmar);
     tabell(m, timmar);
-    diagramStaplar(m, timmar);
+    diagramStaplar(m, timmar, "kwh", "diagram1", "Sparade kWh per månad för varje öppningstid");
+    diagramStaplar(m, timmar, "kr", "diagram2", "Sparade kronor per månad för varje öppningstid, exklusive moms");
     diagramDygn(m, timmar);
   }
 

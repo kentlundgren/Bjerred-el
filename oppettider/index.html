@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="sv">
-<!-- Kortare öppettider på badet: vad sparas? Ny sida 2026-12-13, version 1.0. -->
+<!-- Kortare öppettider på badet: vad sparas? Ny sida 2026-12-13, version 1.0.
+     UPPDATERING 2026-12-13: nytt Diagram 2 (kronor), dygnsdiagrammet är Diagram 3,
+     stycke om vintermånaderna. Version 1.1. -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -73,11 +75,27 @@
   </figure>
 
   <figure>
-    <figcaption id="Diagram2">Diagram 2. Ett dygn före och efter, måndagar och tisdagar (kW)</figcaption>
+    <figcaption id="Diagram2">Diagram 2. Sparade kronor per månad för varje öppningstid, exklusive moms</figcaption>
     <div id="diagram2" class="diagram"></div>
+    <p class="not">Stapeln visar det troliga värdet och strecket spannet. Med moms blir beloppen 25 % högre.</p>
+  </figure>
+
+  <figure>
+    <figcaption id="Diagram3">Diagram 3. Ett dygn före och efter, måndagar och tisdagar (kW)</figcaption>
+    <div id="diagram3" class="diagram"></div>
     <p class="not">Grå linje: uppmätt förbrukning i dag. Blå linje: beräknad förbrukning vid den
       valda öppningstiden, i det höga utfallet. Uppvärmningstoppen flyttas fram.</p>
   </figure>
+
+  <h2 id="vintern">Gäller siffran hela vintern?</h2>
+  <p>Ungefär, för sparade kWh. Samma räkning för öppning 12.00 ger i det troliga fallet cirka
+    2 100 kWh för november 2025, 2 600 för december 2025, 1 800 för januari 2026, 2 200 för
+    februari 2026 och 2 300 för november 2026. Det ligger inom sidans felmarginal, så omkring
+    2 300 kWh per månad är ett rimligt antagande för november–februari.</p>
+  <p>Den totala förbrukningen är däremot inte lika stor: januari och februari 2026 var kallare
+    (i medel −0,9 °C mot 4–6 °C i november) och drog omkring en fjärdedel mer el per dag.
+    Kronorna kan skilja mycket mer än kWh, eftersom spotpriset ändras. Före maj 2026 öppnade
+    badet 06.00, så jämförelsen med de tidigare månaderna är ungefärlig.</p>
 
   <h2 id="metod">Så är det räknat</h2>
   <ol class="steg">
@@ -126,7 +144,7 @@
       <em>(Avgifter per kWh.)</em></li>
   </ul>
 
-  <footer><p>Version 1.0 · 2026-12-13 · Kent Lundgren</p></footer>
+  <footer><p>Version 1.1 · 2026-12-13 · Kent Lundgren</p></footer>
 </main>
 
 <div id="meddelande" class="meddelande" role="status" hidden></div>

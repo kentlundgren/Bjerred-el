@@ -1,13 +1,13 @@
 # PRD: simulering av kortare öppettider på badet
 
-Version 0.7 · 2026-12-13 · utkast för gemensam planering · Kent Lundgren
+Version 0.8 · 2026-12-13 · utkast för gemensam planering · Kent Lundgren
 
 Inga ändrade öppettider är beslutade. Dokumentet beskriver ett räkneverktyg.
 
-**Version 1.0 av sidan finns** ([index.html](index.html)) och räknar enligt avsnitt 0.
+**Version 1.1 av sidan finns** ([index.html](index.html)) och räknar enligt avsnitt 0.
 Tabell 5 och 6 längre ned är tidigare, grövre räkneexempel med bastumätarens medeleffekt.
 
-## 0. Metoden i sidans version 1.0
+## 0. Metoden i sidans version 1.1
 
 - **Profil:** måndagar och tisdagar i vald månad (maj–november 2026), då restaurangen är stängd.
 - **Besparing:** uppvärmningstoppen kl. 07 flyttas lika mycket som öppningen, och de följande
@@ -315,6 +315,7 @@ testerna kan jämföra mot.
 
 ## Ändringslogg
 
+- 0.8 (2026-12-13): sidan 1.1 med diagram i kronor. Besparingen vid öppning 12.00 är ungefär lika stor i kWh november–februari (1 800–2 600 kWh, troligt värde), trots att januari och februari drar mer el totalt.
 - 0.7 (2026-12-13): sidans version 1.0 byggd; metoden bygger på måndags- och tisdagsprofilen i timvärdena.
 - 0.6 (2026-12-13): belopp med och utan moms och andelar (Tabell 6), bastuns temperatur ur MySentio.
 - 0.5 (2026-12-13): förslaget om öppning 12.00, steg om 30 minuter, avsnitt om avkylning och utetemperatur, 2025 års data, krav F13–F15.
