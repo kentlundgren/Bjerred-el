@@ -14,6 +14,7 @@ Siffrorna bygger på mätdata och antaganden, är inte kvalitetssäkrade och ska
 | [`oppettider.js`](https://github.com/kentlundgren/Bjerred-el/blob/main/oppettider/oppettider.js) | Beräkning, tabell och diagram |
 | [`oppettider_data.js`](https://github.com/kentlundgren/Bjerred-el/blob/main/oppettider/oppettider_data.js) | Månadsprofiler och priser, skapas av skriptet |
 | [`bygg_profiler.py`](https://github.com/kentlundgren/Bjerred-el/blob/main/oppettider/bygg_profiler.py) | Bygger datafilen: `python bygg_profiler.py` |
+| [`og-oppettider.jpg`](https://kentlundgren.github.io/Bjerred-el/oppettider/og-oppettider.jpg), [`bygg_og_bild.py`](https://github.com/kentlundgren/Bjerred-el/blob/main/oppettider/bygg_og_bild.py) | Delningsbilden och skriptet som ritar den: `python bygg_og_bild.py` |
 | [`PRD.md`](https://github.com/kentlundgren/Bjerred-el/blob/main/oppettider/PRD.md) | Krav, metod och öppna frågor |
 
 Direktlänk till ett scenario:
