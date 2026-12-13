@@ -1,0 +1,204 @@
+# PRD: simulering av kortare öppettider på badet
+
+Version 0.3 · 2026-12-13 · utkast för gemensam planering · Kent Lundgren
+
+Inga ändrade öppettider är beslutade. Dokumentet beskriver ett räkneverktyg.
+
+## 1. Syfte
+
+Visa ungefär hur många kWh och kronor som kan sparas per dag och per månad om badet
+under en begränsad tid har kortare öppettider, till exempel medan elpriset är högt.
+Flera scenarier ska kunna jämföras mot nuläget. Nuläget ändras aldrig av simuleringen.
+
+Verktyget ska svara på:
+
+1. Hur många kWh sparas per dag och per månad i varje scenario?
+2. Vad är det värt i kronor vid en viss månads elpris?
+3. Hur många öppettimmar tas bort, och hur många kWh ger varje borttagen timme?
+4. Hur säker är siffran?
+
+## 2. Utgångsläge
+
+**Tabell 1. Utgångsläge**
+
+| Uppgift | Värde | Källa | Säkerhet |
+|---|---|---|---|
+| Badets öppettider | 07.30–22.00 alla dagar, bastun stänger 21.45 | [Badets webbplats](https://bjerredskallbadhus.se/badet/), läst 2026-10-07 och 2026-10-15 | Ska bekräftas, webbplatsen svarade inte 2026-12-13 |
+| Bastuaggregat | 2 st, 36 kW vardera (72 kW) | [`Spotpris/README.md`](../Spotpris/README.md) | Uppgift i projektet |
+| Bastuns elmätare, november 2026 | 12 590 kWh, cirka 420 kWh per dag | [`data.md`](../data.md) | Mätt |
+| Förbrukning timme för timme, hela anläggningen, november 2026 | 8 015 timvärden januari–november 2026, summa 280 146 kWh | Excelfil från elnätsföretaget, lokal (publiceras inte) | Mätt. Månadssummorna avviker högst 12 kWh från `data.md`; en timme saknas vid höstens tidsomställning |
+| Varmvatten, november 2026 | 2 908 kWh | [`data.md`](../data.md) | Mätt |
+| Värde av en sparad kWh, november 2026 | cirka 4,40 kr inklusive moms (spotpris 277,69, rörliga 5,59, påslag 2,50, elöverföring 29,88 och energiskatt 36,00 öre, plus 25 % moms) | [Kraftringens faktura 3228066506](../Kraftringen/Fakturor/202611_Kraftringen_Nov_2026_3228066506.pdf) | Fakturans månadssnitt |
+
+Fakturan för november har ingen effektavgift. Fast avgift och månadsavgift påverkas
+inte av öppettiderna.
+
+## 3. Avgränsning
+
+**Ingår:** badet (bastu), med varmvatten som ett tillval.
+
+**Ingår inte i första versionen:** restaurangens öppettider, ändrad bastutemperatur,
+effekten på medlemsantal och intäkter.
+
+## 4. Beräkningsmodell
+
+### 4.1 Varför timmar gånger effekt inte räcker
+
+En varm bastu som stängs slutar att förlora värme till omgivningen i samma takt, men
+stenar och rum måste värmas upp igen. Hur stor del av elen under en stängd timme som
+faktiskt sparas beror på när timmen tas bort:
+
+- **Senare öppning eller tidigare stängning:** nästan hela effekten för att hålla värmen sparas.
+- **Stängt mitt på dagen:** en del går tillbaka i återuppvärmningen.
+- **Stängt en hel dag:** störst besparing per tillfälle, men uppvärmningen från kallt kostar något.
+
+### 4.2 Formel
+
+`besparing (kWh per dag) = P × h × f`
+
+| Beteckning | Betydelse | Startvärde |
+|---|---|---|
+| P | medeleffekt (kW) för att hålla bastun igång | cirka 28 kW (420 kWh delat på 15 timmar, klockan 07–22) |
+| h | borttagna timmar per dag | ges av scenariot |
+| f | andel som faktiskt sparas, 0–1 | antagande: 0,5–1,0 beroende på typ av stängning, tills en mätning finns |
+
+Resultatet visas alltid som ett spann (lågt, troligt, högt).
+
+**Grov storleksordning för en borttagen timme per dag, november 2026:**
+14–27 kWh per dag, 400–800 kWh per månad, cirka 1 800–3 600 kr per månad.
+Det är en uppskattning, inte en mätning.
+
+### 4.3 Vad timvärdena visar
+
+**Tabell 5. Medeleffekt i kW för hela anläggningen, 2026**
+
+| Klockslag | Januari–april | Maj–september | Oktober–november |
+|---|---|---|---|
+| 00–05 (natt) | 16 | 9 | 10 |
+| 05–06 | 66 | 9 | 10 |
+| 06–07 | 39 | 10 | 12 |
+| 07–08 | 39 | 54 | 60 |
+| 08–12 | 40–51 | 30–40 | 36–40 |
+| 12–17 | 53–58 | 41–42 | 43–51 |
+| 17–21 | 58–64 | 44–49 | 52–57 |
+| 21–22 | 46 | 37 | 38 |
+| 22–24 | 19–23 | 10–13 | 11–14 |
+
+- **Uppvärmningen följer öppettiden.** Januari–april kommer toppen 05–06, från maj 07–08.
+  Det stämmer med att badet tidigare öppnade 06.00 och nu öppnar 07.30, och visar att en
+  tidsstämpel i filen avser början på timmen.
+- **Nattförbrukningen beror på årstiden:** cirka 20 kW i januari och februari, 8–12 kW
+  resten av året. Den finns kvar när badet är stängt och kan inte räknas som besparing.
+- Timvärdena gäller hela anläggningen. Restaurangen ingår.
+
+**Vad säger året om f?**
+
+- **April mot maj (öppningen flyttad 1,5 timme):** timmarna 05–09 gav cirka 50 kWh lägre
+  förbrukning per dag, omkring 30 kWh per timme. Väder och annat skiljer också månaderna.
+- **Enstaka dagar med avbrott eller sen start** (11 och 12 september, 24 oktober och
+  19 november, orsaker okända): förmiddagen gav 60–110 kWh lägre förbrukning än samma
+  veckodag veckorna runt om, men hela dygnet bara 0–85 kWh lägre. En del tas alltså
+  igen senare på dagen.
+
+Enskilda dagar varierar för mycket för att ge ett säkert värde på f. Spannet 0,5–1,0 för
+stängning i kanten behålls tills en planerad provvecka har gjorts.
+
+### 4.4 Pris
+
+- **Nivå 1:** månadens snittpris ur fakturan (Tabell 1).
+- **Nivå 2:** spotpriset för just de borttagna timmarna, ur
+  [`Spotpris/data/`](../Spotpris/data/). En kvällstimme och en förmiddagstimme kan vara
+  olika mycket värda.
+
+## 5. Scenarier
+
+**Tabell 2. Scenarier**
+
+| Nr | Scenario | Exempel | Typ av stängning |
+|---|---|---|---|
+| S0 | Nuläge | 07.30–22.00 alla dagar | jämförelsebas, låst |
+| S1 | Senare öppning | 09.00–22.00 | i kanten |
+| S2 | Tidigare stängning | 07.30–20.00 | i kanten |
+| S3 | Stängt mitt på dagen | stängt 11.00–14.00 | mitt på dagen |
+| S4 | En stängningsdag i veckan | stängt måndagar | hel dag |
+| S5 | En bastu avstängd vid få besök | vissa timmar eller dagar | halv effekt |
+| S6 | Eget scenario | fria tider per veckodag | blandat |
+
+S5 kräver att det går att ordna för damer och herrar, vilket är en verksamhetsfråga.
+
+## 6. Funktionella krav
+
+**Tabell 3. Funktionella krav**
+
+| Nr | Krav |
+|---|---|
+| F1 | Nuläget (S0) finns förifyllt och kan inte skrivas över av ett scenario. |
+| F2 | Öppnings- och stängningstid anges per veckodag. En dag kan markeras stängd. |
+| F3 | Antagandena P, f och förvärmningstid går att ändra. Inmatningsfält har gul bakgrund. |
+| F4 | En giltighetsperiod anges (från och till), eftersom sänkningen är tillfällig. |
+| F5 | Resultat per dag, per månad och för hela perioden, i kWh och kr, som spann. |
+| F6 | Upp till fyra scenarier visas sida vid sida i en tabell och ett stapeldiagram. |
+| F7 | Ett scenario kan delas med en länk (inställningarna ligger i adressen). |
+| F8 | Varje siffra märks som mätt, hämtad ur faktura eller antagen. |
+| F9 | Ett mätläge: inmatning av bastumätarens ställning vid provveckor, som räknar fram P och f. |
+| F10 | Nuläget bygger på vald månads uppmätta medelprofil per veckodag och timme. |
+
+Teckenregel: kostnader skrivs som negativa tal. Besparingen är scenariots kostnad minus
+nulägets kostnad och blir positiv när scenariot är billigare. Sparade kWh visas som
+positiva tal. Konventionen står vid varje tabell på sidan.
+
+## 7. Så blir siffrorna säkrare
+
+1. **Timvärden.** Januari–november 2026 finns. December läggs till när månaden är slut.
+2. **Nattavläsning.** Bastuns elmätare läses vid stängning och före uppvärmning några dygn.
+3. **Provvecka.** En vecka med till exempel en timme senare öppning jämförs med en vanlig
+   vecka. Utetemperaturen noteras, eftersom den påverkar förbrukningen.
+
+## 8. Teknik och placering
+
+Fristående sida utan ramverk, i en egen mapp: `oppettider/` med `oppettider.html`,
+`oppettider.css`, `oppettider.js` och `README.md`. Beräkningen ligger i en egen funktion
+så att den kan testas. Skriptet `bygg_profiler.py` läser mätfilen lokalt och skriver
+medelprofilerna (månad × veckodag × timme) till `oppettider_data.js`. Sidan får bara innehålla medelprofiler per timme och
+veckodag, inte mätfilen (samma princip som i `Spotpris/PRD.md`, fråga 13). Befintliga sidor ändras inte, utöver en länk när sidan är klar.
+
+## 9. Acceptanskriterier
+
+- S0 jämfört med sig självt ger 0 kWh och 0 kr.
+- En borttagen timme varje dag ger P × f × antal dagar.
+- Ett scenario som tar bort mer än bastuns uppmätta förbrukning stoppas med en förklaring.
+- Sidan fungerar från fil, utan nätverk, och i 375 px bredd.
+
+## 10. Kontrollpunkt före kod: SPEC.md
+
+Innan sidan byggs skrivs `SPEC.md` med exakta formler, datafält, gränsfall (dag stängd,
+förvärmning som går förbi midnatt, månader med olika antal dagar) och räkneexempel som
+testerna kan jämföra mot.
+
+## 11. Öppna frågor
+
+**Tabell 4. Öppna frågor**
+
+| Nr | Fråga | Förslag |
+|---|---|---|
+| 1 | Vad hände de avvikande dagarna (11 och 12 september, 24 oktober, 19 november)? | Okänt för 19 november. Ingen mer utredning krävs för version 1. |
+| 2 | Styrs aggregaten av timer, och vilka tider är inställda? | Timvärdena tyder på start strax före öppning. Bekräfta med den som sköter anläggningen. |
+| 3 | Vilka scenarier är praktiskt möjliga? | S1, S2 och S4 först. |
+| 4 | Ska varmvattnet räknas som möjlig besparing? | Nej i första versionen. |
+| 5 | Får föreningen dra av momsen? | Visa kronor både med och utan moms tills det är klarlagt. |
+| 6 | Finns besöken per timme? | Utan dem går det inte att säga hur många besökare som berörs. |
+| 7 | Ska sidan vara öppen eller intern? | Repot är publikt. Förslag om kortare öppettider kan väcka frågor bland medlemmarna. |
+
+## 12. Steg
+
+1. Svar på frågorna i avsnitt 11.
+2. `SPEC.md`.
+3. Version 1: S0–S4 och S6, månadens snittpris, spann.
+4. Mätning (avsnitt 7) och uppdaterade P och f.
+5. Version 2: spotpris per timme och S5.
+
+## Ändringslogg
+
+- 0.3 (2026-12-13): timvärden januari–november, omarbetat avsnitt 4.3 och krav F10.
+- 0.2 (2026-12-13): timvärden för november inlagda i underlaget, ny Tabell 5.
+- 0.1 (2026-12-13): första utkastet.
