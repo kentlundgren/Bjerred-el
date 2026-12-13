@@ -39,5 +39,5 @@ $RECYCLE.BIN/
 # Det gällande avtalet (261106) ligger publikt i Eneas_Samkop_av_El/avtal/ enligt Kents beslut 2026-11-06.
 Eneas_Samkop_av_El/Avtal*.pdf
 
-# Elmätarens tim- och kvartsvärden: lokala underlag, publiceras inte (repot är publikt).
-Kraftringen/Forbrukning/
+# Excels låsfiler (skapas när en arbetsbok är öppen och innehåller användarnamnet).
+~$*

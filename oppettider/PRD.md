@@ -1,6 +1,6 @@
 # PRD: simulering av kortare öppettider på badet
 
-Version 0.3 · 2026-12-13 · utkast för gemensam planering · Kent Lundgren
+Version 0.4 · 2026-12-13 · utkast för gemensam planering · Kent Lundgren
 
 Inga ändrade öppettider är beslutade. Dokumentet beskriver ett räkneverktyg.
 
@@ -26,7 +26,7 @@ Verktyget ska svara på:
 | Badets öppettider | 07.30–22.00 alla dagar, bastun stänger 21.45 | [Badets webbplats](https://bjerredskallbadhus.se/badet/), läst 2026-10-07 och 2026-10-15 | Ska bekräftas, webbplatsen svarade inte 2026-12-13 |
 | Bastuaggregat | 2 st, 36 kW vardera (72 kW) | [`Spotpris/README.md`](../Spotpris/README.md) | Uppgift i projektet |
 | Bastuns elmätare, november 2026 | 12 590 kWh, cirka 420 kWh per dag | [`data.md`](../data.md) | Mätt |
-| Förbrukning timme för timme, hela anläggningen, november 2026 | 8 015 timvärden januari–november 2026, summa 280 146 kWh | Excelfil från elnätsföretaget, lokal (publiceras inte) | Mätt. Månadssummorna avviker högst 12 kWh från `data.md`; en timme saknas vid höstens tidsomställning |
+| Förbrukning timme för timme, hela anläggningen, november 2026 | 8 015 timvärden januari–november 2026, summa 280 146 kWh | Excelfiler från elnätsföretaget i [`Kraftringen/Forbrukning/`](https://github.com/kentlundgren/Bjerred-el/tree/main/Kraftringen/Forbrukning) | Mätt. Månadssummorna avviker högst 12 kWh från `data.md`; en timme saknas vid höstens tidsomställning |
 | Varmvatten, november 2026 | 2 908 kWh | [`data.md`](../data.md) | Mätt |
 | Värde av en sparad kWh, november 2026 | cirka 4,40 kr inklusive moms (spotpris 277,69, rörliga 5,59, påslag 2,50, elöverföring 29,88 och energiskatt 36,00 öre, plus 25 % moms) | [Kraftringens faktura 3228066506](../Kraftringen/Fakturor/202611_Kraftringen_Nov_2026_3228066506.pdf) | Fakturans månadssnitt |
 
@@ -70,7 +70,7 @@ Det är en uppskattning, inte en mätning.
 
 ### 4.3 Vad timvärdena visar
 
-**Tabell 5. Medeleffekt i kW för hela anläggningen, 2026**
+**Tabell 2. Medeleffekt i kW för hela anläggningen, 2026**
 
 | Klockslag | Januari–april | Maj–september | Oktober–november |
 |---|---|---|---|
@@ -112,7 +112,7 @@ stängning i kanten behålls tills en planerad provvecka har gjorts.
 
 ## 5. Scenarier
 
-**Tabell 2. Scenarier**
+**Tabell 3. Scenarier**
 
 | Nr | Scenario | Exempel | Typ av stängning |
 |---|---|---|---|
@@ -125,10 +125,38 @@ stängning i kanten behålls tills en planerad provvecka har gjorts.
 | S6 | Eget scenario | fria tider per veckodag | blandat |
 
 S5 kräver att det går att ordna för damer och herrar, vilket är en verksamhetsfråga.
+Version 1 visar S1, S2 och S4 förifyllda.
+
+### 5.1 Räkneexempel: november 2026
+
+**Tabell 4. Besparing per scenario med novembers spotpriser**
+
+| Scenario | Borttagna timmar | kWh per dag | kWh per månad | Kronor per kWh | Kronor per månad |
+|---|---|---|---|---|---|
+| S1: öppna 09.00 | 1,5 per dag | 21–42 | 630–1 260 | 4,62 | 2 900–5 800 |
+| S2: stäng 20.00 | 2 per dag | 28–56 | 840–1 680 | 4,29 | 3 600–7 200 |
+| S4: stängt måndagar (5 dagar) | 15 per stängd dag | 290–420 per stängd dag | 1 470–2 100 | 5,16 | 7 600–10 800 |
+
+Besparingen visas som positiva tal. Kronor inklusive moms. P = 28 kW; f = 0,5–1,0 för
+S1 och S2 och 0,7–1,0 för S4 (antaganden). Priset är spotpriset för just de borttagna
+timmarna plus fakturans rörliga poster. Restaurangens förbrukning ingår inte.
+
+### 5.2 Sidans utformning
+
+Uppifrån och ned:
+
+1. **Val av underlag:** månad (januari–november 2026), vilken styr profil och pris.
+2. **Öppettider:** en rad per veckodag med nuläget i låsta fält och scenariot i gula fält.
+3. **Resultat:** kWh och kronor per dag, per månad och för vald period, som spann.
+4. **Dygnsdiagram:** nulägets uppmätta profil och scenariots uppskattade profil i samma diagram.
+5. **Jämförelse:** upp till fyra scenarier i tabell och stapeldiagram.
+6. **Netto:** besparingen plus ett eventuellt intäktsbortfall, som användaren själv
+   uppskattar och anger som negativt tal.
+7. **Antaganden och mätdata:** P, f, förvärmning och länkar till mätfilerna.
 
 ## 6. Funktionella krav
 
-**Tabell 3. Funktionella krav**
+**Tabell 5. Funktionella krav**
 
 | Nr | Krav |
 |---|---|
@@ -142,6 +170,8 @@ S5 kräver att det går att ordna för damer och herrar, vilket är en verksamhe
 | F8 | Varje siffra märks som mätt, hämtad ur faktura eller antagen. |
 | F9 | Ett mätläge: inmatning av bastumätarens ställning vid provveckor, som räknar fram P och f. |
 | F10 | Nuläget bygger på vald månads uppmätta medelprofil per veckodag och timme. |
+| F11 | Netto per månad: besparing plus angivet intäktsbortfall (negativt). |
+| F12 | Mätdata timme för timme finns öppet: originalfilerna och en CSV-fil som GitHub visar som tabell, länkade från sidan. |
 
 Teckenregel: kostnader skrivs som negativa tal. Besparingen är scenariots kostnad minus
 nulägets kostnad och blir positiv när scenariot är billigare. Sparade kWh visas som
@@ -158,9 +188,13 @@ positiva tal. Konventionen står vid varje tabell på sidan.
 
 Fristående sida utan ramverk, i en egen mapp: `oppettider/` med `oppettider.html`,
 `oppettider.css`, `oppettider.js` och `README.md`. Beräkningen ligger i en egen funktion
-så att den kan testas. Skriptet `bygg_profiler.py` läser mätfilen lokalt och skriver
-medelprofilerna (månad × veckodag × timme) till `oppettider_data.js`. Sidan får bara innehålla medelprofiler per timme och
-veckodag, inte mätfilen (samma princip som i `Spotpris/PRD.md`, fråga 13). Befintliga sidor ändras inte, utöver en länk när sidan är klar.
+så att den kan testas.
+
+Skriptet `bygg_profiler.py` läser mätfilerna, skriver medelprofilerna (månad × veckodag ×
+timme) till `oppettider_data.js` och skriver CSV-filen (F12).
+
+Mätfilerna publiceras i repot (beslut 2026-12-13), så att den som vill kan kontrollera
+underlaget. Befintliga sidor ändras inte, utöver en länk när sidan är klar.
 
 ## 9. Acceptanskriterier
 
@@ -177,7 +211,7 @@ testerna kan jämföra mot.
 
 ## 11. Öppna frågor
 
-**Tabell 4. Öppna frågor**
+**Tabell 6. Öppna frågor**
 
 | Nr | Fråga | Förslag |
 |---|---|---|
@@ -199,6 +233,7 @@ testerna kan jämföra mot.
 
 ## Ändringslogg
 
+- 0.4 (2026-12-13): mätfilerna publiceras, räkneexempel för november, sidans utformning, krav F11 och F12.
 - 0.3 (2026-12-13): timvärden januari–november, omarbetat avsnitt 4.3 och krav F10.
 - 0.2 (2026-12-13): timvärden för november inlagda i underlaget, ny Tabell 5.
 - 0.1 (2026-12-13): första utkastet.
