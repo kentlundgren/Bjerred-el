@@ -3,7 +3,7 @@ window.OPPETTIDER_DATA = {
  "2026-05": {
   "dagar": 31,
   "profilDagar": 8,
-  "kwhTotalt": 23936.7,
+  "kwhBad": 11511,
   "natt": 10.116,
   "profil": [
    10.357,
@@ -57,12 +57,13 @@ window.OPPETTIDER_DATA = {
    137.356,
    122.785
   ],
-  "avgifter": 63.2
+  "avgifter": 63.2,
+  "medelpris": 1.5139
  },
  "2026-06": {
   "dagar": 30,
   "profilDagar": 10,
-  "kwhTotalt": 20615.28,
+  "kwhBad": 8853,
   "natt": 8.443,
   "profil": [
    9.246,
@@ -116,12 +117,13 @@ window.OPPETTIDER_DATA = {
    158.302,
    135.875
   ],
-  "avgifter": 63.35
+  "avgifter": 63.35,
+  "medelpris": 1.6344
  },
  "2026-07": {
   "dagar": 31,
   "profilDagar": 8,
-  "kwhTotalt": 21584.64,
+  "kwhBad": 10424,
   "natt": 9.51,
   "profil": [
    10.08,
@@ -175,12 +177,13 @@ window.OPPETTIDER_DATA = {
    134.98,
    120.952
   ],
-  "avgifter": 62.75
+  "avgifter": 62.75,
+  "medelpris": 1.4196
  },
  "2026-08": {
   "dagar": 31,
   "profilDagar": 9,
-  "kwhTotalt": 21835.56,
+  "kwhBad": 10526,
   "natt": 7.555,
   "profil": [
    8.107,
@@ -234,12 +237,13 @@ window.OPPETTIDER_DATA = {
    102.597,
    88.162
   ],
-  "avgifter": 62.47
+  "avgifter": 62.47,
+  "medelpris": 1.4619
  },
  "2026-09": {
   "dagar": 30,
   "profilDagar": 9,
-  "kwhTotalt": 21688.92,
+  "kwhBad": 11388,
   "natt": 8.047,
   "profil": [
    8.267,
@@ -293,12 +297,13 @@ window.OPPETTIDER_DATA = {
    134.838,
    111.128
   ],
-  "avgifter": 64.89
+  "avgifter": 64.89,
+  "medelpris": 1.9298
  },
  "2026-10": {
   "dagar": 31,
   "profilDagar": 8,
-  "kwhTotalt": 21818.16,
+  "kwhBad": 12088,
   "natt": 10.463,
   "profil": [
    10.568,
@@ -352,12 +357,13 @@ window.OPPETTIDER_DATA = {
    160.091,
    140.068
   ],
-  "avgifter": 67.77
+  "avgifter": 67.77,
+  "medelpris": 2.3518
  },
  "2026-11": {
   "dagar": 30,
   "profilDagar": 9,
-  "kwhTotalt": 26508.42,
+  "kwhBad": 15498,
   "natt": 11.305,
   "profil": [
    11.373,
@@ -411,6 +417,7 @@ window.OPPETTIDER_DATA = {
    231.606,
    209.115
   ],
-  "avgifter": 73.97
+  "avgifter": 73.97,
+  "medelpris": 3.5166
  }
 };

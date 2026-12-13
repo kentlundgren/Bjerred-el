@@ -1,4 +1,5 @@
-// Senare öppning av badet. Version 1.1, 2026-12-13.
+// Senare öppning av badet. Version 1.2, 2026-12-13.
+// UPPDATERING 2026-12-13: januari–februari 2027, använt pris, andel av badets el.
 // UPPDATERING 2026-12-13: stapeldiagram även för kronor.
 // Data: oppettider_data.js (skapas av bygg_profiler.py).
 (function () {
@@ -70,11 +71,53 @@
     document.getElementById("exkl").textContent = hundra(exkl);
     document.getElementById("inkl").textContent = hundra(exkl * 1.25);
     document.getElementById("sammanfattning").textContent =
-      "Om badet öppnar " + klocka(timmar) + " i stället för 07.30 sparas i storleksordningen " +
-      tio(kwh) + " kWh i en månad som " + namn + " (spann " + tio(r.kwh * ANDEL.lag) + "–" +
+      "Gäller reducerade öppettider i januari och februari 2027, räknat med förbrukning och " +
+      "elpriser från " + namn + ". Om badet öppnar " + klocka(timmar) + " i stället för 07.30 sparas " +
+      "i storleksordningen " + tio(kwh) + " kWh per månad (spann " + tio(r.kwh * ANDEL.lag) + "–" +
       tio(r.kwh * ANDEL.hog) + "). Det motsvarar cirka " + hundra(exkl) + " kr exklusive moms (spann " +
       hundra(r.kr * ANDEL.lag) + "–" + hundra(r.kr * ANDEL.hog) + " kr), eller cirka " +
       hundra(exkl * 1.25) + " kr inklusive moms.";
+
+    var pris = r.kr / r.kwh;
+    var medel = m.medelpris;
+    document.getElementById("priset").textContent =
+      "Elpris i räkningen: i medel " + kronor(pris) + " kr per kWh exklusive moms (" + kronor(pris * 1.25) +
+      " inklusive). Det är spotpriset för de timmar som faller bort i " + namn + " plus nät, skatt och " +
+      "påslag. Månadens genomsnitt över alla timmar var " + kronor(medel) + " kr exklusive moms, som " +
+      "skulle ge cirka " + hundra(kwh * medel) + " kr per månad.";
+    document.getElementById("badetsel").textContent = tal(m.kwhBad);
+    vinter(r);
+  }
+
+  function kronor(x) {
+    return x.toLocaleString("sv-SE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function procent(del, hel) {
+    return (del / hel * 100).toLocaleString("sv-SE", { maximumFractionDigits: 1 }) + " %";
+  }
+
+  // r är högsta besparingen i vald månad; dagsvärdet räknas om till januari och februari 2027.
+  function vinter(r) {
+    var dagar = DATA[valManad.value].dagar;
+    var kwhDag = r.kwh * ANDEL.trolig / dagar;
+    var krDag = r.kr * ANDEL.trolig / dagar;
+    var perioder = [
+      ["Per dag", 1, null],
+      ["Januari (31 dagar)", 31, 18836],
+      ["Februari (28 dagar)", 28, 15660],
+      ["Totalt januari och februari", 59, 18836 + 15660]
+    ];
+    document.getElementById("vinterrader").innerHTML = perioder.map(function (p, i) {
+      var kwh = kwhDag * p[1];
+      var kr = krDag * p[1];
+      var avrunda = i === 0 ? tio : hundra;
+      return "<tr" + (i === 3 ? ' class="vald"' : "") + "><td>" + p[0] + "</td>" +
+        "<td>" + tio(kwh) + "</td>" +
+        "<td>" + avrunda(kr) + "</td>" +
+        "<td>" + avrunda(kr * 1.25) + "</td>" +
+        "<td>" + (p[2] ? procent(kwh, p[2]) : "–") + "</td></tr>";
+    }).join("");
   }
 
   function tabell(m, vald) {
@@ -87,7 +130,7 @@
         "<td>" + tio(r.kwh * ANDEL.lag) + "–" + tio(r.kwh * ANDEL.hog) + "</td>" +
         "<td>" + hundra(r.kr * ANDEL.trolig) + "</td>" +
         "<td>" + hundra(r.kr * ANDEL.trolig * 1.25) + "</td>" +
-        "<td>" + (kwh / m.kwhTotalt * 100).toLocaleString("sv-SE", { maximumFractionDigits: 1 }) + " %</td>" +
+        "<td>" + procent(kwh, m.kwhBad) + "</td>" +
         "</tr>";
     });
     document.getElementById("tabellrader").innerHTML = rader.join("");

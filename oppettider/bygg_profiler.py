@@ -29,6 +29,12 @@ FAKTURA = {
     11: (5.59, 2.50, 29.88, 36.0),
 }
 
+# Fakturans spotpris för hela månaden, öre per kWh utan moms.
+FAKTURA_SPOT = {5: 88.19, 6: 100.09, 7: 79.21, 8: 83.72, 9: 128.09, 10: 167.41, 11: 277.69}
+
+# Badets el per månad (bastu + varmvatten, kWh), ur data.md.
+BADETS_EL = {5: 11511, 6: 8853, 7: 10424, 8: 10526, 9: 11388, 10: 12088, 11: 15498}
+
 
 def las_timvarden(sokvag):
     """Läser kolumn A (tid) och B (kWh) ur första bladet."""
@@ -75,11 +81,13 @@ def main():
         manader[f"2026-{manad:02d}"] = {
             "dagar": len({t.date() for t, _ in egna}),
             "profilDagar": len({t.date() for t, _ in stangda_dagar}),
-            "kwhTotalt": round(sum(v for _, v in egna), 2),
+            "kwhBad": BADETS_EL[manad],
             "natt": round(statistics.mean(profil[0:5]), 3),
             "profil": [round(v, 3) for v in profil],
             "spot": [round(v, 3) for v in spotpris_per_timme(manad)],
             "avgifter": round(sum(poster), 2),
+            # Kr per kWh utan moms, fakturans spotpris plus avgifter.
+            "medelpris": round((FAKTURA_SPOT[manad] + sum(poster)) / 100, 4),
         }
     text = ("// Skapad av bygg_profiler.py. Ändra inte för hand.\n"
             "window.OPPETTIDER_DATA = " + json.dumps(manader, indent=1) + ";\n")

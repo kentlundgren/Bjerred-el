@@ -2,7 +2,9 @@
 <html lang="sv">
 <!-- Kortare öppettider på badet: vad sparas? Ny sida 2026-12-13, version 1.0.
      UPPDATERING 2026-12-13: nytt Diagram 2 (kronor), dygnsdiagrammet är Diagram 3,
-     stycke om vintermånaderna. Version 1.1. -->
+     stycke om vintermånaderna. Version 1.1.
+     UPPDATERING 2026-12-13: januari–februari 2027 (Tabell 2), använt elpris utskrivet,
+     andelen räknas på badets el. Version 1.2. -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -49,6 +51,7 @@
   <p class="not">Uppskattning, inte mätning. Spannet visar ett försiktigt och ett högt utfall
     (se <a href="#metod">Så är det räknat</a>). Får föreningen dra av momsen är beloppet
     exklusive moms det som gäller. Det ska kassören bekräfta.</p>
+  <p id="priset" class="pris"></p>
 
   <div class="tabellram">
     <table>
@@ -60,13 +63,35 @@
           <th scope="col">kWh, spann</th>
           <th scope="col">Kronor exkl. moms</th>
           <th scope="col">Kronor inkl. moms</th>
-          <th scope="col">Andel av all el</th>
+          <th scope="col">Andel av badets el</th>
         </tr>
       </thead>
       <tbody id="tabellrader"></tbody>
     </table>
   </div>
-  <p class="not">Besparingar visas som positiva tal. Kronorna är avrundade till hela hundratal.</p>
+  <p class="not">Besparingar visas som positiva tal. Kronorna är avrundade till hela hundratal.
+    Badets el är bastuarna och varmvattnet, utan restaurangen. I vald månad:
+    <span id="badetsel"></span> kWh.</p>
+
+  <h2 id="januari-februari">Januari och februari 2027</h2>
+  <div class="tabellram">
+    <table>
+      <caption id="Tabell2">Tabell 2. Uppskattad besparing om den valda öppningstiden gäller januari och februari 2027</caption>
+      <thead>
+        <tr>
+          <th scope="col">Period</th>
+          <th scope="col">kWh</th>
+          <th scope="col">Kronor exkl. moms</th>
+          <th scope="col">Kronor inkl. moms</th>
+          <th scope="col">Andel av badets el</th>
+        </tr>
+      </thead>
+      <tbody id="vinterrader"></tbody>
+    </table>
+  </div>
+  <p class="not">Troliga värden, positiva tal. Förbrukningsmönster och elpris är hämtade från
+    den valda månaden. Andelen jämför med badets el i januari och februari 2026
+    (18 836 respektive 15 660 kWh). Elpriset i januari och februari 2027 är okänt.</p>
 
   <figure>
     <figcaption id="Diagram1">Diagram 1. Sparade kWh per månad för varje öppningstid</figcaption>
@@ -144,7 +169,7 @@
       <em>(Avgifter per kWh.)</em></li>
   </ul>
 
-  <footer><p>Version 1.1 · 2026-12-13 · Kent Lundgren</p></footer>
+  <footer><p>Version 1.2 · 2026-12-13 · Kent Lundgren</p></footer>
 </main>
 
 <div id="meddelande" class="meddelande" role="status" hidden></div>
