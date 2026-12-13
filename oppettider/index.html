@@ -6,7 +6,9 @@
      UPPDATERING 2026-12-13: januari–februari 2027 (Tabell 2), använt elpris utskrivet,
      andelen räknas på badets el. Version 1.2.
      UPPDATERING 2026-12-13: dygnsdiagrammet visar sparad och tillkommande el och effekt
-     vid pekning. Version 1.3. -->
+     vid pekning. Version 1.3.
+     UPPDATERING 2026-12-13: val av uppvärmningstid före öppning (förval 1 timme) och räkningen
+     utskriven vid Diagram 3. Version 1.4. -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -37,6 +39,13 @@
   <section class="val" aria-label="Val">
     <label>Öppningstid
       <select id="oppnar"></select>
+    </label>
+    <label>Värmen sätts på före öppning
+      <select id="forvarmning">
+        <option value="0.5">30 minuter</option>
+        <option value="1" selected>1 timme</option>
+        <option value="1.5">1,5 timmar</option>
+      </select>
     </label>
     <label>Räkna på förbrukning och priser för
       <select id="manad"></select>
@@ -110,7 +119,7 @@
   <figure>
     <figcaption id="Diagram3">Diagram 3. Ett dygn före och efter, måndagar och tisdagar (kW)</figcaption>
     <div id="diagram3" class="diagram pekbar"></div>
-    <p id="yta" class="yta"></p>
+    <div id="yta" class="sammanfattning"></div>
     <p class="not">Grå linje: uppmätt effekt i dag. Blå linje: beräknad effekt i det troliga utfallet.
       Den gröna ytan är el som faller bort, den orange är el som tillkommer. En svalare bastu
       behöver värmas längre, och därför ligger effekten kvar högt en stund efter den nya toppen.
@@ -119,10 +128,10 @@
   </figure>
 
   <h2 id="vintern">Gäller siffran hela vintern?</h2>
-  <p>Ungefär, för sparade kWh. Samma räkning för öppning 12.00 ger i det troliga fallet cirka
-    2 100 kWh för november 2025, 2 600 för december 2025, 1 800 för januari 2026, 2 200 för
-    februari 2026 och 2 300 för november 2026. Det ligger inom sidans felmarginal, så omkring
-    2 300 kWh per månad är ett rimligt antagande för november–februari.</p>
+  <p>Ungefär, för sparade kWh. Samma räkning för öppning 12.00 ger i det troliga fallet med en timmes
+    uppvärmning cirka 1 800 kWh för november 2025, 2 200 för december 2025, 1 600 för januari 2026,
+    1 900 för februari 2026 och 2 000 för november 2026. Det ligger inom sidans felmarginal, så
+    omkring 2 000 kWh per månad är ett rimligt antagande för november–februari.</p>
   <p>Den totala förbrukningen är däremot inte lika stor: januari och februari 2026 var kallare
     (i medel −0,9 °C mot 4–6 °C i november) och drog omkring en fjärdedel mer el per dag.
     Kronorna kan skilja mycket mer än kWh, eftersom spotpriset ändras. Före maj 2026 öppnade
@@ -135,8 +144,9 @@
     <li>Bara måndagar och tisdagar används, då restaurangen är stängd. Då är det främst badets
       el som syns.</li>
     <li>Nattförbrukningen (00–05) finns kvar även när badet är stängt och räknas inte som besparing.</li>
-    <li>Vid senare öppning flyttas uppvärmningstoppen lika mycket, och timmarna efter toppen
-      faller bort.</li>
+    <li>I dag börjar uppvärmningen omkring 07.00, en halvtimme före öppning (det syns i
+      timvärdena). Vid senare öppning antas den börja den valda tiden före öppning, förvalt
+      en timme, eftersom bastun då har svalnat längre. Timmarna däremellan faller bort.</li>
     <li>Det höga utfallet antar att allt detta sparas. Det troliga antar 75 % och det försiktiga
       50 %, eftersom en kallare bastu kan ta igen en del senare. Andelarna är antaganden.</li>
     <li>Kronorna räknas timme för timme med månadens spotpris för just den timmen
@@ -175,7 +185,7 @@
       <em>(Avgifter per kWh.)</em></li>
   </ul>
 
-  <footer><p>Version 1.3 · 2026-12-13 · Kent Lundgren</p></footer>
+  <footer><p>Version 1.4 · 2026-12-13 · Kent Lundgren</p></footer>
 </main>
 
 <div id="meddelande" class="meddelande" role="status" hidden></div>

@@ -1,13 +1,13 @@
 # PRD: simulering av kortare öppettider på badet
 
-Version 0.10 · 2026-12-13 · utkast för gemensam planering · Kent Lundgren
+Version 0.11 · 2026-12-13 · utkast för gemensam planering · Kent Lundgren
 
 Inga ändrade öppettider är beslutade. Dokumentet beskriver ett räkneverktyg.
 
-**Version 1.3 av sidan finns** ([index.html](index.html)) och räknar enligt avsnitt 0.
+**Version 1.4 av sidan finns** ([index.html](index.html)) och räknar enligt avsnitt 0.
 Tabell 5 och 6 längre ned är tidigare, grövre räkneexempel med bastumätarens medeleffekt.
 
-## 0. Metoden i sidans version 1.3
+## 0. Metoden i sidans version 1.4
 
 - **Profil:** måndagar och tisdagar i vald månad (maj–november 2026), då restaurangen är stängd.
 - **Besparing:** uppvärmningstoppen kl. 07 flyttas lika mycket som öppningen, och de följande
@@ -315,6 +315,7 @@ testerna kan jämföra mot.
 
 ## Ändringslogg
 
+- 0.11 (2026-12-13): sidan 1.4. Vid senare öppning sätts värmen på valbar tid före öppning (30 minuter, 1 eller 1,5 timmar, förval 1 timme; i dag omkring 30 minuter). Räkningen grön minus orange yta står vid Diagram 3. Öppning 12.00 i november ger då cirka 2 050 kWh per månad.
 - 0.10 (2026-12-13): sidan 1.3, dygnsdiagrammet visar det troliga utfallet med sparad och tillkommande el och effekt vid pekning. Att prova: andelen som sparas kan vara lägre än 75 %, eftersom effekten den 24 oktober låg förhöjd cirka fyra timmar efter en sen start (en enda dag, okänd orsak).
 - 0.9 (2026-12-13): sidan 1.2 med januari–februari 2027, utskrivet elpris och andel av badets el (bastu och varmvatten); länk från elöversikten.
 - 0.8 (2026-12-13): sidan 1.1 med diagram i kronor. Besparingen vid öppning 12.00 är ungefär lika stor i kWh november–februari (1 800–2 600 kWh, troligt värde), trots att januari och februari drar mer el totalt.

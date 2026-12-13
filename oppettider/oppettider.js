@@ -1,4 +1,5 @@
-// Senare öppning av badet. Version 1.3, 2026-12-13.
+// Senare öppning av badet. Version 1.4, 2026-12-13.
+// UPPDATERING 2026-12-13: valbar uppvärmningstid före öppning, räkningen vid Diagram 3.
 // UPPDATERING 2026-12-13: dygnsdiagrammet visar det troliga utfallet, ytorna och effekten vid pekning.
 // UPPDATERING 2026-12-13: januari–februari 2027, använt pris, andel av badets el.
 // UPPDATERING 2026-12-13: stapeldiagram även för kronor.
@@ -19,6 +20,12 @@
 
   var valOppnar = document.getElementById("oppnar");
   var valManad = document.getElementById("manad");
+  var valForv = document.getElementById("forvarmning");
+
+  // Så många timmar uppvärmningen flyttas. I dag börjar den 30 minuter före öppning.
+  function skift(timmar) {
+    return Math.max(0, timmar - (Number(valForv.value) - 0.5));
+  }
 
   function klocka(timmar) {
     var halvor = Math.round((7.5 + timmar) * 2);
@@ -43,7 +50,7 @@
     var idag = [];
     for (var i = 0; i < 48; i++) { idag.push(m.profil[Math.floor(i / 2)]); }
     var ny = idag.slice();
-    var n = timmar * 2;
+    var n = skift(timmar) * 2;
     var toppen = [idag[START], idag[START + 1]];
     for (var j = 0; j < n; j++) { ny[START + j] = m.natt; }
     ny[START + n] = toppen[0];
@@ -79,7 +86,7 @@
       hundra(r.kr * ANDEL.lag) + "–" + hundra(r.kr * ANDEL.hog) + " kr), eller cirka " +
       hundra(exkl * 1.25) + " kr inklusive moms.";
 
-    var pris = r.kr / r.kwh;
+    var pris = r.kwh ? r.kr / r.kwh : m.medelpris;
     var medel = m.medelpris;
     document.getElementById("priset").textContent =
       "Elpris i räkningen: i medel " + kronor(pris) + " kr per kWh exklusive moms (" + kronor(pris * 1.25) +
@@ -172,12 +179,16 @@
     var hogst = 0;
     for (var i = 0; i < 48; i++) { hogst += (p.idag[i] - p.ny[i]) / 2; }
     var kvar = hogst * (1 - ANDEL.trolig) * 2; // i kW gånger halvtimmar
-    for (var k = START + vald * 2 + 2; k < 44 && kvar > 0; k++) {
+    for (var k = START + skift(vald) * 2 + 2; k < 44 && kvar > 0; k++) {
       var plats = Math.max(0, Math.min(kvar, p.idag[START] - ny[k]));
       ny[k] += plats;
       kvar -= plats;
     }
     return { idag: p.idag, ny: ny };
+  }
+
+  function en(x) {
+    return x.toLocaleString("sv-SE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   }
 
   function halvtimme(i) {
@@ -222,11 +233,16 @@
 
     var ruta = document.getElementById("diagram3");
     ruta.innerHTML = svg + '<div class="tips" hidden></div>';
+    var netto = bort - till;
     document.getElementById("yta").innerHTML =
-      '<span class="ruta gron"></span> Faller bort: <strong>' + tal(bort) + " kWh</strong>. " +
-      '<span class="ruta orange"></span> Tillkommer (ny topp och längre uppvärmning): <strong>' + tal(till) +
-      " kWh</strong>. Sparat netto när badet öppnar " + klocka(vald) + ": <strong>" + tal(bort - till) +
-      " kWh per dag</strong>.";
+      "<strong>Sparat = grön yta minus orange yta</strong><br>" +
+      '<span class="ruta gron"></span> Faller bort: ' + en(bort) + " kWh per dag<br>" +
+      '<span class="ruta orange"></span> Tillkommer (ny topp och längre uppvärmning): −' + en(till) +
+      " kWh per dag<br>" +
+      "<strong>Netto: " + en(netto) + " kWh per dag, gånger " + m.dagar + " dagar = " + tio(netto * m.dagar) +
+      " kWh per månad</strong>, cirka " + hundra(rakna(m, vald).kr * ANDEL.trolig) +
+      " kr exklusive moms.<br>Badet öppnar " + klocka(vald) + " och värmen sätts på " +
+      klocka(skift(vald) - 0.5) + " (i dag omkring 07.00).";
     visaVarden(ruta, p, x, vald);
   }
 
@@ -283,7 +299,8 @@
 
   // Adressen bär valet, så att en länk visar samma scenario.
   function adress(ankare) {
-    var q = "?oppnar=" + klocka(Number(valOppnar.value)).replace(".", ":") + "&manad=" + valManad.value;
+    var q = "?oppnar=" + klocka(Number(valOppnar.value)).replace(".", ":") + "&manad=" + valManad.value +
+      "&forvarmning=" + valForv.value;
     return location.href.split(/[?#]/)[0] + q + (ankare ? "#" + ankare : "");
   }
 
@@ -339,12 +356,14 @@
     var onskad = STEG.filter(function (t) { return klocka(t).replace(".", ":") === q.get("oppnar"); })[0];
     valOppnar.value = onskad || 4.5;
     valManad.value = DATA[q.get("manad")] ? q.get("manad") : "2026-11";
+    if (["0.5", "1", "1.5"].indexOf(q.get("forvarmning")) >= 0) { valForv.value = q.get("forvarmning"); }
     function byt() {
       history.replaceState(null, "", adress(location.hash.slice(1)));
       rita();
     }
     valOppnar.addEventListener("change", byt);
     valManad.addEventListener("change", byt);
+    valForv.addEventListener("change", byt);
     startaAnkare();
     startaTeknik();
     rita();
