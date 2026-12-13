@@ -1,6 +1,6 @@
 # PRD: simulering av kortare öppettider på badet
 
-Version 0.4 · 2026-12-13 · utkast för gemensam planering · Kent Lundgren
+Version 0.5 · 2026-12-13 · utkast för gemensam planering · Kent Lundgren
 
 Inga ändrade öppettider är beslutade. Dokumentet beskriver ett räkneverktyg.
 
@@ -9,6 +9,10 @@ Inga ändrade öppettider är beslutade. Dokumentet beskriver ett räkneverktyg.
 Visa ungefär hur många kWh och kronor som kan sparas per dag och per månad om badet
 under en begränsad tid har kortare öppettider, till exempel medan elpriset är högt.
 Flera scenarier ska kunna jämföras mot nuläget. Nuläget ändras aldrig av simuleringen.
+
+Verktyget ska ge styrelsen och ordföranden ett underlag, i text, tabeller och diagram.
+Ett förslag som diskuteras är att under en tid med höga elpriser öppna klockan 12.00 i
+stället för 07.30.
 
 Verktyget ska svara på:
 
@@ -27,6 +31,7 @@ Verktyget ska svara på:
 | Bastuaggregat | 2 st, 36 kW vardera (72 kW) | [`Spotpris/README.md`](../Spotpris/README.md) | Uppgift i projektet |
 | Bastuns elmätare, november 2026 | 12 590 kWh, cirka 420 kWh per dag | [`data.md`](../data.md) | Mätt |
 | Förbrukning timme för timme, hela anläggningen, november 2026 | 8 015 timvärden januari–november 2026, summa 280 146 kWh | Excelfiler från elnätsföretaget i [`Kraftringen/Forbrukning/`](https://github.com/kentlundgren/Bjerred-el/tree/main/Kraftringen/Forbrukning) | Mätt. Månadssummorna avviker högst 12 kWh från `data.md`; en timme saknas vid höstens tidsomställning |
+| Förbrukning timme för timme 2025 | hela året, 242 312 kWh | [`Kraftringen/Forbrukning/`](https://github.com/kentlundgren/Bjerred-el/tree/main/Kraftringen/Forbrukning) | Mätt. Badet stängt mitten av februari till mitten av juli |
 | Varmvatten, november 2026 | 2 908 kWh | [`data.md`](../data.md) | Mätt |
 | Värde av en sparad kWh, november 2026 | cirka 4,40 kr inklusive moms (spotpris 277,69, rörliga 5,59, påslag 2,50, elöverföring 29,88 och energiskatt 36,00 öre, plus 25 % moms) | [Kraftringens faktura 3228066506](../Kraftringen/Fakturor/202611_Kraftringen_Nov_2026_3228066506.pdf) | Fakturans månadssnitt |
 
@@ -103,7 +108,45 @@ Det är en uppskattning, inte en mätning.
 Enskilda dagar varierar för mycket för att ge ett säkert värde på f. Spannet 0,5–1,0 för
 stängning i kanten behålls tills en planerad provvecka har gjorts.
 
-### 4.4 Pris
+### 4.4 En kallare bastu efter längre avstängning
+
+Vid senare öppning står bastun avstängd längre och värms från en lägre temperatur.
+Uppvärmningen återställer då värmen som gått förlorad, men en sval bastu förlorar
+mindre per timme än en varm. Därför sparas det fortfarande el för varje senarelagd timme,
+dock mindre än hela effekten. Det är detta andelen f ska fånga. Någon fysikalisk modell
+av avsvalningen finns inte, eftersom bastuns temperatur inte mäts.
+
+En termometer som loggar temperaturen i bastun över en natt visar hur fort den svalnar.
+Då kan f räknas fram för varje antal timmar. Uppvärmningen behöver troligen starta något
+tidigare efter en lång avstängning. Fakturan saknar effektavgift, så en högre
+uppvärmningstopp kostar inte extra.
+
+### 4.5 Utetemperaturen
+
+Utetemperaturen (modellerade timvärden för Bjärred från
+[Open-Meteo](https://open-meteo.com/en/docs/historical-weather-api), inte en mätstation)
+förklarar en stor del av skillnaden mellan dagar:
+
+- För augusti 2025–november 2026 ger varje grad under 17 °C ungefär 21 kWh mer per dygn.
+- Temperatur och veckodag förklarar 68 % av variationen i dygnsförbrukningen, veckodag
+  ensam 14 %. En del av detta kan vara annat som följer årstiden.
+
+**Tabell 3. Hösten 2025 och 2026**
+
+| Månad | 2025 kWh per dag | 2025 °C | 2026 kWh per dag | 2026 °C |
+|---|---|---|---|---|
+| September | 718 | 15,3 | 723 | 15,4 |
+| Oktober | 761 | 10,3 | 704 | 11,4 |
+| November | 914 | 5,8 | 884 | 4,2 |
+
+Hösten 2025 startade uppvärmningen klockan 05, hösten 2026 klockan 07. Justerat för
+temperaturen skiljer september ingenting, oktober cirka 35 kWh och november cirka 65 kWh
+per dag. Jämförelsen mellan år är alltså osäker och ger inget eget värde på f.
+
+**I simulatorn** matas ingen temperatur in. Vald månads uppmätta profil och bastumätare
+innehåller redan månadens temperatur. Temperaturen visas som förklaring i ett diagram.
+
+### 4.6 Pris
 
 - **Nivå 1:** månadens snittpris ur fakturan (Tabell 1).
 - **Nivå 2:** spotpriset för just de borttagna timmarna, ur
@@ -112,12 +155,12 @@ stängning i kanten behålls tills en planerad provvecka har gjorts.
 
 ## 5. Scenarier
 
-**Tabell 3. Scenarier**
+**Tabell 4. Scenarier**
 
 | Nr | Scenario | Exempel | Typ av stängning |
 |---|---|---|---|
 | S0 | Nuläge | 07.30–22.00 alla dagar | jämförelsebas, låst |
-| S1 | Senare öppning | 09.00–22.00 | i kanten |
+| S1 | Senare öppning, i steg om 30 minuter | 08.30, 09.00 … 12.00–22.00 | i kanten |
 | S2 | Tidigare stängning | 07.30–20.00 | i kanten |
 | S3 | Stängt mitt på dagen | stängt 11.00–14.00 | mitt på dagen |
 | S4 | En stängningsdag i veckan | stängt måndagar | hel dag |
@@ -125,15 +168,17 @@ stängning i kanten behålls tills en planerad provvecka har gjorts.
 | S6 | Eget scenario | fria tider per veckodag | blandat |
 
 S5 kräver att det går att ordna för damer och herrar, vilket är en verksamhetsfråga.
-Version 1 visar S1, S2 och S4 förifyllda.
+Version 1 har ett reglage för senare öppning, med 08.30 och 12.00 förvalda, samt S2 och S4.
 
 ### 5.1 Räkneexempel: november 2026
 
-**Tabell 4. Besparing per scenario med novembers spotpriser**
+**Tabell 5. Besparing per scenario med novembers spotpriser**
 
 | Scenario | Borttagna timmar | kWh per dag | kWh per månad | Kronor per kWh | Kronor per månad |
 |---|---|---|---|---|---|
+| S1: öppna 08.30 | 1 per dag | 14–28 | 420–840 | 4,49 | 1 900–3 800 |
 | S1: öppna 09.00 | 1,5 per dag | 21–42 | 630–1 260 | 4,62 | 2 900–5 800 |
+| S1: öppna 12.00 | 4,5 per dag | 63–126 | 1 890–3 780 | 4,49 | 8 500–17 000 |
 | S2: stäng 20.00 | 2 per dag | 28–56 | 840–1 680 | 4,29 | 3 600–7 200 |
 | S4: stängt måndagar (5 dagar) | 15 per stängd dag | 290–420 per stängd dag | 1 470–2 100 | 5,16 | 7 600–10 800 |
 
@@ -156,7 +201,7 @@ Uppifrån och ned:
 
 ## 6. Funktionella krav
 
-**Tabell 5. Funktionella krav**
+**Tabell 6. Funktionella krav**
 
 | Nr | Krav |
 |---|---|
@@ -172,6 +217,9 @@ Uppifrån och ned:
 | F10 | Nuläget bygger på vald månads uppmätta medelprofil per veckodag och timme. |
 | F11 | Netto per månad: besparing plus angivet intäktsbortfall (negativt). |
 | F12 | Mätdata timme för timme finns öppet: originalfilerna och en CSV-fil som GitHub visar som tabell, länkade från sidan. |
+| F13 | Senare öppning väljs i steg om 30 minuter, 0–6 timmar. Sidan visar både timmarna och klockslaget. |
+| F14 | Varje avsnitt, tabell och diagram har en egen länk, och länken bär med sig valt scenario, till exempel `?oppnar=12:00#besparing`. |
+| F15 | En sammanfattning för styrelsen: kort text, en tabell över besparing för varje steg och två diagram (kWh och kronor per steg, samt dygnsprofil före och efter). |
 
 Teckenregel: kostnader skrivs som negativa tal. Besparingen är scenariots kostnad minus
 nulägets kostnad och blir positiv när scenariot är billigare. Sparade kWh visas som
@@ -211,7 +259,7 @@ testerna kan jämföra mot.
 
 ## 11. Öppna frågor
 
-**Tabell 6. Öppna frågor**
+**Tabell 7. Öppna frågor**
 
 | Nr | Fråga | Förslag |
 |---|---|---|
@@ -222,6 +270,9 @@ testerna kan jämföra mot.
 | 5 | Får föreningen dra av momsen? | Visa kronor både med och utan moms tills det är klarlagt. |
 | 6 | Finns besöken per timme? | Utan dem går det inte att säga hur många besökare som berörs. |
 | 7 | Ska sidan vara öppen eller intern? | Repot är publikt. Förslag om kortare öppettider kan väcka frågor bland medlemmarna. |
+| 8 | Hur länge ska de kortare öppettiderna gälla? | Användaren anger från- och till-datum. |
+| 9 | Gäller de alla veckodagar? | Ja som förval, med möjlighet att välja per dag. |
+| 10 | Kan bastuns temperatur loggas över en natt? | Ger underlag för f (avsnitt 4.4). |
 
 ## 12. Steg
 
@@ -233,6 +284,7 @@ testerna kan jämföra mot.
 
 ## Ändringslogg
 
+- 0.5 (2026-12-13): förslaget om öppning 12.00, steg om 30 minuter, avsnitt om avkylning och utetemperatur, 2025 års data, krav F13–F15.
 - 0.4 (2026-12-13): mätfilerna publiceras, räkneexempel för november, sidans utformning, krav F11 och F12.
 - 0.3 (2026-12-13): timvärden januari–november, omarbetat avsnitt 4.3 och krav F10.
 - 0.2 (2026-12-13): timvärden för november inlagda i underlaget, ny Tabell 5.
