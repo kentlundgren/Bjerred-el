@@ -1,6 +1,6 @@
 # PRD: simulering av kortare öppettider på badet
 
-Version 0.5 · 2026-12-13 · utkast för gemensam planering · Kent Lundgren
+Version 0.6 · 2026-12-13 · utkast för gemensam planering · Kent Lundgren
 
 Inga ändrade öppettider är beslutade. Dokumentet beskriver ett räkneverktyg.
 
@@ -116,8 +116,12 @@ mindre per timme än en varm. Därför sparas det fortfarande el för varje sena
 dock mindre än hela effekten. Det är detta andelen f ska fånga. Någon fysikalisk modell
 av avsvalningen finns inte, eftersom bastuns temperatur inte mäts.
 
-En termometer som loggar temperaturen i bastun över en natt visar hur fort den svalnar.
-Då kan f räknas fram för varje antal timmar. Uppvärmningen behöver troligen starta något
+Bastuns temperatur kan läsas i appen MySentio. En grov uppskattning är då
+`f = 1 − (T_morgon − T_rum) / (T_drift − T_rum)`, där T_morgon är temperaturen strax före
+start, T_drift temperaturen i drift och T_rum temperaturen i utrymmet runt bastun. Med till
+exempel 30 °C på morgonen, 80 °C i drift och 15 °C runt om blir f cirka 0,77. Temperaturen
+vid stängning och strax före start, helst båda aggregaten under flera dygn, visar hur fort
+bastun svalnar. Uppvärmningen behöver troligen starta något
 tidigare efter en lång avstängning. Fakturan saknar effektavgift, så en högre
 uppvärmningstopp kostar inte extra.
 
@@ -186,6 +190,17 @@ Besparingen visas som positiva tal. Kronor inklusive moms. P = 28 kW; f = 0,5–
 S1 och S2 och 0,7–1,0 för S4 (antaganden). Priset är spotpriset för just de borttagna
 timmarna plus fakturans rörliga poster. Restaurangens förbrukning ingår inte.
 
+**Tabell 6. Senare öppning i november 2026, med och utan moms**
+
+| Öppnar | kWh per månad (mitt) | Kronor inklusive moms | Kronor exklusive moms | Andel av anläggningens el | Andel av bastumätaren |
+|---|---|---|---|---|---|
+| 08.30 | 420–840 (630) | 1 900–3 800 (2 800) | 1 500–3 000 (2 300) | 2,4 % | 5 % |
+| 12.00 | 1 890–3 780 (2 840) | 8 500–17 000 (12 700) | 6 800–13 600 (10 200) | 11 % | 23 % |
+
+Andelarna gäller mittvärdet. Spannet är ungefär ±33 % kring mitten och kommer bara av
+antagandet om f. Priset är 4,49 kr per kWh inklusive moms och 3,59 kr exklusive moms.
+Får föreningen dra av hela momsen är beloppet exklusive moms det som gäller.
+
 ### 5.2 Sidans utformning
 
 Uppifrån och ned:
@@ -201,7 +216,7 @@ Uppifrån och ned:
 
 ## 6. Funktionella krav
 
-**Tabell 6. Funktionella krav**
+**Tabell 7. Funktionella krav**
 
 | Nr | Krav |
 |---|---|
@@ -259,7 +274,7 @@ testerna kan jämföra mot.
 
 ## 11. Öppna frågor
 
-**Tabell 7. Öppna frågor**
+**Tabell 8. Öppna frågor**
 
 | Nr | Fråga | Förslag |
 |---|---|---|
@@ -267,12 +282,12 @@ testerna kan jämföra mot.
 | 2 | Styrs aggregaten av timer, och vilka tider är inställda? | Timvärdena tyder på start strax före öppning. Bekräfta med den som sköter anläggningen. |
 | 3 | Vilka scenarier är praktiskt möjliga? | S1, S2 och S4 först. |
 | 4 | Ska varmvattnet räknas som möjlig besparing? | Nej i första versionen. |
-| 5 | Får föreningen dra av momsen? | Visa kronor både med och utan moms tills det är klarlagt. |
+| 5 | Får föreningen dra av momsen? | Visa båda. Bekräfta med kassören om momsen får dras av helt, delvis eller inte alls. |
 | 6 | Finns besöken per timme? | Utan dem går det inte att säga hur många besökare som berörs. |
 | 7 | Ska sidan vara öppen eller intern? | Repot är publikt. Förslag om kortare öppettider kan väcka frågor bland medlemmarna. |
 | 8 | Hur länge ska de kortare öppettiderna gälla? | Användaren anger från- och till-datum. |
 | 9 | Gäller de alla veckodagar? | Ja som förval, med möjlighet att välja per dag. |
-| 10 | Kan bastuns temperatur loggas över en natt? | Ger underlag för f (avsnitt 4.4). |
+| 10 | Vilka temperaturer visar MySentio vid stängning, strax före start och i drift? | Avläses några dygn, för båda bastuerna (avsnitt 4.4). |
 
 ## 12. Steg
 
@@ -284,6 +299,7 @@ testerna kan jämföra mot.
 
 ## Ändringslogg
 
+- 0.6 (2026-12-13): belopp med och utan moms och andelar (Tabell 6), bastuns temperatur ur MySentio.
 - 0.5 (2026-12-13): förslaget om öppning 12.00, steg om 30 minuter, avsnitt om avkylning och utetemperatur, 2025 års data, krav F13–F15.
 - 0.4 (2026-12-13): mätfilerna publiceras, räkneexempel för november, sidans utformning, krav F11 och F12.
 - 0.3 (2026-12-13): timvärden januari–november, omarbetat avsnitt 4.3 och krav F10.
