@@ -1,8 +1,24 @@
 # PRD: simulering av kortare öppettider på badet
 
-Version 0.6 · 2026-12-13 · utkast för gemensam planering · Kent Lundgren
+Version 0.7 · 2026-12-13 · utkast för gemensam planering · Kent Lundgren
 
 Inga ändrade öppettider är beslutade. Dokumentet beskriver ett räkneverktyg.
+
+**Version 1.0 av sidan finns** ([index.html](index.html)) och räknar enligt avsnitt 0.
+Tabell 5 och 6 längre ned är tidigare, grövre räkneexempel med bastumätarens medeleffekt.
+
+## 0. Metoden i sidans version 1.0
+
+- **Profil:** måndagar och tisdagar i vald månad (maj–november 2026), då restaurangen är stängd.
+- **Besparing:** uppvärmningstoppen kl. 07 flyttas lika mycket som öppningen, och de följande
+  timmarnas förbrukning utöver nattnivån faller bort. Nästan två års timvärden finns, men
+  sidan använder bara månader med dagens öppningstid 07.30.
+- **Andel som sparas:** 50 % (försiktigt), 75 % (troligt), 100 % (högt). Antaganden.
+- **Kronor:** timme för timme med månadens medelspotpris per klockslag och fakturans avgifter.
+- **Öppningstid:** 08.00–13.30 i steg om 30 minuter.
+- **Ännu inte byggt:** från- och till-datum, val per veckodag, intäktsbortfall, CSV-fil,
+  jämförelse av flera scenarier, tidigare stängning och stängningsdag.
+- Sidan byggdes före `SPEC.md`, för att ett underlag behövdes 2026-12-13.
 
 ## 1. Syfte
 
@@ -249,7 +265,7 @@ positiva tal. Konventionen står vid varje tabell på sidan.
 
 ## 8. Teknik och placering
 
-Fristående sida utan ramverk, i en egen mapp: `oppettider/` med `oppettider.html`,
+Fristående sida utan ramverk, i en egen mapp: `oppettider/` med `index.html`,
 `oppettider.css`, `oppettider.js` och `README.md`. Beräkningen ligger i en egen funktion
 så att den kan testas.
 
@@ -299,6 +315,7 @@ testerna kan jämföra mot.
 
 ## Ändringslogg
 
+- 0.7 (2026-12-13): sidans version 1.0 byggd; metoden bygger på måndags- och tisdagsprofilen i timvärdena.
 - 0.6 (2026-12-13): belopp med och utan moms och andelar (Tabell 6), bastuns temperatur ur MySentio.
 - 0.5 (2026-12-13): förslaget om öppning 12.00, steg om 30 minuter, avsnitt om avkylning och utetemperatur, 2025 års data, krav F13–F15.
 - 0.4 (2026-12-13): mätfilerna publiceras, räkneexempel för november, sidans utformning, krav F11 och F12.

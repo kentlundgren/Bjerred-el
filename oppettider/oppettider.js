@@ -1,0 +1,223 @@
+// Senare öppning av badet. Version 1.0, 2026-12-13.
+// Data: oppettider_data.js (skapas av bygg_profiler.py).
+(function () {
+  "use strict";
+
+  var DATA = window.OPPETTIDER_DATA;
+  var NAMN = {
+    "2026-05": "maj 2026", "2026-06": "juni 2026", "2026-07": "juli 2026",
+    "2026-08": "augusti 2026", "2026-09": "september 2026",
+    "2026-10": "oktober 2026", "2026-11": "november 2026"
+  };
+  var ANDEL = { lag: 0.5, trolig: 0.75, hog: 1 };
+  var STEG = [];
+  for (var s = 0.5; s <= 6; s += 0.5) { STEG.push(s); }
+  var START = 14; // halvtimme nr 14 = 07.00, då uppvärmningen startar i dag
+
+  var valOppnar = document.getElementById("oppnar");
+  var valManad = document.getElementById("manad");
+
+  function klocka(timmar) {
+    var halvor = Math.round((7.5 + timmar) * 2);
+    var h = Math.floor(halvor / 2);
+    return (h < 10 ? "0" : "") + h + (halvor % 2 ? ".30" : ".00");
+  }
+
+  function tal(x) {
+    return Math.round(x).toLocaleString("sv-SE");
+  }
+
+  function hundra(x) {
+    return tal(Math.round(x / 100) * 100);
+  }
+
+  function tio(x) {
+    return tal(Math.round(x / 10) * 10);
+  }
+
+  // Dygnets 48 halvtimmar i kW, i dag och med öppningen framflyttad.
+  function profiler(m, timmar) {
+    var idag = [];
+    for (var i = 0; i < 48; i++) { idag.push(m.profil[Math.floor(i / 2)]); }
+    var ny = idag.slice();
+    var n = timmar * 2;
+    var toppen = [idag[START], idag[START + 1]];
+    for (var j = 0; j < n; j++) { ny[START + j] = m.natt; }
+    ny[START + n] = toppen[0];
+    ny[START + n + 1] = toppen[1];
+    return { idag: idag, ny: ny };
+  }
+
+  // Högsta besparingen per månad: kWh och kronor utan moms.
+  function rakna(m, timmar) {
+    var p = profiler(m, timmar);
+    var kwh = 0;
+    var kr = 0;
+    for (var i = 0; i < 48; i++) {
+      var skillnad = (p.idag[i] - p.ny[i]) / 2;
+      kwh += skillnad;
+      kr += skillnad * (m.spot[Math.floor(i / 2)] + m.avgifter) / 100;
+    }
+    return { kwh: kwh * m.dagar, kr: kr * m.dagar };
+  }
+
+  function sammanfatta(m, namn, timmar) {
+    var r = rakna(m, timmar);
+    var kwh = r.kwh * ANDEL.trolig;
+    var exkl = r.kr * ANDEL.trolig;
+    document.getElementById("kwh").textContent = tio(kwh);
+    document.getElementById("exkl").textContent = hundra(exkl);
+    document.getElementById("inkl").textContent = hundra(exkl * 1.25);
+    document.getElementById("sammanfattning").textContent =
+      "Om badet öppnar " + klocka(timmar) + " i stället för 07.30 sparas i storleksordningen " +
+      tio(kwh) + " kWh i en månad som " + namn + " (spann " + tio(r.kwh * ANDEL.lag) + "–" +
+      tio(r.kwh * ANDEL.hog) + "). Det motsvarar cirka " + hundra(exkl) + " kr exklusive moms (spann " +
+      hundra(r.kr * ANDEL.lag) + "–" + hundra(r.kr * ANDEL.hog) + " kr), eller cirka " +
+      hundra(exkl * 1.25) + " kr inklusive moms.";
+  }
+
+  function tabell(m, vald) {
+    var rader = STEG.map(function (t) {
+      var r = rakna(m, t);
+      var kwh = r.kwh * ANDEL.trolig;
+      return "<tr" + (t === vald ? ' class="vald"' : "") + ">" +
+        "<td>" + klocka(t) + "</td>" +
+        "<td>" + tio(kwh) + "</td>" +
+        "<td>" + tio(r.kwh * ANDEL.lag) + "–" + tio(r.kwh * ANDEL.hog) + "</td>" +
+        "<td>" + hundra(r.kr * ANDEL.trolig) + "</td>" +
+        "<td>" + hundra(r.kr * ANDEL.trolig * 1.25) + "</td>" +
+        "<td>" + (kwh / m.kwhTotalt * 100).toLocaleString("sv-SE", { maximumFractionDigits: 1 }) + " %</td>" +
+        "</tr>";
+    });
+    document.getElementById("tabellrader").innerHTML = rader.join("");
+  }
+
+  function diagramStaplar(m, vald) {
+    var alla = STEG.map(function (t) { return { t: t, kwh: rakna(m, t).kwh }; });
+    var max = Math.max.apply(null, alla.map(function (a) { return a.kwh; }));
+    var topp = Math.ceil(max / 1000) * 1000;
+    var y = function (v) { return 280 - v / topp * 260; };
+    var svg = '<svg viewBox="0 0 720 320" role="img" aria-label="Sparade kWh per månad för varje öppningstid">';
+    for (var v = 0; v <= topp; v += 1000) {
+      svg += '<line x1="60" x2="715" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#d5dde5"/>' +
+        '<text x="54" y="' + (y(v) + 5) + '" text-anchor="end">' + tal(v) + "</text>";
+    }
+    alla.forEach(function (a, i) {
+      var x = 66 + i * 54;
+      svg += '<rect x="' + x + '" y="' + y(a.kwh * ANDEL.trolig) + '" width="40" height="' +
+        (280 - y(a.kwh * ANDEL.trolig)) + '" fill="' + (a.t === vald ? "#14568c" : "#8db8dc") + '"/>' +
+        '<line x1="' + (x + 20) + '" x2="' + (x + 20) + '" y1="' + y(a.kwh * ANDEL.hog) +
+        '" y2="' + y(a.kwh * ANDEL.lag) + '" stroke="#1c2833" stroke-width="2"/>';
+      if (i % 2 === 1) {
+        svg += '<text x="' + (x + 20) + '" y="304" text-anchor="middle">' + klocka(a.t) + "</text>";
+      }
+    });
+    document.getElementById("diagram1").innerHTML = svg + "</svg>";
+  }
+
+  function diagramDygn(m, vald) {
+    var p = profiler(m, vald);
+    var max = Math.max.apply(null, p.idag.concat(p.ny));
+    var topp = Math.ceil(max / 20) * 20;
+    var y = function (v) { return 260 - v / topp * 240; };
+    function linje(varden, farg, bredd) {
+      var d = varden.map(function (v, i) {
+        var x0 = 50 + i * 13.8;
+        return (i ? "L" : "M") + x0.toFixed(1) + " " + y(v).toFixed(1) + "H" + (x0 + 13.8).toFixed(1);
+      }).join("");
+      return '<path d="' + d + '" fill="none" stroke="' + farg + '" stroke-width="' + bredd + '"/>';
+    }
+    var svg = '<svg viewBox="0 0 720 300" role="img" aria-label="Förbrukning över dygnet före och efter">';
+    for (var v = 0; v <= topp; v += 20) {
+      svg += '<line x1="50" x2="713" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#d5dde5"/>' +
+        '<text x="44" y="' + (y(v) + 5) + '" text-anchor="end">' + v + "</text>";
+    }
+    for (var h = 0; h <= 24; h += 4) {
+      svg += '<text x="' + Math.min(50 + h * 27.6, 700) + '" y="284" text-anchor="middle">' + h + "</text>";
+    }
+    document.getElementById("diagram2").innerHTML =
+      svg + linje(p.idag, "#99a3ad", 5) + linje(p.ny, "#14568c", 2.5) + "</svg>";
+  }
+
+  function rita() {
+    var timmar = Number(valOppnar.value);
+    var m = DATA[valManad.value];
+    sammanfatta(m, NAMN[valManad.value], timmar);
+    tabell(m, timmar);
+    diagramStaplar(m, timmar);
+    diagramDygn(m, timmar);
+  }
+
+  // Adressen bär valet, så att en länk visar samma scenario.
+  function adress(ankare) {
+    var q = "?oppnar=" + klocka(Number(valOppnar.value)).replace(".", ":") + "&manad=" + valManad.value;
+    return location.href.split(/[?#]/)[0] + q + (ankare ? "#" + ankare : "");
+  }
+
+  function meddela(text) {
+    var ruta = document.getElementById("meddelande");
+    ruta.textContent = text;
+    ruta.hidden = false;
+    clearTimeout(meddela.timer);
+    meddela.timer = setTimeout(function () { ruta.hidden = true; }, 3500);
+  }
+
+  function startaAnkare() {
+    document.querySelectorAll("h1[id], h2[id], caption[id], figcaption[id]").forEach(function (el) {
+      var a = document.createElement("a");
+      a.href = "#" + el.id;
+      a.className = "ankarlank";
+      a.textContent = "#";
+      a.setAttribute("aria-label", "Direktlänk till avsnittet");
+      el.classList.add("harankare");
+      el.appendChild(a);
+      el.addEventListener("click", function (e) {
+        e.preventDefault();
+        var url = adress(el.id);
+        history.replaceState(null, "", url);
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(url).then(
+            function () { meddela("Direktlänk kopierad: " + url); },
+            function () { meddela("Direktlänken står i adressfältet."); });
+        } else {
+          meddela("Direktlänken står i adressfältet.");
+        }
+      });
+    });
+  }
+
+  function startaTeknik() {
+    var overlay = document.getElementById("techOverlay");
+    document.getElementById("techBtn").addEventListener("click", function () { overlay.classList.add("show"); });
+    document.getElementById("techClose").addEventListener("click", function () { overlay.classList.remove("show"); });
+    overlay.addEventListener("click", function (e) {
+      if (e.target === overlay) { overlay.classList.remove("show"); }
+    });
+  }
+
+  function start() {
+    var q = new URLSearchParams(location.search);
+    STEG.forEach(function (t) {
+      valOppnar.add(new Option(klocka(t), t));
+    });
+    Object.keys(DATA).forEach(function (k) {
+      valManad.add(new Option(NAMN[k], k));
+    });
+    var onskad = STEG.filter(function (t) { return klocka(t).replace(".", ":") === q.get("oppnar"); })[0];
+    valOppnar.value = onskad || 4.5;
+    valManad.value = DATA[q.get("manad")] ? q.get("manad") : "2026-11";
+    function byt() {
+      history.replaceState(null, "", adress(location.hash.slice(1)));
+      rita();
+    }
+    valOppnar.addEventListener("change", byt);
+    valManad.addEventListener("change", byt);
+    startaAnkare();
+    startaTeknik();
+    rita();
+    var mal = location.hash && document.getElementById(location.hash.slice(1));
+    if (mal) { mal.scrollIntoView(); }
+  }
+
+  start();
+})();
