@@ -4,7 +4,9 @@
      UPPDATERING 2026-12-13: nytt Diagram 2 (kronor), dygnsdiagrammet är Diagram 3,
      stycke om vintermånaderna. Version 1.1.
      UPPDATERING 2026-12-13: januari–februari 2027 (Tabell 2), använt elpris utskrivet,
-     andelen räknas på badets el. Version 1.2. -->
+     andelen räknas på badets el. Version 1.2.
+     UPPDATERING 2026-12-13: dygnsdiagrammet visar sparad och tillkommande el och effekt
+     vid pekning. Version 1.3. -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -107,9 +109,13 @@
 
   <figure>
     <figcaption id="Diagram3">Diagram 3. Ett dygn före och efter, måndagar och tisdagar (kW)</figcaption>
-    <div id="diagram3" class="diagram"></div>
-    <p class="not">Grå linje: uppmätt förbrukning i dag. Blå linje: beräknad förbrukning vid den
-      valda öppningstiden, i det höga utfallet. Uppvärmningstoppen flyttas fram.</p>
+    <div id="diagram3" class="diagram pekbar"></div>
+    <p id="yta" class="yta"></p>
+    <p class="not">Grå linje: uppmätt effekt i dag. Blå linje: beräknad effekt i det troliga utfallet.
+      Den gröna ytan är el som faller bort, den orange är el som tillkommer. En svalare bastu
+      behöver värmas längre, och därför ligger effekten kvar högt en stund efter den nya toppen.
+      Hur länge är ett antagande (en fjärdedel av det bortfallna tas igen). Peka eller tryck i
+      diagrammet för att se effekten.</p>
   </figure>
 
   <h2 id="vintern">Gäller siffran hela vintern?</h2>
@@ -169,7 +175,7 @@
       <em>(Avgifter per kWh.)</em></li>
   </ul>
 
-  <footer><p>Version 1.2 · 2026-12-13 · Kent Lundgren</p></footer>
+  <footer><p>Version 1.3 · 2026-12-13 · Kent Lundgren</p></footer>
 </main>
 
 <div id="meddelande" class="meddelande" role="status" hidden></div>

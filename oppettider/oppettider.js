@@ -1,4 +1,5 @@
-// Senare öppning av badet. Version 1.2, 2026-12-13.
+// Senare öppning av badet. Version 1.3, 2026-12-13.
+// UPPDATERING 2026-12-13: dygnsdiagrammet visar det troliga utfallet, ytorna och effekten vid pekning.
 // UPPDATERING 2026-12-13: januari–februari 2027, använt pris, andel av badets el.
 // UPPDATERING 2026-12-13: stapeldiagram även för kronor.
 // Data: oppettider_data.js (skapas av bygg_profiler.py).
@@ -163,28 +164,111 @@
     document.getElementById(id).innerHTML = svg + "</svg>";
   }
 
-  function diagramDygn(m, vald) {
+  // Dygnet i det troliga utfallet: den andel som inte sparas läggs som längre
+  // uppvärmning direkt efter den nya toppen, upp till toppens effekt.
+  function troligtDygn(m, vald) {
     var p = profiler(m, vald);
+    var ny = p.ny.slice();
+    var hogst = 0;
+    for (var i = 0; i < 48; i++) { hogst += (p.idag[i] - p.ny[i]) / 2; }
+    var kvar = hogst * (1 - ANDEL.trolig) * 2; // i kW gånger halvtimmar
+    for (var k = START + vald * 2 + 2; k < 44 && kvar > 0; k++) {
+      var plats = Math.max(0, Math.min(kvar, p.idag[START] - ny[k]));
+      ny[k] += plats;
+      kvar -= plats;
+    }
+    return { idag: p.idag, ny: ny };
+  }
+
+  function halvtimme(i) {
+    var h = Math.floor(i / 2);
+    return (h < 10 ? "0" : "") + h + (i % 2 ? ".30" : ".00");
+  }
+
+  function diagramDygn(m, vald) {
+    var p = troligtDygn(m, vald);
     var max = Math.max.apply(null, p.idag.concat(p.ny));
     var topp = Math.ceil(max / 20) * 20;
     var y = function (v) { return 260 - v / topp * 240; };
+    var x = function (i) { return 50 + i * 13.8; };
     function linje(varden, farg, bredd) {
       var d = varden.map(function (v, i) {
-        var x0 = 50 + i * 13.8;
-        return (i ? "L" : "M") + x0.toFixed(1) + " " + y(v).toFixed(1) + "H" + (x0 + 13.8).toFixed(1);
+        return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1) + "H" + x(i + 1).toFixed(1);
       }).join("");
       return '<path d="' + d + '" fill="none" stroke="' + farg + '" stroke-width="' + bredd + '"/>';
     }
-    var svg = '<svg viewBox="0 0 720 300" role="img" aria-label="Förbrukning över dygnet före och efter">';
+    var svg = '<svg viewBox="0 0 720 300" tabindex="0" role="img" aria-label="Effekt över dygnet före och efter. ' +
+      'Piltangenterna visar värdet för varje halvtimme.">';
     for (var v = 0; v <= topp; v += 20) {
       svg += '<line x1="50" x2="713" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#d5dde5"/>' +
         '<text x="44" y="' + (y(v) + 5) + '" text-anchor="end">' + v + "</text>";
     }
+    var bort = 0;
+    var till = 0;
+    for (var i = 0; i < 48; i++) {
+      var skillnad = p.idag[i] - p.ny[i];
+      if (skillnad > 0) { bort += skillnad / 2; } else { till -= skillnad / 2; }
+      if (Math.abs(skillnad) > 0.01) {
+        svg += '<rect x="' + x(i).toFixed(1) + '" y="' + y(Math.max(p.idag[i], p.ny[i])).toFixed(1) +
+          '" width="13.9" height="' + (Math.abs(skillnad) / topp * 240).toFixed(1) +
+          '" fill="' + (skillnad > 0 ? "#8fd19e" : "#f2a477") + '"/>';
+      }
+    }
     for (var h = 0; h <= 24; h += 4) {
       svg += '<text x="' + Math.min(50 + h * 27.6, 700) + '" y="284" text-anchor="middle">' + h + "</text>";
     }
-    document.getElementById("diagram3").innerHTML =
-      svg + linje(p.idag, "#99a3ad", 5) + linje(p.ny, "#14568c", 2.5) + "</svg>";
+    svg += linje(p.idag, "#99a3ad", 5) + linje(p.ny, "#14568c", 2.5) +
+      '<line id="markor" y1="20" y2="260" stroke="#1c2833" stroke-dasharray="4 3" visibility="hidden"/></svg>';
+
+    var ruta = document.getElementById("diagram3");
+    ruta.innerHTML = svg + '<div class="tips" hidden></div>';
+    document.getElementById("yta").innerHTML =
+      '<span class="ruta gron"></span> Faller bort: <strong>' + tal(bort) + " kWh</strong>. " +
+      '<span class="ruta orange"></span> Tillkommer (ny topp och längre uppvärmning): <strong>' + tal(till) +
+      " kWh</strong>. Sparat netto när badet öppnar " + klocka(vald) + ": <strong>" + tal(bort - till) +
+      " kWh per dag</strong>.";
+    visaVarden(ruta, p, x, vald);
+  }
+
+  // Effekten för en halvtimme visas vid pekning, tryck och med piltangenterna.
+  function visaVarden(ruta, p, x, vald) {
+    var svg = ruta.querySelector("svg");
+    var tips = ruta.querySelector(".tips");
+    var markor = svg.querySelector("#markor");
+    var aktuell = 16;
+    function visa(i) {
+      aktuell = Math.max(0, Math.min(47, i));
+      var mitt = x(aktuell) + 6.9;
+      markor.setAttribute("x1", mitt);
+      markor.setAttribute("x2", mitt);
+      markor.setAttribute("visibility", "visible");
+      tips.innerHTML = "<strong>kl. " + halvtimme(aktuell) + "–" + halvtimme(aktuell + 1) + "</strong><br>" +
+        "I dag: " + tal(p.idag[aktuell]) + " kW<br>Öppnar " + klocka(vald) + ": " + tal(p.ny[aktuell]) + " kW";
+      tips.hidden = false;
+      var bredd = svg.getBoundingClientRect().width;
+      var vanster = mitt / 720 * bredd + 8;
+      if (vanster + tips.offsetWidth > bredd) { vanster -= tips.offsetWidth + 16; }
+      tips.style.left = Math.max(0, vanster) + "px";
+    }
+    function dolj() {
+      tips.hidden = true;
+      markor.setAttribute("visibility", "hidden");
+    }
+    function peka(e) {
+      var r = svg.getBoundingClientRect();
+      visa(Math.floor(((e.clientX - r.left) / r.width * 720 - 50) / 13.8));
+    }
+    svg.addEventListener("pointermove", peka);
+    svg.addEventListener("pointerdown", peka);
+    svg.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") { dolj(); } });
+    svg.addEventListener("focus", function () { visa(aktuell); });
+    svg.addEventListener("blur", dolj);
+    svg.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        e.preventDefault();
+        visa(aktuell + (e.key === "ArrowRight" ? 1 : -1));
+      }
+    });
   }
 
   function rita() {
