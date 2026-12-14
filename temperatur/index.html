@@ -4,7 +4,8 @@
      UPPDATERING 2026-12-14: avsnittet om varför måndag och tisdag redovisas för sig. Version 1.1.
      UPPDATERING 2026-12-14: omgjord. Badet och restaurangen jämförs var för sig per månad,
      uppdelningen på veckodagar är borttagen. Version 2.0.
-     UPPDATERING 2026-12-14: delningsbild (og-temperatur.jpg, bygg_og_bild.py). Version 2.1. -->
+     UPPDATERING 2026-12-14: delningsbild (og-temperatur.jpg, bygg_og_bild.py). Version 2.1.
+     UPPDATERING 2026-12-14: Månadens flash (flash_data.js), med november 2026. Version 2.2. -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,6 +24,7 @@
   <meta name="twitter:title" content="Kallare ute, mer el till badet">
   <meta name="twitter:description" content="Varje grad kallare månad har gett badet cirka 14 kWh mer el per dygn. Bjerreds Saltsjöbad, 22 månader.">
   <meta name="twitter:image" content="https://kentlundgren.github.io/Bjerred-el/temperatur/og-temperatur.jpg?v=1">
+  <link rel="stylesheet" href="../manadens_flash.css">
   <link rel="stylesheet" href="temperatur.css">
 </head>
 <body>
@@ -36,6 +38,7 @@
 
 <main>
   <h1 id="topp">Vad betyder utetemperaturen för eleffekten?</h1>
+  <div class="nav-links"></div>
   <p id="svaret" class="sammanfattning">Kräver JavaScript.</p>
   <h2 id="delarna">Badet och restaurangen var för sig</h2>
   <p>Badet har egna elmätare: en för vart och ett av de två bastuaggregaten och en för
@@ -143,7 +146,7 @@
       <em>(Utetemperaturen.)</em></li>
   </ul>
 
-  <footer><p>Version 2.1 · 2026-12-14 · Kent Lundgren</p></footer>
+  <footer><p>Version 2.2 · 2026-12-14 · Kent Lundgren</p></footer>
 </main>
 
 <div id="meddelande" class="meddelande" role="status" hidden></div>
@@ -182,5 +185,7 @@
 
 <script src="temperatur_data.js"></script>
 <script src="temperatur.js"></script>
+<script src="flash_data.js"></script>
+<script src="../manadens_flash.js"></script>
 </body>
 </html>

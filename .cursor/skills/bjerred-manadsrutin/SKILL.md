@@ -318,6 +318,11 @@ Den kan hämtas igen via knappen "Månadens flash" i menyn, där också tidigare
 5. Testa på lokal server med `?flash=1` (tvingar fram rutan) och rensa `localStorage` (`bjerredFlashSett`, `bjerredFlashOppnad`)
    efteråt. Stoppa servern.
 
+**Flashen på temperatursidan** (`temperatur/`): samtidigt läggs ett inlägg i `temperatur/flash_data.js` om det som utmärkte
+månaden i utetemperatur, energi och effekt. Först uppdateras underlaget: timvärdena i `Kraftringen/Forbrukning/`,
+`temperatur/data/temp_2026.json` och `temp_manad.json` (slutdatumet i `bygg_temperatur.py`), därefter
+`python bygg_temperatur.py`. Höj versionen på temperatursidan och testa med `temperatur/?flash=1`.
+
 #### 2l. Diagram 1 på Spotpris (görs två gånger per månad: efter Del A och efter Del B)
 [Diagram 1](https://kentlundgren.github.io/Bjerred-el/Spotpris/spotpris.html#Diagram1) skickas till medlemmar och ska kunna läsas utan förklaring.
 Det ritas ur `data/gissningar_data.js`, så det uppdateras med `python bygg_gissningar_data.py` (från `Spotpris/`):

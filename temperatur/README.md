@@ -14,6 +14,7 @@ badet och restaurangen var för sig månad för månad, och hela anläggningen d
 | [`bygg_temperatur.py`](https://github.com/kentlundgren/Bjerred-el/blob/main/temperatur/bygg_temperatur.py) | Bygger datafilen: `python bygg_temperatur.py` |
 | [`data/temp_2026.json`](https://github.com/kentlundgren/Bjerred-el/blob/main/temperatur/data/temp_2026.json) | Utetemperatur per timme från Open-Meteo |
 | [`data/temp_manad.json`](https://github.com/kentlundgren/Bjerred-el/blob/main/temperatur/data/temp_manad.json) | Månadens medeltemperatur augusti 2024–november 2026 |
+| [`flash_data.js`](https://github.com/kentlundgren/Bjerred-el/blob/main/temperatur/flash_data.js) | Månadens flash, ett inlägg per månad ([öppna den senaste](https://kentlundgren.github.io/Bjerred-el/temperatur/#flash)) |
 | [`og-temperatur.jpg`](https://kentlundgren.github.io/Bjerred-el/temperatur/og-temperatur.jpg), [`bygg_og_bild.py`](https://github.com/kentlundgren/Bjerred-el/blob/main/temperatur/bygg_og_bild.py) | Delningsbilden och skriptet som ritar den: `python bygg_og_bild.py` |
 
 Månadsvärdena läses ur [`data.md`](https://github.com/kentlundgren/Bjerred-el/blob/main/data.md). Mätfilen ligger i [`Kraftringen/Forbrukning/`](https://github.com/kentlundgren/Bjerred-el/tree/main/Kraftringen/Forbrukning).

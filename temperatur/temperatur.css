@@ -400,3 +400,43 @@ footer {
 .prick.fore {
   border: 2px dashed #14568c;
 }
+
+/* Månadens flash: knappen och fönstret. Resten står i ../manadens_flash.css. */
+.nav-links a {
+  display: inline-block;
+  border: 1px solid #c5ced7;
+  border-radius: 6px;
+  padding: 7px 12px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+#flashModal.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1600;
+  max-width: none;
+  max-height: none;
+  border-radius: 0;
+  padding: 16px;
+  overflow-y: auto;
+  background: rgba(0, 0, 0, .5);
+}
+
+.flash-modal {
+  position: relative;
+  max-width: 640px;
+  margin: 4vh auto;
+  padding: 20px 22px;
+  background: #fff;
+  border-radius: 10px;
+}
+
+.flash-modal .close {
+  position: absolute;
+  top: 8px;
+  right: 14px;
+  font-size: 1.7rem;
+  cursor: pointer;
+}

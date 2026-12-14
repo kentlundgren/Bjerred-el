@@ -26,8 +26,11 @@
   if (!DATA.length) { return; }                       // inga flashar: gör ingenting
   var NYASTE = DATA[0];                               // nyaste först
 
-  var NYCKEL_SETT = 'bjerredFlashSett';               // senaste flash-id som visats som ruta
-  var NYCKEL_OPPNAD = 'bjerredFlashOppnad';           // senaste flash-id vars fönster öppnats
+  // UPPDATERING 2026-12-14 (version 1.2): en sida kan ha en egen flash (temperatur/). Den sätter då
+  // window.MANADENS_FLASH_PREFIX i sin datafil, så att sidorna inte delar "har sett"-minne.
+  var PREFIX = window.MANADENS_FLASH_PREFIX || 'bjerredFlash';
+  var NYCKEL_SETT = PREFIX + 'Sett';                  // senaste flash-id som visats som ruta
+  var NYCKEL_OPPNAD = PREFIX + 'Oppnad';              // senaste flash-id vars fönster öppnats
   var VISNINGSTID = 8000;                             // ms som rutan visas
   var EFTER_PAUS = 4000;                              // ms kvar efter att musen eller fokus lämnat rutan
   var DROJSMAL = 700;                                 // ms innan rutan visas
