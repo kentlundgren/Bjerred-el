@@ -74,6 +74,7 @@ def spotpris_per_timme(manad):
 def main():
     rader = las_timvarden(MATFIL)
     manader = {}
+    toppar = [max(v for t, v in rader if t.hour == h) for h in range(24)]
     for manad, poster in FAKTURA.items():
         egna = [(t, v) for t, v in rader if t.month == manad]
         stangda_dagar = [(t, v) for t, v in egna if t.weekday() in (0, 1)]
@@ -84,15 +85,15 @@ def main():
             "kwhBad": BADETS_EL[manad],
             "natt": round(statistics.mean(profil[0:5]), 3),
             "profil": [round(v, 3) for v in profil],
-            # Högsta uppmätta timme per klockslag, samma dagar som medelprofilen.
-            "max": [max(v for t, v in stangda_dagar if t.hour == h) for h in range(24)],
             "spot": [round(v, 3) for v in spotpris_per_timme(manad)],
             "avgifter": round(sum(poster), 2),
             # Kr per kWh utan moms, fakturans spotpris plus avgifter.
             "medelpris": round((FAKTURA_SPOT[manad] + sum(poster)) / 100, 4),
         }
     text = ("// Skapad av bygg_profiler.py. Ändra inte för hand.\n"
-            "window.OPPETTIDER_DATA = " + json.dumps(manader, indent=1) + ";\n")
+            "window.OPPETTIDER_DATA = " + json.dumps(manader, indent=1) + ";\n"
+            "// Högsta uppmätta timme per klockslag, alla dagar i mätfilen.\n"
+            "window.OPPETTIDER_TOPPAR = " + json.dumps(toppar) + ";\n")
     (ROT / "oppettider" / "oppettider_data.js").write_text(text, encoding="utf-8", newline="\n")
     for namn, m in manader.items():
         print(namn, m["dagar"], "dagar, profil av", m["profilDagar"], "mån/tis, natt", m["natt"])
