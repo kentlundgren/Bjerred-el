@@ -84,6 +84,8 @@ def main():
             "kwhBad": BADETS_EL[manad],
             "natt": round(statistics.mean(profil[0:5]), 3),
             "profil": [round(v, 3) for v in profil],
+            # Högsta uppmätta timme per klockslag, samma dagar som medelprofilen.
+            "max": [max(v for t, v in stangda_dagar if t.hour == h) for h in range(24)],
             "spot": [round(v, 3) for v in spotpris_per_timme(manad)],
             "avgifter": round(sum(poster), 2),
             # Kr per kWh utan moms, fakturans spotpris plus avgifter.

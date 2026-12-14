@@ -1,6 +1,7 @@
-// Senare öppning av badet. Version 1.6, 2026-12-14.
+// Senare öppning av badet. Version 1.7, 2026-12-14.
 // UPPDATERING 2026-12-13: valbar uppvärmningstid före öppning, räkningen vid Diagram 3.
 // UPPDATERING 2026-12-14: sammanfattningen skrivs som scenario. Version 1.6.
+// UPPDATERING 2026-12-14: högsta uppmätta timme i Diagram 3. Version 1.7.
 // UPPDATERING 2026-12-13: dygnsdiagrammet visar det troliga utfallet, ytorna och effekten vid pekning.
 // UPPDATERING 2026-12-13: januari–februari 2027, använt pris, andel av badets el.
 // UPPDATERING 2026-12-13: stapeldiagram även för kronor.
@@ -199,7 +200,9 @@
 
   function diagramDygn(m, vald) {
     var p = troligtDygn(m, vald);
-    var max = Math.max.apply(null, p.idag.concat(p.ny));
+    var hogst = p.idag.map(function (v, i) { return m.max[Math.floor(i / 2)]; });
+    var max = Math.max.apply(null, p.idag.concat(p.ny, hogst));
+    p.hogst = hogst;
     var topp = Math.ceil(max / 20) * 20;
     var y = function (v) { return 260 - v / topp * 240; };
     var x = function (i) { return 50 + i * 13.8; };
@@ -229,7 +232,8 @@
     for (var h = 0; h <= 24; h += 4) {
       svg += '<text x="' + Math.min(50 + h * 27.6, 700) + '" y="284" text-anchor="middle">' + h + "</text>";
     }
-    svg += linje(p.idag, "#99a3ad", 5) + linje(p.ny, "#14568c", 2.5) +
+    svg += linje(p.hogst, "#b03a2e", 1.5).replace("<path ", '<path stroke-dasharray="5 4" ') +
+      linje(p.idag, "#99a3ad", 5) + linje(p.ny, "#14568c", 2.5) +
       '<line id="markor" y1="20" y2="260" stroke="#1c2833" stroke-dasharray="4 3" visibility="hidden"/></svg>';
 
     var ruta = document.getElementById("diagram3");
@@ -260,7 +264,8 @@
       markor.setAttribute("x2", mitt);
       markor.setAttribute("visibility", "visible");
       tips.innerHTML = "<strong>kl. " + halvtimme(aktuell) + "–" + halvtimme(aktuell + 1) + "</strong><br>" +
-        "I dag: " + tal(p.idag[aktuell]) + " kW<br>Öppnar " + klocka(vald) + ": " + tal(p.ny[aktuell]) + " kW";
+        "I dag: " + tal(p.idag[aktuell]) + " kW<br>Öppnar " + klocka(vald) + ": " + tal(p.ny[aktuell]) + " kW<br>Högst uppmätt: " +
+        tal(p.hogst[aktuell]) + " kW";
       tips.hidden = false;
       var bredd = svg.getBoundingClientRect().width;
       var vanster = mitt / 720 * bredd + 8;

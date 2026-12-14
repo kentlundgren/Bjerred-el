@@ -11,7 +11,9 @@
      utskriven vid Diagram 3. Version 1.4.
      UPPDATERING 2026-12-13: delningsbild (og-oppettider.jpg, bygg_og_bild.py). Version 1.5.
      UPPDATERING 2026-12-14: rubriker och delningstexter säger att sidan analyserar scenarier
-     och att inget är beslutat. Version 1.6. -->
+     och att inget är beslutat. Version 1.6.
+     UPPDATERING 2026-12-14: linje för högsta uppmätta timme i Diagram 3 och avsnittet om
+     effekttoppar med Tabell 3. Version 1.7. -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -133,11 +135,47 @@
     <div id="diagram3" class="diagram pekbar"></div>
     <div id="yta" class="sammanfattning"></div>
     <p class="not">Grå linje: uppmätt effekt i dag. Blå linje: beräknad effekt i det troliga utfallet.
-      Den gröna ytan är el som faller bort, den orange är el som tillkommer. En svalare bastu
+      Streckad röd linje: högsta uppmätta timmen under
+      månadens måndagar och tisdagar (se <a href="#toppar">Effekttoppar</a>). Den gröna ytan är el som faller bort, den orange är el som tillkommer. En svalare bastu
       behöver värmas längre, och därför ligger effekten kvar högt en stund efter den nya toppen.
       Hur länge är ett antagande (en fjärdedel av det bortfallna tas igen). Peka eller tryck i
       diagrammet för att se effekten.</p>
   </figure>
+
+  <h2 id="toppar">Effekttoppar: varför syns inte 100 kW i Diagram 3?</h2>
+  <p>Vi har ett bastuaggregat på 36 kW i vardera bastun, alltså 72 kW tillsammans, och ovanpå
+    det övrig förbrukning. Enskilda timmar har effekten därför varit över 100 kW. Linjerna i
+    <a href="#Diagram3">Diagram 3</a> visar ett medeldygn: aggregaten slår av och på, och när
+    många dagar vägs samman blir toppen lägre. Den streckade linjen visar den högsta uppmätta
+    timmen vid varje klockslag.</p>
+  <p><strong>Topparna påverkar inte beräkningen av besparingen.</strong> Den gäller antalet kWh
+    över en hel månad, och då är medelvärdet rätt mått. Fakturorna har heller ingen avgift för
+    högsta effekt. Topparna kan ändå vara intressanta att se för den som undrar.</p>
+  <div class="tabellram">
+    <table>
+      <caption id="Tabell3">Tabell 3. De tio högsta timmarna januari–november 2026</caption>
+      <thead>
+        <tr><th scope="col">Datum</th><th scope="col">Veckodag</th><th scope="col">Klockan</th><th scope="col">Medeleffekt, kW</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">1 februari</th><td>söndag</td><td>13.00–14.00</td><td>117,1</td></tr>
+        <tr><th scope="row">1 februari</th><td>söndag</td><td>14.00–15.00</td><td>107,0</td></tr>
+        <tr><th scope="row">1 februari</th><td>söndag</td><td>15.00–16.00</td><td>102,2</td></tr>
+        <tr><th scope="row">2 februari</th><td>måndag</td><td>18.00–19.00</td><td>101,9</td></tr>
+        <tr><th scope="row">2 februari</th><td>måndag</td><td>19.00–20.00</td><td>101,0</td></tr>
+        <tr><th scope="row">24 november</th><td>tisdag</td><td>18.00–19.00</td><td>100,5</td></tr>
+        <tr><th scope="row">5 april</th><td>söndag</td><td>14.00–15.00</td><td>100,2</td></tr>
+        <tr><th scope="row">2 februari</th><td>måndag</td><td>20.00–21.00</td><td>99,8</td></tr>
+        <tr><th scope="row">21 januari</th><td>onsdag</td><td>19.00–20.00</td><td>99,2</td></tr>
+        <tr><th scope="row">4 februari</th><td>onsdag</td><td>19.00–20.00</td><td>99,1</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="not">Varje värde är medeleffekten under en timme (mätarens kWh för timmen). Under
+    enskilda minuter kan effekten ha varit högre. Högst är en söndag, då även restaurangen kan
+    ha varit igång. Underlag: Kraftringens timvärden i Excel, fliken ”toppnoteringar”
+    (<a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fkentlundgren.github.io%2FBjerred-el%2FKraftringen%2FForbrukning%2FEl_Parkalleb_15_Bjarred_Jan_Nov_2026.xlsx" target="_blank" rel="noopener">öppna i webbläsaren</a> eller
+    <a href="https://kentlundgren.github.io/Bjerred-el/Kraftringen/Forbrukning/El_Parkalleb_15_Bjarred_Jan_Nov_2026.xlsx">ladda ner filen</a>).</p>
 
   <h2 id="vintern">Gäller siffran hela vintern?</h2>
   <p>Ungefär, för sparade kWh. Samma räkning för öppning 12.00 ger i det troliga fallet med en timmes
@@ -197,7 +235,7 @@
       <em>(Avgifter per kWh.)</em></li>
   </ul>
 
-  <footer><p>Version 1.6 · 2026-12-14 · Kent Lundgren</p></footer>
+  <footer><p>Version 1.7 · 2026-12-14 · Kent Lundgren</p></footer>
 </main>
 
 <div id="meddelande" class="meddelande" role="status" hidden></div>

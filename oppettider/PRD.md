@@ -1,10 +1,10 @@
 # PRD: simulering av kortare öppettider på badet
 
-Version 0.13 · 2026-12-14 · utkast för gemensam planering · Kent Lundgren
+Version 0.14 · 2026-12-14 · utkast för gemensam planering · Kent Lundgren
 
 Inga ändrade öppettider är beslutade. Dokumentet beskriver ett räkneverktyg.
 
-**Version 1.6 av sidan finns** ([index.html](index.html)) och räknar enligt avsnitt 0.
+**Version 1.7 av sidan finns** ([index.html](index.html)) och räknar enligt avsnitt 0.
 Tabell 5 och 6 längre ned är tidigare, grövre räkneexempel med bastumätarens medeleffekt.
 
 ## 0. Metoden i sidans version 1.4
@@ -315,6 +315,7 @@ testerna kan jämföra mot.
 
 ## Ändringslogg
 
+- 0.14 (2026-12-14): sidan 1.7. Diagram 3 visar högsta uppmätta timme, och Tabell 3 listar de tio högsta timmarna 2026 med länk till underlaget. Topparna ingår inte i besparingen.
 - 0.13 (2026-12-14): sidan 1.6. Rubriker, knappen på elöversikten och delningsbilden beskriver en analys av scenarier; läsaren ska inte få intrycket att öppettiderna ska ändras.
 - 0.12 (2026-12-13): sidan 1.5 med delningsbild för öppning 12.00 i januari–februari.
 - 0.11 (2026-12-13): sidan 1.4. Vid senare öppning sätts värmen på valbar tid före öppning (30 minuter, 1 eller 1,5 timmar, förval 1 timme; i dag omkring 30 minuter). Räkningen grön minus orange yta står vid Diagram 3. Öppning 12.00 i november ger då cirka 2 050 kWh per månad.
