@@ -1,4 +1,4 @@
-/* Temperaturen och eleffekten. Version 1.0, 2026-12-14. Bygger på oppettider.css. */
+/* Temperaturen och eleffekten. Version 2.0, 2026-12-14. Bygger på oppettider.css. */
 * {
   box-sizing: border-box;
 }
@@ -359,7 +359,7 @@ footer {
   }
 }
 
-/* Punkter i diagrammen: måndag–tisdag fyllda, övriga dagar ringar. */
+/* Punkter i diagrammen: badet fyllt, restaurangen ringar. */
 .punkt-mt {
   fill: #14568c;
 }
@@ -390,6 +390,13 @@ footer {
   border: 2px solid #d0661f;
 }
 
-tr.stangd td {
-  background: #eaf3fb;
+.punkt-fore {
+  fill: #fff;
+  stroke: #14568c;
+  stroke-width: 2.5;
+  stroke-dasharray: 3 2;
+}
+
+.prick.fore {
+  border: 2px dashed #14568c;
 }

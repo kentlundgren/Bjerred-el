@@ -17,7 +17,8 @@
      UPPDATERING 2026-12-14: topplinjen i Diagram 3 gäller alla dagar 2026. Version 1.8.
      UPPDATERING 2026-12-14: ny rubrik för avsnittet om effekttoppar. Version 1.9.
      UPPDATERING 2026-12-14: utetemperatur i Tabell 3 (Open-Meteo). Version 1.10.
-     UPPDATERING 2026-12-14: länk till sidan om temperaturen. Version 1.11. -->
+     UPPDATERING 2026-12-14: länk till sidan om temperaturen. Version 1.11.
+     UPPDATERING 2026-12-14: förtydligat vad måndagar och tisdagar innehåller. Version 1.12. -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -201,8 +202,9 @@
   <ol class="steg">
     <li>Förbrukningen timme för timme kommer ur elmätaren för hela anläggningen
       (<a href="https://github.com/kentlundgren/Bjerred-el/blob/main/Kraftringen/Forbrukning/El_Parkalleb_15_Bjarred_Jan_Nov_2026.xlsx">mätfilen för 2026</a>).</li>
-    <li>Bara måndagar och tisdagar används, då restaurangen är stängd. Då är det främst badets
-      el som syns.</li>
+    <li>Bara måndagar och tisdagar används, då restaurangen är stängd. Huvudmätaren räknar ändå
+      även restaurangens kyl, frys och uppvärmning. Det som går dygnet runt ligger i nattnivån
+      och räknas inte som sparat.</li>
     <li>Nattförbrukningen (00–05) finns kvar även när badet är stängt och räknas inte som besparing.</li>
     <li>I dag börjar uppvärmningen omkring 07.00, en halvtimme före öppning (det syns i
       timvärdena). Vid senare öppning antas den börja den valda tiden före öppning, förvalt
@@ -248,7 +250,7 @@
       <em>(Utetemperaturen i <a href="#Tabell3">Tabell 3</a>.)</em></li>
   </ul>
 
-  <footer><p>Version 1.11 · 2026-12-14 · Kent Lundgren</p></footer>
+  <footer><p>Version 1.12 · 2026-12-14 · Kent Lundgren</p></footer>
 </main>
 
 <div id="meddelande" class="meddelande" role="status" hidden></div>

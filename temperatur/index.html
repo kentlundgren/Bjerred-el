@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="sv">
 <!-- Temperaturen och eleffekten 2026. Ny sida 2026-12-14, version 1.0.
-     UPPDATERING 2026-12-14: avsnittet om varför måndag och tisdag redovisas för sig. Version 1.1. -->
+     UPPDATERING 2026-12-14: avsnittet om varför måndag och tisdag redovisas för sig. Version 1.1.
+     UPPDATERING 2026-12-14: omgjord. Badet och restaurangen jämförs var för sig per månad,
+     uppdelningen på veckodagar är borttagen. Version 2.0. -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,59 +23,63 @@
 <main>
   <h1 id="topp">Vad betyder utetemperaturen för eleffekten?</h1>
   <p id="svaret" class="sammanfattning">Kräver JavaScript.</p>
-  <p>Sidan jämför varje dygn januari–november 2026: mätarens timvärden för hela anläggningen mot
-    utetemperaturen i Bjärred. <strong>Bastun har ingen egen mätare.</strong> Därför redovisas
-    <a href="#veckodag">måndagar och tisdagar för sig</a>.</p>
-
-  <h2 id="veckodag">Varför redovisas måndag och tisdag för sig?</h2>
-  <p>Mätaren räknar badet och restaurangen tillsammans. Restaurangen har
-    <a href="https://bjerredskallbadhus.se/restaurangen-ny/">stängt måndagar och tisdagar</a>, så de dagarna består förbrukningen mest av
-    badet: bastu, varmvatten och lokaler. Onsdag–söndag tillkommer köket och gästerna.</p>
-  <p>Skillnaden syns i mätvärdena. September–november 2026 drog måndag och tisdag i snitt
-    690 och 670 kWh per dygn, mot 760–890 kWh onsdag–söndag. Januari–april var det 860–890 mot
-    1 000–1 150 kWh.</p>
-  <p class="not">Uppdelningen är ungefärlig. Öppettiderna är hemsidans nuvarande, och under
-    sommarsäsongen serveras
-    <a href="https://bjerredskallbadhus.se/lunch/">lunch alla dagar i veckan</a>. Maj–augusti var
-    skillnaden mellan veckodagarna också liten, cirka 700 mot 700–760 kWh. Även en stängd
-    restaurang drar el, till exempel till kyl och frys.</p>
+  <h2 id="delarna">Badet och restaurangen var för sig</h2>
+  <p>Badet har egna elmätare: en för vart och ett av de två bastuaggregaten och en för
+    uppvärmningen av varmvattnet. Summan av dem är badets del. <strong>Resten av anläggningens el
+    förs till restaurangen.</strong> Mätarna läses av en gång i månaden, så här jämförs månader.</p>
 
   <figure>
-    <figcaption id="Diagram1">Diagram 1. Elförbrukning per dygn mot utetemperaturen</figcaption>
+    <figcaption id="Diagram1">Diagram 1. Badet och restaurangen mot månadens medeltemperatur</figcaption>
     <div id="diagram1" class="diagram pekbar"></div>
   </figure>
-  <p class="forklaring not"><span><span class="prick mt"></span> måndag och tisdag</span>
-    <span><span class="prick os"></span> onsdag–söndag</span>
-    <span>Peka eller tryck på en punkt för att se dygnet.</span></p>
+  <p class="forklaring not"><span><span class="prick mt"></span> badet</span>
+    <span><span class="prick fore"></span> badet före ombyggnaden</span>
+    <span><span class="prick os"></span> restaurangen</span>
+    <span>Streckad linje: genomsnittligt samband.</span></p>
+  <p id="grad" class="not"></p>
+
+  <div class="tabellram">
+    <table>
+      <caption id="Tabell1">Tabell 1. Månad för månad, kWh per dygn</caption>
+      <thead>
+        <tr><th scope="col">Månad</th><th scope="col">Ute, °C</th><th scope="col">Badet</th><th scope="col">Restaurangen</th></tr>
+      </thead>
+      <tbody id="manadsrader"></tbody>
+    </table>
+  </div>
+  <p class="not">22 månader: augusti 2024–januari 2025 och augusti 2025–november 2026.
+    Februari–juli 2025 är inte med, eftersom badet då var stängt helt eller delvis för ombyggnad.
+    Underlag: <a href="https://github.com/kentlundgren/Bjerred-el/blob/main/data.md">månadstabellen</a>.</p>
+
+  <h2 id="dygn">Hela anläggningen, dygn för dygn</h2>
+  <p>Huvudmätaren har timvärden, men räknar badet och restaurangen tillsammans. Här är varje dygn
+    januari–november 2026.</p>
 
   <figure>
-    <figcaption id="Diagram2">Diagram 2. Dygnets högsta timme mot utetemperaturen (kW)</figcaption>
+    <figcaption id="Diagram2">Diagram 2. Elförbrukning per dygn mot utetemperaturen</figcaption>
     <div id="diagram2" class="diagram pekbar"></div>
   </figure>
-  <p class="not">Samma färger som i <a href="#Diagram1">Diagram 1</a>. En kW-siffra här är
-    medeleffekten under en timme; under enskilda minuter kan effekten ha varit högre.</p>
+  <p class="not">Peka eller tryck på en punkt för att se dygnet.</p>
+
+  <figure>
+    <figcaption id="Diagram3">Diagram 3. Dygnets högsta timme mot utetemperaturen (kW)</figcaption>
+    <div id="diagram3" class="diagram pekbar"></div>
+  </figure>
+  <p class="not">En kW-siffra här är medeleffekten under en timme. Under enskilda minuter kan
+    effekten ha varit högre.</p>
 
   <h2 id="klasser">Kalla och milda dygn</h2>
   <div class="tabellram">
     <table>
-      <caption id="Tabell1">Tabell 1. Måndagar och tisdagar, medelvärden per temperaturklass</caption>
+      <caption id="Tabell2">Tabell 2. Hela anläggningen, medelvärden per temperaturklass</caption>
       <thead>
         <tr><th scope="col">Dygnets medeltemperatur</th><th scope="col">Dygn</th><th scope="col">kWh per dygn</th><th scope="col">Högsta timme, kW</th><th scope="col">Kl. 18–21, kW</th><th scope="col">Natt kl. 00–05, kW</th></tr>
       </thead>
-      <tbody id="klasser-mt"></tbody>
+      <tbody id="klassrader"></tbody>
     </table>
   </div>
-  <div class="tabellram">
-    <table>
-      <caption id="Tabell2">Tabell 2. Onsdag–söndag, medelvärden per temperaturklass</caption>
-      <thead>
-        <tr><th scope="col">Dygnets medeltemperatur</th><th scope="col">Dygn</th><th scope="col">kWh per dygn</th><th scope="col">Högsta timme, kW</th><th scope="col">Kl. 18–21, kW</th><th scope="col">Natt kl. 00–05, kW</th></tr>
-      </thead>
-      <tbody id="klasser-os"></tbody>
-    </table>
-  </div>
-  <p class="not">Även natten drar mer när det är kallt, trots att badet är stängt. En möjlig
-    förklaring är uppvärmning av lokaler eller frostskydd. Det är inte bekräftat.</p>
+  <p class="not">Även natten drar mer när det är kallt, trots att verksamheten är stängd. En möjlig
+    förklaring är uppvärmning eller frostskydd. Det är inte bekräftat.</p>
 
   <h2 id="kallaste">De kallaste dygnen 2026</h2>
   <div class="tabellram">
@@ -85,17 +91,18 @@
       <tbody id="kallrader"></tbody>
     </table>
   </div>
-  <p class="not">Blå rader är måndagar och tisdagar. De tio högsta enskilda timmarna, med
-    temperatur, finns i <a href="../oppettider/#Tabell3">en tabell på scenariosidan om
-    öppettider</a>.</p>
+  <p class="not">De tio högsta enskilda timmarna, med temperatur, finns i
+    <a href="../oppettider/#Tabell3">en tabell på scenariosidan om öppettider</a>.</p>
 
   <h2 id="forbehall">Vad siffrorna inte säger</h2>
   <ul>
     <li>Ett samband är inte samma sak som en orsak. Vintern kan också ha fler besökare, och
       badets inpasseringar är inte med i jämförelsen.</li>
-    <li>Januari–april öppnade badet 06.00, från maj 07.30.</li>
+    <li>Öppettiderna har ändrats under perioden, och bastuaggregatens kapacitet är en annan efter
+      ombyggnaden 2025.</li>
     <li>Kylan ensam ger ingen topp. Vissa mycket kalla dygn hade låg effekt på kvällen.</li>
-    <li>Mätaren gäller hela anläggningen, med restaurang, varmvatten och lokaler.</li>
+    <li>”Restaurangen” är allt som inte går genom bastuns och varmvattnets mätare.</li>
+    <li>Månadsvärdena före ombyggnaden hoppar mycket mellan närliggande månader och är mer osäkra.</li>
   </ul>
 
   <h2 id="metod">Så är det räknat</h2>
@@ -105,28 +112,24 @@
       55,72° N 13,03° Ö. Det är beräknade värden, inte en mätning vid badet.</li>
     <li><strong>Högsta timme</strong> är den timme under dygnet då mätaren visade flest kWh.
       Kilowattimmar under en timme är samma tal som medeleffekten i kW.</li>
-    <li><strong>Temperaturklass:</strong> i <a href="#Tabell1">Tabell 1</a> och
-      <a href="#Tabell2">Tabell 2</a> är varje värde medelvärdet för alla dygn i klassen.</li>
+    <li><strong>Temperaturklass:</strong> i <a href="#Tabell2">Tabell 2</a> är varje värde
+      medelvärdet för alla dygn i klassen.</li>
+    <li><strong>Samband per månad:</strong> den streckade linjen i <a href="#Diagram1">Diagram 1</a>
+      är den räta linje som ligger närmast punkterna (minsta kvadratmetoden).</li>
     <li>Underlag: <a href="https://github.com/kentlundgren/Bjerred-el/tree/main/Kraftringen/Forbrukning">Kraftringens timvärden</a>.</li>
   </ul>
 
   <h2 id="kallor">Källor</h2>
   <ul class="kallor">
-    <li>Bjerreds Saltsjöbad (u.å.a) <em>Lunch</em>. Tillgänglig:
-      <a href="https://bjerredskallbadhus.se/lunch/">https://bjerredskallbadhus.se/lunch/</a> (hämtad 2026-12-14).
-      <em>(Lunch alla dagar under säsongen.)</em></li>
-    <li>Bjerreds Saltsjöbad (u.å.b) <em>Restaurangen</em>. Tillgänglig:
-      <a href="https://bjerredskallbadhus.se/restaurangen-ny/">https://bjerredskallbadhus.se/restaurangen-ny/</a> (hämtad 2026-12-14).
-      <em>(Restaurangens öppettider.)</em></li>
     <li>Kraftringen (2026) <em>Timvärden för Parkallén 15, januari–november</em>. Tillgänglig:
       <a href="https://github.com/kentlundgren/Bjerred-el/tree/main/Kraftringen/Forbrukning">GitHub</a> (hämtad 2026-12-13).
-      <em>(Förbrukningen.)</em></li>
+      <em>(Förbrukningen per timme.)</em></li>
     <li>Open-Meteo (u.å.) <em>Historical Weather API</em>. Tillgänglig:
       <a href="https://open-meteo.com/en/docs/historical-weather-api">https://open-meteo.com/en/docs/historical-weather-api</a> (hämtad 2026-12-14).
       <em>(Utetemperaturen.)</em></li>
   </ul>
 
-  <footer><p>Version 1.1 · 2026-12-14 · Kent Lundgren</p></footer>
+  <footer><p>Version 2.0 · 2026-12-14 · Kent Lundgren</p></footer>
 </main>
 
 <div id="meddelande" class="meddelande" role="status" hidden></div>
@@ -146,18 +149,18 @@
       </div>
       <div class="tech-card">
         <h4>Data förbereds av ett skript</h4>
-        <p><code>bygg_temperatur.py</code> slår ihop mätfilen och temperaturerna till ett värde per dygn. Sidan fungerar från fil.</p>
+        <p><code>bygg_temperatur.py</code> slår ihop mätvärden och temperaturer per dygn och per månad. Sidan fungerar från fil.</p>
       </div>
     </div>
     <h3>Metoden</h3>
     <div class="tech-grid">
       <div class="tech-card">
         <h4>Jämförelse, inte modell</h4>
-        <p>Dygnen delas i temperaturklasser. Ingen hänsyn tas till besökare eller öppettider.</p>
+        <p>Månader och dygn jämförs med temperaturen. Ingen hänsyn tas till besökare eller öppettider.</p>
       </div>
       <div class="tech-card">
-        <h4>Måndag och tisdag för sig</h4>
-        <p>Det är det närmaste badets egen förbrukning som mätaren kan visa.</p>
+        <h4>Undermätarna skiljer delarna</h4>
+        <p>Badet mäts för sig. Restaurangen är resten av huvudmätaren.</p>
       </div>
     </div>
   </div>
