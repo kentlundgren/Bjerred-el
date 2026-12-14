@@ -19,8 +19,9 @@ window.MANADENS_FLASH = [
       'Energi: badet (bastuaggregat och varmvatten) använde cirka 517 kWh per dygn, mot 390 i oktober (+33 %). ' +
         'Restaurangen gick från 314 till 367 kWh per dygn (+17 %).',
       'Effekt: tre dygn hade en timme på minst 90 kW. I oktober hade inget dygn det, och den högsta timmen var 84 kW.',
-      'Värt att notera: november 2025 var varmare än november 2026, men badet använde då mer, cirka 554 kWh per dygn. ' +
-        'Temperaturen förklarar alltså inte allt.'
+      'Värt att notera: november 2025 var varmare men badet drog ändå mer el, cirka 554 kWh per dygn. ' +
+        'En del kan bero på att uppvärmningen då började tidigare på morgonen. Resten vet vi inte, ' +
+        'eftersom temperaturen i bastun inte finns med här.'
     ],
     lar: 'kW är effekt, alltså hur mycket el som används just nu. kWh är energi, effekten gånger tiden. ' +
          '100 kW under en hel timme blir 100 kWh.',
