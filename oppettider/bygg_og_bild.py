@@ -60,8 +60,8 @@ def main():
 
     bild = Image.new("RGB", (1200, 630), "white")
     d = ImageDraw.Draw(bild)
-    d.text((48, 26), "Om badet öppnar 12.00 i januari och februari", font=font(46, True), fill=TEXT)
-    d.text((48, 90), "Tillfälligt, i stället för 07.30. Ett dygn i dag och vid senare öppning.",
+    d.text((48, 26), "Scenario: om badet öppnade 12.00 en tid", font=font(46, True), fill=TEXT)
+    d.text((48, 90), "Bara en analys, inget är beslutat. Ett dygn i dag och i scenariot.",
            font=font(27), fill=DAMPAD)
 
     x0, x1, y0, y1 = 80, 1152, 168, 440
@@ -100,9 +100,9 @@ def main():
     kr_text = f"{round(kr / 100) * 100:,}".replace(",", " ")
     d.text((48, 492), f"cirka {kwh_text} kWh", font=font(52, True), fill=BLA)
     d.text((620, 492), f"cirka {kr_text} kr", font=font(52, True), fill=BLA)
-    d.text((48, 556), "mindre el per månad", font=font(25), fill=TEXT)
-    d.text((620, 556), "lägre kostnad per månad, exkl. moms", font=font(25), fill=TEXT)
-    d.text((48, 594), "Uppskattning med novembers förbrukning och priser 2026. Inget är beslutat.",
+    d.text((48, 556), "möjlig minskning av elen per månad", font=font(25), fill=TEXT)
+    d.text((620, 556), "möjlig lägre kostnad per månad, exkl. moms", font=font(25), fill=TEXT)
+    d.text((48, 594), "Uppskattning med förbrukning och elpriser i november 2026.",
            font=font(21), fill=DAMPAD)
 
     ut = HAR / "og-oppettider.jpg"

@@ -1,4 +1,4 @@
-# Senare öppning av badet: vad sparas?
+# Scenarioanalys: vad skulle ändrade öppettider betyda för elkostnaden?
 
 - **Live:** [https://kentlundgren.github.io/Bjerred-el/oppettider/](https://kentlundgren.github.io/Bjerred-el/oppettider/)
 

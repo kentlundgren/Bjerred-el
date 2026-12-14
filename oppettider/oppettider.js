@@ -1,5 +1,6 @@
-// Senare öppning av badet. Version 1.4, 2026-12-13.
+// Senare öppning av badet. Version 1.6, 2026-12-14.
 // UPPDATERING 2026-12-13: valbar uppvärmningstid före öppning, räkningen vid Diagram 3.
+// UPPDATERING 2026-12-14: sammanfattningen skrivs som scenario. Version 1.6.
 // UPPDATERING 2026-12-13: dygnsdiagrammet visar det troliga utfallet, ytorna och effekten vid pekning.
 // UPPDATERING 2026-12-13: januari–februari 2027, använt pris, andel av badets el.
 // UPPDATERING 2026-12-13: stapeldiagram även för kronor.
@@ -79,8 +80,8 @@
     document.getElementById("exkl").textContent = hundra(exkl);
     document.getElementById("inkl").textContent = hundra(exkl * 1.25);
     document.getElementById("sammanfattning").textContent =
-      "Gäller reducerade öppettider i januari och februari 2027, räknat med förbrukning och " +
-      "elpriser från " + namn + ". Om badet öppnar " + klocka(timmar) + " i stället för 07.30 sparas " +
+      "Scenario, inget är beslutat: tillfälligt reducerade öppettider i januari och februari 2027, räknat med förbrukning och " +
+      "elpriser från " + namn + ". Om badet öppnade " + klocka(timmar) + " i stället för 07.30 skulle det kunna spara " +
       "i storleksordningen " + tio(kwh) + " kWh per månad (spann " + tio(r.kwh * ANDEL.lag) + "–" +
       tio(r.kwh * ANDEL.hog) + "). Det motsvarar cirka " + hundra(exkl) + " kr exklusive moms (spann " +
       hundra(r.kr * ANDEL.lag) + "–" + hundra(r.kr * ANDEL.hog) + " kr), eller cirka " +

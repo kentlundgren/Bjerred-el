@@ -9,25 +9,27 @@
      vid pekning. Version 1.3.
      UPPDATERING 2026-12-13: val av uppvärmningstid före öppning (förval 1 timme) och räkningen
      utskriven vid Diagram 3. Version 1.4.
-     UPPDATERING 2026-12-13: delningsbild (og-oppettider.jpg, bygg_og_bild.py). Version 1.5. -->
+     UPPDATERING 2026-12-13: delningsbild (og-oppettider.jpg, bygg_og_bild.py). Version 1.5.
+     UPPDATERING 2026-12-14: rubriker och delningstexter säger att sidan analyserar scenarier
+     och att inget är beslutat. Version 1.6. -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Senare öppning av badet: vad sparas?</title>
+  <title>Scenarioanalys: öppettider och elkostnad</title>
   <meta name="description" content="Uppskattad besparing i kWh och kronor om badet i Bjärred öppnar senare under en period med höga elpriser.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="sv_SE">
-  <meta property="og:title" content="Om badet öppnar 12.00 i januari och februari">
-  <meta property="og:description" content="Ungefär 2 050 kWh och 7 600 kr mindre per månad, exklusive moms. Uppskattning, inget är beslutat.">
+  <meta property="og:title" content="Scenario: om badet öppnade 12.00 under en begränsad tid">
+  <meta property="og:description" content="Bara en analys, inget är beslutat. Elkostnaden skulle kunna bli omkring 7 600 kr lägre per månad, exklusive moms.">
   <meta property="og:url" content="https://kentlundgren.github.io/Bjerred-el/oppettider/">
-  <meta property="og:image" content="https://kentlundgren.github.io/Bjerred-el/oppettider/og-oppettider.jpg?v=1">
+  <meta property="og:image" content="https://kentlundgren.github.io/Bjerred-el/oppettider/og-oppettider.jpg?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Elförbrukningen över ett dygn i dag och om badet öppnar 12.00, med sparad och tillkommande el markerad.">
+  <meta property="og:image:alt" content="Elförbrukningen över ett dygn i dag och i scenariot öppning 12.00, med sparad och tillkommande el markerad.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Om badet öppnar 12.00 i januari och februari">
-  <meta name="twitter:description" content="Ungefär 2 050 kWh och 7 600 kr mindre per månad, exklusive moms. Uppskattning, inget är beslutat.">
-  <meta name="twitter:image" content="https://kentlundgren.github.io/Bjerred-el/oppettider/og-oppettider.jpg?v=1">
+  <meta name="twitter:title" content="Scenario: om badet öppnade 12.00 under en begränsad tid">
+  <meta name="twitter:description" content="Bara en analys, inget är beslutat. Elkostnaden skulle kunna bli omkring 7 600 kr lägre per månad, exklusive moms.">
+  <meta name="twitter:image" content="https://kentlundgren.github.io/Bjerred-el/oppettider/og-oppettider.jpg?v=2">
   <link rel="stylesheet" href="oppettider.css">
 </head>
 <body>
@@ -35,15 +37,16 @@
 <nav class="smulor" aria-label="Brödsmulor">
   <ol>
     <li><a href="../index.html">Elöversikt</a></li>
-    <li aria-current="page">Senare öppning</li>
+    <li aria-current="page">Scenarioanalys</li>
   </ol>
 </nav>
 
 <main>
-  <h1 id="topp">Senare öppning av badet: vad sparas?</h1>
-  <p class="ingress">En uppskattning av hur mycket el och pengar som sparas om badet under en
-    period med höga elpriser öppnar senare än 07.30. Stängningstiden 22.00 är oförändrad.
-    <strong>Inga nya öppettider är beslutade.</strong></p>
+  <h1 id="topp">Scenarioanalys: vad skulle ändrade öppettider betyda för elkostnaden?</h1>
+  <p class="ingress"><strong>Det här är bara en analys. Inget är beslutat.</strong> Sidan jämför
+    olika scenarier: hur mycket lägre elkostnaden skulle kunna bli om badet under en begränsad
+    tid med höga elpriser öppnade senare än 07.30, med oförändrad stängning 22.00.
+    Dagens öppettider gäller.</p>
 
   <section class="val" aria-label="Val">
     <label>Öppningstid
@@ -61,7 +64,7 @@
     </label>
   </section>
 
-  <h2 id="besparing">Besparing per månad</h2>
+  <h2 id="besparing">Möjlig besparing per månad i valt scenario</h2>
   <p id="sammanfattning" class="sammanfattning">Kräver JavaScript.</p>
   <div class="nyckeltal">
     <div><span class="stort" id="kwh">–</span><span>kWh per månad</span></div>
@@ -75,7 +78,7 @@
 
   <div class="tabellram">
     <table>
-      <caption id="Tabell1">Tabell 1. Besparing per månad för varje senare öppningstid</caption>
+      <caption id="Tabell1">Tabell 1. Möjlig besparing per månad i olika scenarier</caption>
       <thead>
         <tr>
           <th scope="col">Öppnar</th>
@@ -194,7 +197,7 @@
       <em>(Avgifter per kWh.)</em></li>
   </ul>
 
-  <footer><p>Version 1.5 · 2026-12-13 · Kent Lundgren</p></footer>
+  <footer><p>Version 1.6 · 2026-12-14 · Kent Lundgren</p></footer>
 </main>
 
 <div id="meddelande" class="meddelande" role="status" hidden></div>
