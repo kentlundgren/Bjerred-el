@@ -1,0 +1,22 @@
+# Temperaturen och eleffekten 2026
+
+- **Live:** [https://kentlundgren.github.io/Bjerred-el/temperatur/](https://kentlundgren.github.io/Bjerred-el/temperatur/)
+
+Hur utetemperaturen hänger ihop med elförbrukningen och effekten vid Bjerreds Saltsjöbad,
+dygn för dygn januari–november 2026.
+
+| Fil | Innehåll |
+|---|---|
+| [`index.html`](https://kentlundgren.github.io/Bjerred-el/temperatur/index.html) | Sidan |
+| [`temperatur.css`](https://github.com/kentlundgren/Bjerred-el/blob/main/temperatur/temperatur.css) | Stil |
+| [`temperatur.js`](https://github.com/kentlundgren/Bjerred-el/blob/main/temperatur/temperatur.js) | Tabeller och diagram |
+| [`temperatur_data.js`](https://github.com/kentlundgren/Bjerred-el/blob/main/temperatur/temperatur_data.js) | Ett värde per dygn, skapas av skriptet |
+| [`bygg_temperatur.py`](https://github.com/kentlundgren/Bjerred-el/blob/main/temperatur/bygg_temperatur.py) | Bygger datafilen: `python bygg_temperatur.py` |
+| [`data/temp_2026.json`](https://github.com/kentlundgren/Bjerred-el/blob/main/temperatur/data/temp_2026.json) | Utetemperatur per timme från Open-Meteo |
+
+Mätfilen ligger i [`Kraftringen/Forbrukning/`](https://github.com/kentlundgren/Bjerred-el/tree/main/Kraftringen/Forbrukning).
+
+## Repo
+
+- GitHub: <https://github.com/kentlundgren/Bjerred-el/tree/main/temperatur>
+- Lokal sökväg: `D:\VåraFiler_primära_på_SSD\Kent_dokument\Data\HTML\kentlundgren_se\program\Bjerred\El\temperatur`

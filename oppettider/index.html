@@ -15,7 +15,9 @@
      UPPDATERING 2026-12-14: linje för högsta uppmätta timme i Diagram 3 och avsnittet om
      effekttoppar med Tabell 3. Version 1.7.
      UPPDATERING 2026-12-14: topplinjen i Diagram 3 gäller alla dagar 2026. Version 1.8.
-     UPPDATERING 2026-12-14: ny rubrik för avsnittet om effekttoppar. Version 1.9. -->
+     UPPDATERING 2026-12-14: ny rubrik för avsnittet om effekttoppar. Version 1.9.
+     UPPDATERING 2026-12-14: utetemperatur i Tabell 3 (Open-Meteo). Version 1.10.
+     UPPDATERING 2026-12-14: länk till sidan om temperaturen. Version 1.11. -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -158,25 +160,30 @@
     <table>
       <caption id="Tabell3">Tabell 3. De tio högsta timmarna januari–november 2026</caption>
       <thead>
-        <tr><th scope="col">Datum</th><th scope="col">Veckodag</th><th scope="col">Klockan</th><th scope="col">Medeleffekt, kW</th></tr>
+        <tr><th scope="col">Datum</th><th scope="col">Veckodag</th><th scope="col">Klockan</th><th scope="col">Medeleffekt, kW</th><th scope="col">Utetemperatur, °C</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row">1 februari</th><td>söndag</td><td>13.00–14.00</td><td>117,1</td></tr>
-        <tr><th scope="row">1 februari</th><td>söndag</td><td>14.00–15.00</td><td>107,0</td></tr>
-        <tr><th scope="row">1 februari</th><td>söndag</td><td>15.00–16.00</td><td>102,2</td></tr>
-        <tr><th scope="row">2 februari</th><td>måndag</td><td>18.00–19.00</td><td>101,9</td></tr>
-        <tr><th scope="row">2 februari</th><td>måndag</td><td>19.00–20.00</td><td>101,0</td></tr>
-        <tr><th scope="row">24 november</th><td>tisdag</td><td>18.00–19.00</td><td>100,5</td></tr>
-        <tr><th scope="row">5 april</th><td>söndag</td><td>14.00–15.00</td><td>100,2</td></tr>
-        <tr><th scope="row">2 februari</th><td>måndag</td><td>20.00–21.00</td><td>99,8</td></tr>
-        <tr><th scope="row">21 januari</th><td>onsdag</td><td>19.00–20.00</td><td>99,2</td></tr>
-        <tr><th scope="row">4 februari</th><td>onsdag</td><td>19.00–20.00</td><td>99,1</td></tr>
+        <tr><th scope="row">1 februari</th><td>söndag</td><td>13.00–14.00</td><td>117,1</td><td>−3,6</td></tr>
+        <tr><th scope="row">1 februari</th><td>söndag</td><td>14.00–15.00</td><td>107,0</td><td>−3,8</td></tr>
+        <tr><th scope="row">1 februari</th><td>söndag</td><td>15.00–16.00</td><td>102,2</td><td>−4,2</td></tr>
+        <tr><th scope="row">2 februari</th><td>måndag</td><td>18.00–19.00</td><td>101,9</td><td>−4,7</td></tr>
+        <tr><th scope="row">2 februari</th><td>måndag</td><td>19.00–20.00</td><td>101,0</td><td>−4,6</td></tr>
+        <tr><th scope="row">24 november</th><td>tisdag</td><td>18.00–19.00</td><td>100,5</td><td>−2,0</td></tr>
+        <tr><th scope="row">5 april</th><td>söndag</td><td>14.00–15.00</td><td>100,2</td><td>10,8</td></tr>
+        <tr><th scope="row">2 februari</th><td>måndag</td><td>20.00–21.00</td><td>99,8</td><td>−4,5</td></tr>
+        <tr><th scope="row">21 januari</th><td>onsdag</td><td>19.00–20.00</td><td>99,2</td><td>0,6</td></tr>
+        <tr><th scope="row">4 februari</th><td>onsdag</td><td>19.00–20.00</td><td>99,1</td><td>−3,0</td></tr>
       </tbody>
     </table>
   </div>
   <p class="not">Varje värde är medeleffekten under en timme (mätarens kWh för timmen). Under
     enskilda minuter kan effekten ha varit högre. Högst är en söndag, då även restaurangen kan
-    ha varit igång. Underlag: Kraftringens timvärden i Excel, fliken ”toppnoteringar”
+    ha varit igång. Se även
+    <a href="../temperatur/">Vad betyder utetemperaturen för eleffekten?</a> Nio av de tio timmarna hade mellan −4,7 och 0,6 grader ute. Undantaget är
+    5 april (påskdagen) med 10,8 grader, så kylan är inte hela förklaringen. Temperaturen är
+    beräknade värden för Bjärred från
+    <a href="https://open-meteo.com/en/docs/historical-weather-api">Open-Meteo</a>, medel av
+    timmens början och slut, inte en mätning vid badet. Underlag för effekten: Kraftringens timvärden i Excel, fliken ”toppnoteringar”
     (<a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fkentlundgren.github.io%2FBjerred-el%2FKraftringen%2FForbrukning%2FEl_Parkalleb_15_Bjarred_Jan_Nov_2026.xlsx" target="_blank" rel="noopener">öppna i webbläsaren</a> eller
     <a href="https://kentlundgren.github.io/Bjerred-el/Kraftringen/Forbrukning/El_Parkalleb_15_Bjarred_Jan_Nov_2026.xlsx">ladda ner filen</a>).</p>
 
@@ -236,9 +243,12 @@
     <li>Kraftringen (2026) <em>Fakturor till Föreningen Bjerreds Saltsjöbad, maj–november</em>. Tillgänglig:
       <a href="https://github.com/kentlundgren/Bjerred-el/tree/main/Kraftringen/Fakturor">GitHub</a> (hämtad 2026-12-13).
       <em>(Avgifter per kWh.)</em></li>
+    <li>Open-Meteo (u.å.) <em>Historical Weather API</em>. Tillgänglig:
+      <a href="https://open-meteo.com/en/docs/historical-weather-api">https://open-meteo.com/en/docs/historical-weather-api</a> (hämtad 2026-12-14).
+      <em>(Utetemperaturen i <a href="#Tabell3">Tabell 3</a>.)</em></li>
   </ul>
 
-  <footer><p>Version 1.9 · 2026-12-14 · Kent Lundgren</p></footer>
+  <footer><p>Version 1.11 · 2026-12-14 · Kent Lundgren</p></footer>
 </main>
 
 <div id="meddelande" class="meddelande" role="status" hidden></div>

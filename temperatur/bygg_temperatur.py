@@ -1,0 +1,61 @@
+"""Bygger temperatur_data.js: ett värde per dygn ur mätfilen och temperaturfilen.
+
+Kör i mappen temperatur/:  python bygg_temperatur.py
+Temperaturerna ligger i data/temp_2026.json (Open-Meteo, Historical Weather API,
+55,72 N 13,03 Ö). Saknas filen hämtas den.
+"""
+import datetime as dt
+import json
+import pathlib
+import statistics
+import sys
+import urllib.request
+
+HAR = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HAR.parent / "oppettider"))
+import bygg_profiler as profiler  # noqa: E402
+
+TEMPFIL = HAR / "data" / "temp_2026.json"
+URL = ("https://archive-api.open-meteo.com/v1/archive?latitude=55.72&longitude=13.03"
+       "&start_date=2026-01-01&end_date=2026-11-30&hourly=temperature_2m&timezone=Europe%2FStockholm")
+
+
+def las_temperaturer():
+    """Ett dygn per rad: {"2026-01-01": [24 timvärden]}."""
+    if not TEMPFIL.exists():
+        with urllib.request.urlopen(URL) as svar:
+            h = json.load(svar)["hourly"]
+        dygn = {}
+        for tid, v in zip(h["time"], h["temperature_2m"]):
+            dygn.setdefault(tid[:10], []).append(v)
+        rader = ",\n".join(f' "{d}": {json.dumps(v)}' for d, v in dygn.items())
+        TEMPFIL.write_text("{\n" + rader + "\n}\n", encoding="utf-8", newline="\n")
+    return json.loads(TEMPFIL.read_text(encoding="utf-8"))
+
+
+def main():
+    temp = las_temperaturer()
+    dygn = {}
+    for tid, kwh in profiler.las_timvarden(profiler.MATFIL):
+        dygn.setdefault(tid.date(), []).append((tid.hour, kwh))
+    rader = []
+    for datum, timmar in sorted(dygn.items()):
+        if len(timmar) < 23:  # dygnet för sommartid har 23 timmar
+            continue
+        post = {
+            "datum": datum.isoformat(),
+            "temp": round(statistics.mean(temp[datum.isoformat()]), 1),
+            "kwh": round(sum(v for _, v in timmar)),
+            "max": round(max(v for _, v in timmar), 1),
+            "kvall": round(statistics.mean(v for h, v in timmar if 18 <= h < 21), 1),
+            "natt": round(statistics.mean(v for h, v in timmar if h < 5), 1),
+        }
+        rader.append(" " + json.dumps(post))
+    text = ("// Skapad av bygg_temperatur.py. Ändra inte för hand.\n"
+            "window.TEMPERATUR_DATA = [\n" + ",\n".join(rader) + "\n];\n")
+    (HAR / "temperatur_data.js").write_text(text, encoding="utf-8", newline="\n")
+    print(len(rader), "dygn")
+
+
+if __name__ == "__main__":
+    main()

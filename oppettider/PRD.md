@@ -1,10 +1,10 @@
 # PRD: simulering av kortare öppettider på badet
 
-Version 0.16 · 2026-12-14 · utkast för gemensam planering · Kent Lundgren
+Version 0.18 · 2026-12-14 · utkast för gemensam planering · Kent Lundgren
 
 Inga ändrade öppettider är beslutade. Dokumentet beskriver ett räkneverktyg.
 
-**Version 1.9 av sidan finns** ([index.html](index.html)) och räknar enligt avsnitt 0.
+**Version 1.11 av sidan finns** ([index.html](index.html)) och räknar enligt avsnitt 0.
 Tabell 5 och 6 längre ned är tidigare, grövre räkneexempel med bastumätarens medeleffekt.
 
 ## 0. Metoden i sidans version 1.4
@@ -315,6 +315,8 @@ testerna kan jämföra mot.
 
 ## Ändringslogg
 
+- 0.18 (2026-12-14): sidan 1.11 länkar till den nya sidan om temperaturen och eleffekten (`temperatur/`).
+- 0.17 (2026-12-14): sidan 1.10. Tabell 3 visar utetemperaturen (Open-Meteo, 55,72 N 13,03 Ö) de tio högsta timmarna.
 - 0.16 (2026-12-14): sidan 1.9. Avsnittet om effekttoppar har fått rubriken ”så hög har effekten varit 2026”.
 - 0.15 (2026-12-14): sidan 1.8. Topplinjen i Diagram 3 gäller alla dagar januari–november 2026, så att årets högsta timme (117,1 kW) syns.
 - 0.14 (2026-12-14): sidan 1.7. Diagram 3 visar högsta uppmätta timme, och Tabell 3 listar de tio högsta timmarna 2026 med länk till underlaget. Topparna ingår inte i besparingen.
