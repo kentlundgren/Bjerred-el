@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="sv">
-<!-- Temperaturen och eleffekten 2026. Ny sida 2026-12-14, version 1.0. -->
+<!-- Temperaturen och eleffekten 2026. Ny sida 2026-12-14, version 1.0.
+     UPPDATERING 2026-12-14: avsnittet om varför måndag och tisdag redovisas för sig. Version 1.1. -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,9 +22,21 @@
   <h1 id="topp">Vad betyder utetemperaturen för eleffekten?</h1>
   <p id="svaret" class="sammanfattning">Kräver JavaScript.</p>
   <p>Sidan jämför varje dygn januari–november 2026: mätarens timvärden för hela anläggningen mot
-    utetemperaturen i Bjärred. <strong>Bastun har ingen egen mätare.</strong> Måndagar och tisdagar,
-    då restaurangen räknas som stängd, ligger närmast badets egen förbrukning, och redovisas därför
-    för sig.</p>
+    utetemperaturen i Bjärred. <strong>Bastun har ingen egen mätare.</strong> Därför redovisas
+    <a href="#veckodag">måndagar och tisdagar för sig</a>.</p>
+
+  <h2 id="veckodag">Varför redovisas måndag och tisdag för sig?</h2>
+  <p>Mätaren räknar badet och restaurangen tillsammans. Restaurangen har
+    <a href="https://bjerredskallbadhus.se/restaurangen-ny/">stängt måndagar och tisdagar</a>, så de dagarna består förbrukningen mest av
+    badet: bastu, varmvatten och lokaler. Onsdag–söndag tillkommer köket och gästerna.</p>
+  <p>Skillnaden syns i mätvärdena. September–november 2026 drog måndag och tisdag i snitt
+    690 och 670 kWh per dygn, mot 760–890 kWh onsdag–söndag. Januari–april var det 860–890 mot
+    1 000–1 150 kWh.</p>
+  <p class="not">Uppdelningen är ungefärlig. Öppettiderna är hemsidans nuvarande, och under
+    sommarsäsongen serveras
+    <a href="https://bjerredskallbadhus.se/lunch/">lunch alla dagar i veckan</a>. Maj–augusti var
+    skillnaden mellan veckodagarna också liten, cirka 700 mot 700–760 kWh. Även en stängd
+    restaurang drar el, till exempel till kyl och frys.</p>
 
   <figure>
     <figcaption id="Diagram1">Diagram 1. Elförbrukning per dygn mot utetemperaturen</figcaption>
@@ -99,6 +112,12 @@
 
   <h2 id="kallor">Källor</h2>
   <ul class="kallor">
+    <li>Bjerreds Saltsjöbad (u.å.a) <em>Lunch</em>. Tillgänglig:
+      <a href="https://bjerredskallbadhus.se/lunch/">https://bjerredskallbadhus.se/lunch/</a> (hämtad 2026-12-14).
+      <em>(Lunch alla dagar under säsongen.)</em></li>
+    <li>Bjerreds Saltsjöbad (u.å.b) <em>Restaurangen</em>. Tillgänglig:
+      <a href="https://bjerredskallbadhus.se/restaurangen-ny/">https://bjerredskallbadhus.se/restaurangen-ny/</a> (hämtad 2026-12-14).
+      <em>(Restaurangens öppettider.)</em></li>
     <li>Kraftringen (2026) <em>Timvärden för Parkallén 15, januari–november</em>. Tillgänglig:
       <a href="https://github.com/kentlundgren/Bjerred-el/tree/main/Kraftringen/Forbrukning">GitHub</a> (hämtad 2026-12-13).
       <em>(Förbrukningen.)</em></li>
@@ -107,7 +126,7 @@
       <em>(Utetemperaturen.)</em></li>
   </ul>
 
-  <footer><p>Version 1.0 · 2026-12-14 · Kent Lundgren</p></footer>
+  <footer><p>Version 1.1 · 2026-12-14 · Kent Lundgren</p></footer>
 </main>
 
 <div id="meddelande" class="meddelande" role="status" hidden></div>
