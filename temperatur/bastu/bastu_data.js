@@ -28,13 +28,13 @@ window.BASTU_MANADER = [
 ];
 
 // Avsvalningen över natten efter stängning 21.45 till start 07.30 (9,75 timmar).
-// Kurvan är temperatur = ute + (start - ute) * exp(-k * timmar sedan stängning). Värdena är
-// anpassade 2026-12-18 med minsta kvadrat på ln(temperatur - ute) till nattens avläsningar
-// (dambastun utan kl. 03.10) och ändras inte när nya avläsningar kommer, så att de kan jämföras
-// med kurvan. "start" är den temperatur kurvan ger vid stängning, inte en mätning.
+// Kurvan är temperatur = ute + (start - ute) * exp(-k * timmar sedan stängning), med start 75 °C
+// (måltemperaturen) vid stängning. k är anpassat 2026-12-18 med minsta kvadrat till nattens
+// avläsningar (dambastun utan kl. 03.10) och ändras inte när nya avläsningar kommer, så att de
+// kan jämföras med kurvan.
 window.BASTU_MODELL = {
   ute: 2,
   timmar: 9.75,
-  dam: { start: 61.1, k: 0.0924 },
-  herr: { start: 58.0, k: 0.1156 }
+  dam: { start: 75, k: 0.1473 },
+  herr: { start: 75, k: 0.1802 }
 };

@@ -80,10 +80,10 @@
     var M = window.BASTU_MODELL;
     var T = M.timmar;
     var x = function (t) { return 52 + t / T * 640; };
-    var y = function (v) { return 300 - v / 70 * 260; };
+    var y = function (v) { return 300 - v / 80 * 260; };
     var svg = '<svg viewBox="0 0 720 395" role="img" aria-label="Beräknad temperatur i dambastun och ' +
       'herrbastun från stängning 21.45 till start 07.30, med avläsningarna.">';
-    for (var v = 0; v <= 70; v += 10) {
+    for (var v = 0; v <= 80; v += 10) {
       svg += '<line x1="52" x2="692" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#d5dde5"/>' +
         '<text x="44" y="' + (y(v) + 5) + '" text-anchor="end">' + v + "</text>";
     }
@@ -127,8 +127,6 @@
     }).join("");
     document.getElementById("halvtid-dam").textContent = tal(Math.LN2 / M.dam.k, 1);
     document.getElementById("halvtid-herr").textContent = tal(Math.LN2 / M.herr.k, 1);
-    document.getElementById("start-dam").textContent = tal(M.dam.start);
-    document.getElementById("start-herr").textContent = tal(M.herr.start);
     document.getElementById("slut-dam").textContent = tal(kurva(M, M.dam, T));
     document.getElementById("slut-herr").textContent = tal(kurva(M, M.herr, T));
   }

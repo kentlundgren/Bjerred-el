@@ -13,7 +13,8 @@
      UPPDATERING 2026-12-18: ny avläsning kl. 02.50. Version 1.10.
      UPPDATERING 2026-12-18: sammanfattningen anger även kWh per dygn. Version 1.11.
      UPPDATERING 2026-12-18: avläsning kl. 03.10, avsvalning per timme och avsnittet om hur fort bastun svalnar, utan kolumnen Läge. Version 1.12.
-     UPPDATERING 2026-12-18: kurvan för avsvalningen över natten (Diagram 2, Tabell 5). Version 1.13. -->
+     UPPDATERING 2026-12-18: kurvan för avsvalningen över natten (Diagram 2, Tabell 5). Version 1.13.
+     UPPDATERING 2026-12-18: kurvan utgår från 75 °C vid stängning. Version 1.14. -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -149,11 +150,12 @@
     termostaten ändras. <a href="../index.html#varfor">Så delas skillnaden upp</a>.</p>
 
   <h2 id="natten">Så borde bastun svalna över natten</h2>
-  <p>Jag har lagt en kurva över natten efter stängning 21.45 fram till start 07.30. Den bygger på att en
-    bastu svalnar fortare ju större skillnaden mot luften ute är, och är anpassad till nattens
-    avläsningar i <a href="#Tabell2">Tabell 2</a> (dambastun utan kl. 03.10). Kurvan ligger fast. Nya
-    avläsningar kan jämföras med den: ligger de under svalnar bastun fortare än i natt, ligger de över
-    svalnar den långsammare. Kurvan räknar med 2 °C ute.</p>
+  <p>Jag har lagt en kurva över natten efter stängning 21.45 fram till start 07.30. Den utgår från
+    75 °C vid stängning och bygger på att en bastu svalnar fortare ju större skillnaden mot luften
+    ute är. Hur fort den svalnar är anpassat till nattens avläsningar i
+    <a href="#Tabell2">Tabell 2</a> (dambastun utan kl. 03.10). Kurvan ligger fast. Nya avläsningar
+    kan jämföras med den: ligger de under svalnar bastun fortare än i natt, ligger de över svalnar den
+    långsammare. Kurvan räknar med 2 °C ute.</p>
   <figure>
     <figcaption id="Diagram2">Diagram 2. Beräknad temperatur i bastuerna efter stängning (kurvor) och avläsningarna (punkter)</figcaption>
     <div id="diagram2" class="diagram"></div>
@@ -169,13 +171,13 @@
   </div>
   <p class="not">Halveringstiden, alltså tiden tills skillnaden mot luften ute har halverats, är ungefär
     <span id="halvtid-dam">–</span> timmar i dambastun och <span id="halvtid-herr">–</span> i herrbastun.
-    Räknat bakåt börjar kurvorna vid stängning på ungefär <span id="start-dam">–</span> och
-    <span id="start-herr">–</span> °C, alltså lägre än måltemperaturen 75 °C. Antingen var bastuerna
-    inte så varma vid stängning, eller så svalnade de fortare de första timmarna. Det syns först med en
-    avläsning vid stängning. Vid start 07.30 är bastuerna enligt kurvan nere i ungefär
-    <span id="slut-dam">–</span> och <span id="slut-herr">–</span> °C, och det är därifrån aggregaten
-    ska värma upp. Dambastuns avläsning kl. 03.10 ligger ungefär 5 grader under kurvan, se
-    <a href="#avsvalning">Hur fort bastun svalnar</a>.</p>
+    Kurvan följer avläsningarna med ett fel på som mest ungefär 2,6 grader. Felet har ett mönster:
+    avläsningarna ligger under kurvan vid 01.00 och över den vid 02.50, så i verkligheten svalnar
+    bastun något fortare i början av natten och långsammare mot slutet än en enkel kurva ger. En
+    avläsning vid 22.30 skulle visa hur de första timmarna går. Vid start 07.30 är bastuerna enligt
+    kurvan nere i ungefär <span id="slut-dam">–</span> och <span id="slut-herr">–</span> °C, och det är
+    därifrån aggregaten ska värma upp. Dambastun gick från ungefär 2,5 grader över kurvan kl. 02.50 till
+    ungefär 2 grader under den kl. 03.10, se <a href="#avsvalning">Hur fort bastun svalnar</a>.</p>
 
   <h2 id="mata">Så går det att mäta</h2>
   <ul>
@@ -203,7 +205,7 @@
       <em>(Utetemperaturen.)</em></li>
   </ul>
 
-  <footer><p>Version 1.13 · 2026-12-18 · Kent Lundgren</p></footer>
+  <footer><p>Version 1.14 · 2026-12-18 · Kent Lundgren</p></footer>
 </main>
 
 <div id="meddelande" class="meddelande" role="status" hidden></div>
