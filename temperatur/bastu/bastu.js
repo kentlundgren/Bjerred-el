@@ -1,4 +1,5 @@
-// Temperaturen i bastun och elen. SKAPAD 2026-12-18, version 1.1.
+// Temperaturen i bastun och elen. SKAPAD 2026-12-18, version 1.2.
+// UPPDATERING 2026-12-18: per månad, valbar förbrukning och elpris, årsvärden vid pekning.
 // UPPDATERING 2026-12-18: tabellen för ändrad måltemperatur.
 (function () {
   "use strict";
@@ -64,29 +65,100 @@
     }).join("");
   }
 
-  // Ändrad måltemperatur: kWh per grad ur hela perioden, räknat från 75 grader.
+  // Ändrad måltemperatur. Per månad: vald månads el delad med skillnaden mellan 75 grader
+  // och luften ute ger kWh per grad. Priserna är öppettidssidans, utan moms.
+  var MAL = 75;
+  var PRISER = window.OPPETTIDER_DATA;
+  var NAMN = ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti",
+    "september", "oktober", "november", "december"];
+
+  function prisnamn(nyckel) {
+    return NAMN[Number(nyckel.slice(5)) - 1];
+  }
+
+  function fyllVal() {
+    document.getElementById("forbrukning").innerHTML = MANADER.map(function (p, i) {
+      return '<option value="' + i + '">' + p.manad.toLowerCase() + " 2026</option>";
+    }).join("");
+    var nycklar = Object.keys(PRISER).sort();
+    var val = document.getElementById("prismanad");
+    val.innerHTML = nycklar.map(function (n) {
+      return '<option value="' + n + '">' + prisnamn(n) + " 2026</option>";
+    }).join("");
+    val.value = nycklar[nycklar.length - 1];
+  }
+
+  function tecken(x) {
+    return (x > 0 ? "+" : "−") + tal(Math.abs(x));
+  }
+
+  // Hela kronor avrundade till tiotal, kWh på ett år till hundratal.
+  function tio(x) {
+    return Math.round(x / 10) * 10;
+  }
+
+  function hundra(x) {
+    return Math.round(x / 100) * 100;
+  }
+
+  function cell(varde, arstext, kostnad) {
+    return '<td tabindex="0" data-ar="' + arstext + '"' + (kostnad && varde < 0 ? ' class="minus"' : "") +
+      ">" + tecken(varde) + "</td>";
+  }
+
   function tabellAndring() {
-    var mal = 75;
+    var p = MANADER[Number(document.getElementById("forbrukning").value)];
+    var nyckel = document.getElementById("prismanad").value;
+    var pris = PRISER[nyckel].medelpris;
+    var perGradManad = p.kwh / (MAL - p.ute);
     var kwh = 0;
     var dagar = 0;
     var ute = 0;
-    MANADER.forEach(function (p) {
-      kwh += p.kwh;
-      dagar += p.dagar;
-      ute += p.ute * p.dagar;
+    MANADER.forEach(function (m) {
+      kwh += m.kwh;
+      dagar += m.dagar;
+      ute += m.ute * m.dagar;
     });
-    var grad = kwh / dagar / (mal - ute / dagar);
-    var pris = Number(document.getElementById("pris").value);
-    function tecken(x, decimaler) {
-      return (x > 0 ? "+" : "−") + tal(Math.abs(x), decimaler);
-    }
-    document.getElementById("andringsrader").innerHTML = [77, 76, 74, 73, 70].map(function (t) {
-      var dygn = (t - mal) * grad;
-      var ar = Math.round(dygn * 365 / 100) * 100;
-      var kr = Math.round(-ar * pris / 100) * 100;
-      return '<tr><th scope="row">' + t + " °C</th><td>" + tecken(dygn, 1) + "</td><td>" + tecken(ar) +
-        '</td><td' + (kr < 0 ? ' class="minus"' : "") + ">" + (pris > 0 ? tecken(kr) : "–") + "</td></tr>";
+    var perGradAr = kwh / dagar / (MAL - ute / dagar) * 365;
+
+    document.getElementById("priset").textContent = "Elpris i räkningen, som i " + prisnamn(nyckel) +
+      " 2026: " + tal(pris, 2) + " kr per kWh utan moms (" + tal(pris * 1.25, 2) + " kr med moms).";
+    document.getElementById("andringsrader").innerHTML = [76, 74, 73, 72, 71, 70].map(function (t) {
+      var el = (t - MAL) * perGradManad;
+      var elAr = (t - MAL) * perGradAr;
+      var kr = -el * pris;
+      var krAr = -elAr * pris;
+      return '<tr><th scope="row">' + t + " °C</th>" +
+        cell(tio(el), "På ett år: " + tecken(hundra(elAr)) + " kWh", false) +
+        cell(tio(kr), "På ett år: " + tecken(hundra(krAr)) + " kr utan moms", true) +
+        cell(tio(kr * 1.25), "På ett år: " + tecken(hundra(krAr * 1.25)) + " kr med moms", true) + "</tr>";
     }).join("");
+    document.getElementById("arstips").hidden = true;
+  }
+
+  // Årsvärdet visas vid pekning, tryck och tangentbordsfokus.
+  function startaArstips() {
+    var rader = document.getElementById("andringsrader");
+    var tips = document.getElementById("arstips");
+    function visa(e) {
+      var td = e.target.closest("td[data-ar]");
+      if (!td) { return; }
+      tips.textContent = td.getAttribute("data-ar");
+      tips.hidden = false;
+      var r = td.getBoundingClientRect();
+      var vanster = Math.min(r.right - tips.offsetWidth, window.innerWidth - tips.offsetWidth - 8);
+      tips.style.left = Math.max(8, vanster) + "px";
+      tips.style.top = (r.top - tips.offsetHeight - 4) + "px";
+    }
+    function dolj() { tips.hidden = true; }
+    rader.addEventListener("pointerover", visa);
+    rader.addEventListener("focusin", visa);
+    rader.addEventListener("click", visa);
+    rader.addEventListener("pointerout", function (e) {
+      if (e.pointerType === "mouse") { dolj(); }
+    });
+    rader.addEventListener("focusout", dolj);
+    window.addEventListener("scroll", dolj, { passive: true });
   }
 
   function diagram() {
@@ -160,8 +232,11 @@
   tabellManader();
   diagram();
   tabellGrad();
+  fyllVal();
   tabellAndring();
-  document.getElementById("pris").addEventListener("input", tabellAndring);
+  startaArstips();
+  document.getElementById("forbrukning").addEventListener("change", tabellAndring);
+  document.getElementById("prismanad").addEventListener("change", tabellAndring);
   document.getElementById("drift").addEventListener("input", tabellGrad);
   startaAnkare();
   startaTeknik();

@@ -27,3 +27,18 @@ input[type="number"] {
 .minus {
   color: #b03a2e;
 }
+
+/* Årsvärdet som visas vid pekning på ett tal. */
+.arstips {
+  position: fixed;
+  z-index: 20;
+  background: #1c2833;
+  color: #fff;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: .85rem;
+}
+
+#andringsrader td {
+  cursor: help;
+}

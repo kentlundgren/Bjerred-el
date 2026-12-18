@@ -4,7 +4,8 @@
 // Temperaturen i bastun, avläst i appen MySentio. Grader Celsius.
 window.BASTU_AVLASNINGAR = [
   { tid: "2026-12-18, omkring kl. 01.00", dam: 46, herr: 40, lage: "Efter stängning" },
-  { tid: "2026-12-18, omkring kl. 01.10", dam: 45, herr: 40, lage: "Efter stängning" }
+  { tid: "2026-12-18, omkring kl. 01.10", dam: 45, herr: 40, lage: "Efter stängning" },
+  { tid: "2026-12-18, omkring kl. 01.25", dam: 44, herr: 39, lage: "Efter stängning" }
 ];
 
 // Bastuaggregatens undermätare (kWh under månaden) och månadens medeltemperatur ute.

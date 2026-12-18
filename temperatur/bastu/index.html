@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="sv">
 <!-- Temperaturen i bastun och elen. Ny sida 2026-12-18, version 1.0.
-     UPPDATERING 2026-12-18: måltemperaturen 75 grader, tabell för ändrad måltemperatur, ny avläsning. Version 1.1. -->
+     UPPDATERING 2026-12-18: måltemperaturen 75 grader, tabell för ändrad måltemperatur, ny avläsning. Version 1.1.
+     UPPDATERING 2026-12-18: tabellen per månad, val av månadens förbrukning och elpris, årsvärden vid pekning. Version 1.2. -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,24 +24,34 @@
 <main>
   <h1 id="topp">Vad betyder bastuns temperatur för elen?</h1>
   <p class="sammanfattning">Jag uppskattar att en grad mer eller mindre i bastun ändrar elen med
-    ungefär 5,5 kWh per dygn, för de två bastuerna tillsammans, räknat från måltemperaturen 75 °C. Det är en överslagsräkning. Ännu finns
+    ungefär 5,5 kWh per dygn, eller 170–200 kWh på en vintermånad, för de två bastuerna tillsammans, räknat från måltemperaturen 75 °C. Det är en överslagsräkning. Ännu finns
     för få temperaturer från bastun för att mäta sambandet.</p>
 
   <h2 id="andra">Om måltemperaturen ändras</h2>
-  <p>Måltemperaturen är 75 °C. Så här räknar jag för ett helt år, med elen januari–november 2026 som grund.</p>
-  <p class="val"><label for="pris">Antaget elpris, kr per kWh
-    <input type="number" id="pris" min="0" max="20" step="0.1" value="3" inputmode="decimal"></label></p>
+  <p>Måltemperaturen är 75 °C. Här står vad en ändring betyder för en månad. Välj vilken månads
+    förbrukning och vilken månads elpris 2026 räkningen ska bygga på.</p>
+  <div class="val">
+    <label for="forbrukning">Förbrukning som i
+      <select id="forbrukning"></select></label>
+    <label for="prismanad">Elpris som i
+      <select id="prismanad"></select></label>
+  </div>
+  <p id="priset" class="pris"></p>
   <div class="tabellram">
     <table>
-      <caption id="Tabell1">Tabell 1. Ändrad måltemperatur (ungefär)</caption>
+      <caption id="Tabell1">Tabell 1. Ändrad måltemperatur, per månad (ungefär)</caption>
       <thead>
-        <tr><th scope="col">Måltemperatur</th><th scope="col">kWh per dygn</th><th scope="col">kWh per år</th><th scope="col">kr per år</th></tr>
+        <tr><th scope="col">Måltemperatur</th><th scope="col">El, kWh</th><th scope="col">Kr utan moms</th><th scope="col">Kr med moms</th></tr>
       </thead>
       <tbody id="andringsrader"></tbody>
     </table>
   </div>
-  <p class="not">Plus är mer el och minus är mindre. I kronorna är en ökad kostnad negativ (röd) och en
-    besparing positiv. Priset är ett antagande; det har varierat mycket under året.</p>
+  <div id="arstips" class="arstips" role="tooltip" hidden></div>
+  <p class="not">Peka eller tryck på ett tal för att se vad det blir på ett år. I elkolumnen är minus
+    mindre el. I kronorna är en besparing positiv och en ökad kostnad negativ (röd). Priset är månadens
+    spotpris på fakturan plus nät, skatt och påslag, utan fasta avgifter, samma priser som på
+    <a href="../../oppettider/">sidan om öppettider</a> (maj–november 2026). Får föreningen dra av
+    momsen gäller beloppet utan moms.</p>
 
   <h2 id="avlasningar">Temperaturen i bastun</h2>
   <p>Appen MySentio visar temperaturen just nu, så jag skriver upp värdena när jag läser av dem.</p>
@@ -119,7 +130,7 @@
       <em>(Utetemperaturen.)</em></li>
   </ul>
 
-  <footer><p>Version 1.1 · 2026-12-18 · Kent Lundgren</p></footer>
+  <footer><p>Version 1.2 · 2026-12-18 · Kent Lundgren</p></footer>
 </main>
 
 <div id="meddelande" class="meddelande" role="status" hidden></div>
@@ -156,6 +167,7 @@
   </div>
 </div>
 
+<script src="../../oppettider/oppettider_data.js"></script>
 <script src="bastu_data.js"></script>
 <script src="bastu.js"></script>
 </body>
