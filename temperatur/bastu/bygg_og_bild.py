@@ -25,7 +25,7 @@ def main():
     bild = Image.new("RGB", (1200, 630), "white")
     d = ImageDraw.Draw(bild)
     d.text((600, 65), "En grad i bastun, vad betyder den?", font=font(56, True), fill=TEXT, anchor="mm")
-    d.text((600, 130), "Per månad vintertid · Bjerreds Saltsjöbad · måltemperatur 75 °C",
+    d.text((600, 130), "Per månad vintertid · måltemperatur 75 °C",
            font=font(30), fill=DAMPAD, anchor="mm")
 
     d.rounded_rectangle([60, 185, 470, 545], radius=18, fill=RUTA)
