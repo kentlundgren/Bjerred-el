@@ -471,3 +471,26 @@ table.bryt th,
 table.bryt td {
   white-space: normal;
 }
+
+/* Undersidorna och syskonsidan i brödsmulorna. */
+.smulor li.under a,
+.smulor li.syskon a {
+  display: inline-block;
+  border: 1px solid #14568c;
+  border-radius: 999px;
+  padding: 2px 10px;
+  margin: 0 4px 4px 0;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.smulor li.syskon::before {
+  content: "·";
+}
+
+.del-tak {
+  fill: none;
+  stroke: #14568c;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 3;
+}

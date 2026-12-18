@@ -1,7 +1,7 @@
 """Ritar delningsbilden og-bild.jpg (1200 x 630) till bastusidan.
 
 Kör i mappen temperatur/bastu/:  python bygg_og_bild.py
-Kräver Pillow och typsnitten Segoe UI. Talen gäller en januarimånad och novemberpriset.
+Kräver Pillow och typsnitten Segoe UI. Spannet går från 190 kWh (räkningen) till 300 (taket 10 kWh per dygn).
 """
 import pathlib
 
@@ -25,12 +25,16 @@ def main():
     d.text((600, 90), "En grad i bastun, vad betyder den?", font=font(56, True), fill=TEXT, anchor="mm")
     d.text((600, 165), "Bjerreds Saltsjöbad, måltemperatur 75 °C", font=font(32), fill=DAMPAD, anchor="mm")
 
-    for x, stort, litet in ((80, "190", "kWh per månad"), (630, "680", "kronor per månad, utan moms")):
-        d.rounded_rectangle([x, 230, x + 490, 490], radius=18, fill=RUTA)
-        d.text((x + 245, 335), stort, font=font(140, True), fill=BLA, anchor="mm")
-        d.text((x + 245, 445), litet, font=font(32), fill=TEXT, anchor="mm")
+    d.rounded_rectangle([60, 215, 470, 540], radius=18, fill=RUTA)
+    d.text((265, 330), "190–300", font=font(100, True), fill=BLA, anchor="mm")
+    d.text((265, 430), "kWh per månad", font=font(34), fill=TEXT, anchor="mm")
 
-    d.text((600, 550), "Ungefär. En vintermånad som januari 2026, elpriset i november 2026.",
+    for y, rubrik, kr in ((215, "Med normalt elpris", "330–520 kr"), (385, "Med novemberpriset", "680–1 050 kr")):
+        d.rounded_rectangle([500, y, 1140, y + 155], radius=18, fill=RUTA)
+        d.text((820, y + 35), rubrik, font=font(30), fill=TEXT, anchor="mm")
+        d.text((820, y + 100), kr, font=font(72, True), fill=BLA, anchor="mm")
+
+    d.text((600, 580), "Vintermånad, utan moms. Normalt = medel maj–oktober 2026.",
            font=font(28), fill=DAMPAD, anchor="mm")
 
     ut = HAR / "og-bild.jpg"

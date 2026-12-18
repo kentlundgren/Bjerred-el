@@ -76,6 +76,13 @@
     return NAMN[Number(nyckel.slice(5)) - 1];
   }
 
+  // Normalt pris: medel för maj–oktober 2026, månaderna före pristoppen i november.
+  function prisFor(nyckel) {
+    if (nyckel !== "normal") { return PRISER[nyckel].medelpris; }
+    var n = ["2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10"];
+    return n.reduce(function (s, m) { return s + PRISER[m].medelpris; }, 0) / n.length;
+  }
+
   function fyllVal() {
     document.getElementById("forbrukning").innerHTML = MANADER.map(function (p, i) {
       return '<option value="' + i + '">' + p.manad.toLowerCase() + " 2026</option>";
@@ -84,7 +91,7 @@
     var val = document.getElementById("prismanad");
     val.innerHTML = nycklar.map(function (n) {
       return '<option value="' + n + '">' + prisnamn(n) + " 2026</option>";
-    }).join("");
+    }).join("") + '<option value="normal">normalt, maj–oktober 2026</option>';
     val.value = nycklar[nycklar.length - 1];
   }
 
@@ -109,7 +116,7 @@
   function tabellAndring() {
     var p = MANADER[Number(document.getElementById("forbrukning").value)];
     var nyckel = document.getElementById("prismanad").value;
-    var pris = PRISER[nyckel].medelpris;
+    var pris = prisFor(nyckel);
     var perGradManad = p.kwh / (MAL - p.ute);
     var kwh = 0;
     var dagar = 0;
@@ -121,8 +128,8 @@
     });
     var perGradAr = kwh / dagar / (MAL - ute / dagar) * 365;
 
-    document.getElementById("priset").textContent = "Elpris i räkningen, som i " + prisnamn(nyckel) +
-      " 2026: " + tal(pris, 2) + " kr per kWh utan moms (" + tal(pris * 1.25, 2) + " kr med moms).";
+    document.getElementById("priset").textContent = "Elpris i räkningen, " +
+      (nyckel === "normal" ? "normalt (medel maj–oktober 2026): " : "som i " + prisnamn(nyckel) + " 2026: ") + tal(pris, 2) + " kr per kWh utan moms (" + tal(pris * 1.25, 2) + " kr med moms).";
     document.getElementById("andringsrader").innerHTML = [76, 74, 73, 72, 71, 70].map(function (t) {
       var el = (t - MAL) * perGradManad;
       var elAr = (t - MAL) * perGradAr;

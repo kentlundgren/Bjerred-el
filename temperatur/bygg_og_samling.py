@@ -38,6 +38,12 @@ def main():
 
     d.text((80, 180), "1 °C varmare i bastun", font=font(34, True), fill=TEXT)
     stapel(d, 230, [(5.4, "5,4", BLA, "white")])
+    x0 = 80 + 5.4 * SKALA
+    for x in range(int(x0), int(80 + 10 * SKALA), 18):
+        d.line([x, 230, min(x + 10, 80 + 10 * SKALA), 230], fill=BLA, width=3)
+        d.line([x, 330, min(x + 10, 80 + 10 * SKALA), 330], fill=BLA, width=3)
+    d.line([80 + 10 * SKALA, 230, 80 + 10 * SKALA, 330], fill=BLA, width=3)
+    d.text(((x0 + 80 + 10 * SKALA) / 2, 280), "som mest 10", font=font(34), fill=BLA, anchor="mm")
     d.text((80, 355), "1 °C kallare ute", font=font(34, True), fill=TEXT)
     stapel(d, 405, [(5.4, "5,4", BLA, "white"), (4.1, "4,1", GRA, TEXT), (5.3, "5,3", ORANGE, "white")])
 

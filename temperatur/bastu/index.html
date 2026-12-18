@@ -4,7 +4,8 @@
      UPPDATERING 2026-12-18: måltemperaturen 75 grader, tabell för ändrad måltemperatur, ny avläsning. Version 1.1.
      UPPDATERING 2026-12-18: tabellen per månad, val av månadens förbrukning och elpris, val av förbrukning och elpris, årsvärden vid pekning. Version 1.2.
      UPPDATERING 2026-12-18: besöken följer inte temperaturen, länk till förklaringen. Version 1.3.
-     UPPDATERING 2026-12-18: delningsbild (og-bild.jpg). Version 1.4. -->
+     UPPDATERING 2026-12-18: delningsbild (og-bild.jpg). Version 1.4.
+     UPPDATERING 2026-12-18: spannet upp till 10 kWh per dygn, normalt elpris, syskonlänk. Version 1.5. -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,16 +14,16 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="sv_SE">
   <meta property="og:title" content="En grad i bastun, vad betyder den?">
-  <meta property="og:description" content="Ungefär 190 kWh på en vintermånad vid Bjerreds Saltsjöbad.">
+  <meta property="og:description" content="Mellan 190 och uppemot 300 kWh på en vintermånad vid Bjerreds Saltsjöbad.">
   <meta property="og:url" content="https://kentlundgren.github.io/Bjerred-el/temperatur/bastu/">
-  <meta property="og:image" content="https://kentlundgren.github.io/Bjerred-el/temperatur/bastu/og-bild.jpg?v=1">
+  <meta property="og:image" content="https://kentlundgren.github.io/Bjerred-el/temperatur/bastu/og-bild.jpg?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="En grad i bastun: ungefär 190 kWh och 680 kronor utan moms per månad.">
+  <meta property="og:image:alt" content="En grad i bastun: 190 till 300 kWh per månad, 330 till 520 kronor med normalt elpris, 680 till 1 050 med novemberpriset.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="En grad i bastun, vad betyder den?">
-  <meta name="twitter:description" content="Ungefär 190 kWh på en vintermånad vid Bjerreds Saltsjöbad.">
-  <meta name="twitter:image" content="https://kentlundgren.github.io/Bjerred-el/temperatur/bastu/og-bild.jpg?v=1">
+  <meta name="twitter:description" content="Mellan 190 och uppemot 300 kWh på en vintermånad vid Bjerreds Saltsjöbad.">
+  <meta name="twitter:image" content="https://kentlundgren.github.io/Bjerred-el/temperatur/bastu/og-bild.jpg?v=2">
   <link rel="stylesheet" href="../temperatur.css">
   <link rel="stylesheet" href="bastu.css">
 </head>
@@ -32,15 +33,17 @@
   <ol>
     <li><a href="../../index.html">Elöversikt</a></li>
     <li><a href="../index.html">Temperatur och effekt</a></li>
-    <li aria-current="page">Bastun</li>
+    <li aria-current="page">Bastutemperaturen</li>
+    <li class="syskon"><a href="../ute/index.html">Utetemperaturen</a></li>
   </ol>
 </nav>
 
 <main>
   <h1 id="topp">Vad betyder bastuns temperatur för elen?</h1>
-  <p class="sammanfattning">Jag uppskattar att en grad mer eller mindre i bastun ändrar elen med
-    ungefär 5,5 kWh per dygn, eller 170–200 kWh på en vintermånad, för de två bastuerna tillsammans, räknat från måltemperaturen 75 °C. Det är en överslagsräkning. Ännu finns
-    för få temperaturer från bastun för att mäta sambandet.</p>
+  <p class="sammanfattning">En grad mer eller mindre i bastun betyder vintertid ungefär 190 kWh i månaden,
+    och som mest uppemot 300 (10 kWh per dygn), för de två bastuerna tillsammans. Måltemperaturen är
+    75 °C. Det lägre talet är min räkning, det högre ett tak. Ännu finns för få temperaturer från
+    bastun för att mäta sambandet.</p>
 
   <h2 id="andra">Om måltemperaturen ändras</h2>
   <p>Måltemperaturen är 75 °C. Här står vad en ändring betyder för en månad. Välj vilken månads
@@ -61,6 +64,9 @@
       <tbody id="andringsrader"></tbody>
     </table>
   </div>
+  <p class="pris">Tabellen visar min räkning, det lägre värdet. Med taket 10 kWh per dygn blir en grad
+    ungefär 300 kWh på en vintermånad: omkring 520 kr utan moms med normalt elpris och 1 050 kr med
+    novemberpriset. <a href="../index.html#varfor">Varför det finns ett tak</a>.</p>
   <div id="arstips" class="arstips" role="tooltip" hidden></div>
   <p class="not">Peka eller tryck på ett tal för att se vad det blir på ett år. I elkolumnen är minus
     mindre el. I kronorna är en besparing positiv och en ökad kostnad negativ (röd). Priset är månadens
@@ -145,7 +151,7 @@
       <em>(Utetemperaturen.)</em></li>
   </ul>
 
-  <footer><p>Version 1.4 · 2026-12-18 · Kent Lundgren</p></footer>
+  <footer><p>Version 1.5 · 2026-12-18 · Kent Lundgren</p></footer>
 </main>
 
 <div id="meddelande" class="meddelande" role="status" hidden></div>
