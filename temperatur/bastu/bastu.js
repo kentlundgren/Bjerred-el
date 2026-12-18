@@ -1,6 +1,7 @@
 // Temperaturen i bastun och elen. SKAPAD 2026-12-18, version 1.2.
 // UPPDATERING 2026-12-18: per månad, valbar förbrukning och elpris, årsvärden vid pekning.
 // UPPDATERING 2026-12-18: tabellen för ändrad måltemperatur.
+// UPPDATERING 2026-12-18: avsvalningen i grader per timme i Tabell 2.
 (function () {
   "use strict";
 
@@ -36,10 +37,27 @@
     return { k: k, m: mv - k * mt };
   }
 
+  // Klockslaget ur texten "2026-12-18, omkring kl. 01.00", som minuter från ett datum.
+  function minuter(tid) {
+    var m = /(\d{4})-(\d\d)-(\d\d).*kl\. (\d\d)\.(\d\d)/.exec(tid);
+    return m ? Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]) / 60000 : null;
+  }
+
+  // Grader per timme sedan förra avläsningen. Minus betyder att bastun svalnar.
+  function takt(nu, fore, nyckel) {
+    if (!fore) { return "–"; }
+    var timmar = (minuter(nu.tid) - minuter(fore.tid)) / 60;
+    if (!(timmar > 0)) { return "–"; }
+    var v = (nu[nyckel] - fore[nyckel]) / timmar;
+    return (v === 0 ? "0" : (v < 0 ? "−" : "+") + tal(Math.abs(v), 1));
+  }
+
   function tabellAvlasningar() {
-    document.getElementById("avlasningsrader").innerHTML = AVLASNINGAR.map(function (a) {
+    document.getElementById("avlasningsrader").innerHTML = AVLASNINGAR.map(function (a, i) {
+      var fore = i > 0 ? AVLASNINGAR[i - 1] : null;
       return '<tr><th scope="row">' + a.tid + "</th><td>" + a.dam + "</td><td>" + a.herr +
-        "</td><td>" + a.lage + "</td></tr>";
+        "</td><td>" + takt(a, fore, "dam") + "</td><td>" + takt(a, fore, "herr") +
+        "</td></tr>";
     }).join("");
   }
 

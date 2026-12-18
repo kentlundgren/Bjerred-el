@@ -11,7 +11,8 @@
      UPPDATERING 2026-12-18: kortets rubrik upprepar inte bildens. Version 1.8.
      UPPDATERING 2026-12-18: delningskortet utan platsnamn. Version 1.9.
      UPPDATERING 2026-12-18: ny avläsning kl. 02.50. Version 1.10.
-     UPPDATERING 2026-12-18: sammanfattningen anger även kWh per dygn. Version 1.11. -->
+     UPPDATERING 2026-12-18: sammanfattningen anger även kWh per dygn. Version 1.11.
+     UPPDATERING 2026-12-18: avläsning kl. 03.10, avsvalning per timme och avsnittet om hur fort bastun svalnar, utan kolumnen Läge. Version 1.12. -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -85,13 +86,29 @@
     <table>
       <caption id="Tabell2">Tabell 2. Avläsningar, °C</caption>
       <thead>
-        <tr><th scope="col">När</th><th scope="col">Dambastun</th><th scope="col">Herrbastun</th><th scope="col">Läge</th></tr>
+        <tr><th scope="col">När</th><th scope="col">Dambastun</th><th scope="col">Herrbastun</th><th scope="col">Dam, °C per timme</th><th scope="col">Herr, °C per timme</th></tr>
       </thead>
       <tbody id="avlasningsrader"></tbody>
     </table>
   </div>
-  <p class="not">Bastun stänger 21.45. Värden efter stängning visar en bastu som svalnar, inte
-    temperaturen under badtid.</p>
+  <p class="not">Bastun stänger 21.45. Alla värden här är lästa efter stängning och visar en bastu som svalnar, inte
+    temperaturen under badtid. Kolumnerna per timme visar ändringen sedan förra avläsningen, och
+    minus betyder att det blir kallare. Termometern visar hela grader, så på korta tider blir
+    takten grov.</p>
+
+  <h3 id="avsvalning">Hur fort bastun svalnar</h3>
+  <p>Efter stängning svalnar bastuerna med ungefär 3 till 4 °C per timme, och långsammare ju närmare
+    utetemperaturen de kommer. Så var det i herrbastun hela natten och i dambastun fram till 02.50.
+    Mellan 02.50 och 03.10 föll dambastun 6 grader på 20 minuter, ungefär 18 °C per timme, medan
+    herrbastun föll en grad. Orsaken är oklar. Möjligheter är en öppnad dörr eller lucka,
+    ventilationen, städning eller ett gammalt värde i appen.</p>
+  <p>Det betyder tre saker för räkningen. Avsvalningen kostar ingen el, eftersom aggregaten är
+    avstängda, men det som svalnat ska värmas upp igen på morgonen, och en kallare start kräver mer
+    energi. Den stadiga avsvalningen stämmer med att värmeförlusten följer skillnaden mellan bastun och
+    luften ute, som räkningen i <a href="#Tabell4">Tabell 4</a> förutsätter. Det snabba fallet i
+    dambastun visar att förlusten kan skilja sig mycket mellan två bastur och mellan timmar. Det talar
+    för att en grad i bastun kan vara värd mer än 5,5 kWh per dygn en dag med öppna dörrar eller
+    blåst, vilket är skälet till taket på 10.</p>
 
   <h2 id="elen">Bastuaggregatens el</h2>
   <p>Aggregaten har egna elmätare. Kallare månader har gått åt mer el: i genomsnitt ungefär
@@ -156,7 +173,7 @@
       <em>(Utetemperaturen.)</em></li>
   </ul>
 
-  <footer><p>Version 1.11 · 2026-12-18 · Kent Lundgren</p></footer>
+  <footer><p>Version 1.12 · 2026-12-18 · Kent Lundgren</p></footer>
 </main>
 
 <div id="meddelande" class="meddelande" role="status" hidden></div>
