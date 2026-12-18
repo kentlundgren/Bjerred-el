@@ -17,7 +17,7 @@ badet och restaurangen var för sig månad för månad, och hela anläggningen d
 
 Månadsvärdena läses ur [`data.md`](https://github.com/kentlundgren/Bjerred-el/blob/main/data.md). Mätfilen ligger i [`Kraftringen/Forbrukning/`](https://github.com/kentlundgren/Bjerred-el/tree/main/Kraftringen/Forbrukning).
 
-Stilen ([`temperatur.css`](https://github.com/kentlundgren/Bjerred-el/blob/main/temperatur/temperatur.css)) och delningsbilden delas med [samlingssidan](https://kentlundgren.github.io/Bjerred-el/temperatur/).
+Stilen ([`temperatur.css`](https://github.com/kentlundgren/Bjerred-el/blob/main/temperatur/temperatur.css)) och delningsbilden ligger i mappen ovanför, hos [samlingssidan](https://kentlundgren.github.io/Bjerred-el/temperatur/).
 
 ## Repo
 

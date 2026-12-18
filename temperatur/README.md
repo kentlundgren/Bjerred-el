@@ -11,7 +11,8 @@ Samlingssida om hur utetemperaturen och bastuns temperatur hänger ihop med elen
 | [`bastu/`](https://kentlundgren.github.io/Bjerred-el/temperatur/bastu/) | Temperaturen i bastun mot elen (egen README) |
 | [`temperatur.css`](https://github.com/kentlundgren/Bjerred-el/blob/main/temperatur/temperatur.css) | Gemensam stil |
 | [`samling.js`](https://github.com/kentlundgren/Bjerred-el/blob/main/temperatur/samling.js) | Ankarlänkar och teknikrutan |
-| [`og-temperatur.jpg`](https://kentlundgren.github.io/Bjerred-el/temperatur/og-temperatur.jpg), [`bygg_og_bild.py`](https://github.com/kentlundgren/Bjerred-el/blob/main/temperatur/bygg_og_bild.py) | Delningsbilden och skriptet som ritar den: `python bygg_og_bild.py` |
+| [`og-temperatur.jpg`](https://kentlundgren.github.io/Bjerred-el/temperatur/og-temperatur.jpg), [`bygg_og_bild.py`](https://github.com/kentlundgren/Bjerred-el/blob/main/temperatur/bygg_og_bild.py) | Utesidans delningsbild: `python bygg_og_bild.py` |
+| [`og-samling.jpg`](https://kentlundgren.github.io/Bjerred-el/temperatur/og-samling.jpg), [`bygg_og_samling.py`](https://github.com/kentlundgren/Bjerred-el/blob/main/temperatur/bygg_og_samling.py) | Samlingssidans delningsbild: `python bygg_og_samling.py` |
 
 ## Repo
 
