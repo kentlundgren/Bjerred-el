@@ -1,4 +1,5 @@
-// Temperaturen i bastun och elen. SKAPAD 2026-12-18, version 1.0.
+// Temperaturen i bastun och elen. SKAPAD 2026-12-18, version 1.1.
+// UPPDATERING 2026-12-18: tabellen för ändrad måltemperatur.
 (function () {
   "use strict";
 
@@ -60,6 +61,31 @@
     rader.innerHTML = MANADER.slice(-2).map(function (p) {
       return '<tr><th scope="row">' + p.manad.slice(0, 3) + " 2026</th><td>" + tal(perDygn(p)) + "</td><td>" +
         tal(t - p.ute, 1) + "</td><td><strong>" + tal(perDygn(p) / (t - p.ute), 1) + "</strong></td></tr>";
+    }).join("");
+  }
+
+  // Ändrad måltemperatur: kWh per grad ur hela perioden, räknat från 75 grader.
+  function tabellAndring() {
+    var mal = 75;
+    var kwh = 0;
+    var dagar = 0;
+    var ute = 0;
+    MANADER.forEach(function (p) {
+      kwh += p.kwh;
+      dagar += p.dagar;
+      ute += p.ute * p.dagar;
+    });
+    var grad = kwh / dagar / (mal - ute / dagar);
+    var pris = Number(document.getElementById("pris").value);
+    function tecken(x, decimaler) {
+      return (x > 0 ? "+" : "−") + tal(Math.abs(x), decimaler);
+    }
+    document.getElementById("andringsrader").innerHTML = [77, 76, 74, 73, 70].map(function (t) {
+      var dygn = (t - mal) * grad;
+      var ar = Math.round(dygn * 365 / 100) * 100;
+      var kr = Math.round(-ar * pris / 100) * 100;
+      return '<tr><th scope="row">' + t + " °C</th><td>" + tecken(dygn, 1) + "</td><td>" + tecken(ar) +
+        '</td><td' + (kr < 0 ? ' class="minus"' : "") + ">" + (pris > 0 ? tecken(kr) : "–") + "</td></tr>";
     }).join("");
   }
 
@@ -134,6 +160,8 @@
   tabellManader();
   diagram();
   tabellGrad();
+  tabellAndring();
+  document.getElementById("pris").addEventListener("input", tabellAndring);
   document.getElementById("drift").addEventListener("input", tabellGrad);
   startaAnkare();
   startaTeknik();

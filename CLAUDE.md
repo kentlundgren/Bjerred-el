@@ -49,7 +49,8 @@ Alla filer är fristående – öppnas direkt i webbläsaren.
 | `prognoser.md` | **Backup och referens** – logg över prognoser, utfall och avvikelser. |
 | `images/elforbrukning-og.png` / `bygg_og_bild.py` | Delningsbilden (1200×630) som visas när `index.html` delas i sociala medier (`og:`/`twitter:`-taggar i `<head>`). Bilden har inga månadssiffror och behöver inte göras om varje månad. |
 | `oppettider/` | Scenarioanalys: vad senare öppning skulle betyda för elkostnaden (egen README och PRD). |
-| `temperatur/` | Utetemperaturen mot förbrukning och effekt 2026. Datafilen byggs av `temperatur/bygg_temperatur.py` (egen README). |
+| `temperatur/` | Samlingssida om temperaturen och elen. Gamla djuplänkar skickas vidare till `temperatur/ute/`. |
+| `temperatur/ute/` | Utetemperaturen mot förbrukning och effekt 2026. Datafilen byggs av `temperatur/ute/bygg_temperatur.py` (egen README). |
 | `temperatur/bastu/` | Temperaturen i bastun mot elen: avläsningar ur MySentio och bastuaggregatens el (egen README). |
 | `manadens_flash_data.js` | Månadens flash: nyheterna (nyast först). Ett nytt inlägg per månad, se steg 2k i skillen `bjerred-manadsrutin`. |
 | `Arbetssatt/` | Förklaring av molnsession + pull request mot lokal mapp (`molnsession_pr.html/.css/.js`, `README.md`), med skärmbilder ur `Bilder/`. Live: https://kentlundgren.github.io/Bjerred-el/Arbetssatt/molnsession_pr.html |

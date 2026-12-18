@@ -33,7 +33,7 @@ def linje(lista, falt):
 
 
 def main():
-    js = (HAR / "temperatur_data.js").read_text(encoding="utf-8")
+    js = (HAR / "ute" / "temperatur_data.js").read_text(encoding="utf-8")
     manader = json.loads(re.search(r"TEMPERATUR_MANADER = (\[.*?\]);", js, re.S).group(1))
 
     bild = Image.new("RGB", (1200, 630), "white")

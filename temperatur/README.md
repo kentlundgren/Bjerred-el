@@ -1,24 +1,17 @@
-# Temperaturen och eleffekten 2026
+# Temperaturen och elen
 
 - **Live:** [https://kentlundgren.github.io/Bjerred-el/temperatur/](https://kentlundgren.github.io/Bjerred-el/temperatur/)
 
-Hur utetemperaturen hänger ihop med elförbrukningen och effekten vid Bjerreds Saltsjöbad,
-badet och restaurangen var för sig månad för månad, och hela anläggningen dygn för dygn.
+Samlingssida om hur utetemperaturen och bastuns temperatur hänger ihop med elen vid Bjerreds Saltsjöbad.
 
 | Fil | Innehåll |
 |---|---|
-| [`index.html`](https://kentlundgren.github.io/Bjerred-el/temperatur/index.html) | Sidan |
-| [`bastu/`](https://kentlundgren.github.io/Bjerred-el/temperatur/bastu/) | Temperaturen i bastun och elen (egen README) |
-| [`temperatur.css`](https://github.com/kentlundgren/Bjerred-el/blob/main/temperatur/temperatur.css) | Stil |
-| [`temperatur.js`](https://github.com/kentlundgren/Bjerred-el/blob/main/temperatur/temperatur.js) | Tabeller och diagram |
-| [`temperatur_data.js`](https://github.com/kentlundgren/Bjerred-el/blob/main/temperatur/temperatur_data.js) | Värden per dygn och per månad, skapas av skriptet |
-| [`bygg_temperatur.py`](https://github.com/kentlundgren/Bjerred-el/blob/main/temperatur/bygg_temperatur.py) | Bygger datafilen: `python bygg_temperatur.py` |
-| [`data/temp_2026.json`](https://github.com/kentlundgren/Bjerred-el/blob/main/temperatur/data/temp_2026.json) | Utetemperatur per timme från Open-Meteo |
-| [`data/temp_manad.json`](https://github.com/kentlundgren/Bjerred-el/blob/main/temperatur/data/temp_manad.json) | Månadens medeltemperatur augusti 2024–november 2026 |
-| [`flash_data.js`](https://github.com/kentlundgren/Bjerred-el/blob/main/temperatur/flash_data.js) | Månadens flash, ett inlägg per månad ([öppna den senaste](https://kentlundgren.github.io/Bjerred-el/temperatur/#flash)) |
+| [`index.html`](https://kentlundgren.github.io/Bjerred-el/temperatur/index.html) | Samlingssidan |
+| [`ute/`](https://kentlundgren.github.io/Bjerred-el/temperatur/ute/) | Utetemperaturen mot förbrukning och effekt (egen README) |
+| [`bastu/`](https://kentlundgren.github.io/Bjerred-el/temperatur/bastu/) | Temperaturen i bastun mot elen (egen README) |
+| [`temperatur.css`](https://github.com/kentlundgren/Bjerred-el/blob/main/temperatur/temperatur.css) | Gemensam stil |
+| [`samling.js`](https://github.com/kentlundgren/Bjerred-el/blob/main/temperatur/samling.js) | Ankarlänkar och teknikrutan |
 | [`og-temperatur.jpg`](https://kentlundgren.github.io/Bjerred-el/temperatur/og-temperatur.jpg), [`bygg_og_bild.py`](https://github.com/kentlundgren/Bjerred-el/blob/main/temperatur/bygg_og_bild.py) | Delningsbilden och skriptet som ritar den: `python bygg_og_bild.py` |
-
-Månadsvärdena läses ur [`data.md`](https://github.com/kentlundgren/Bjerred-el/blob/main/data.md). Mätfilen ligger i [`Kraftringen/Forbrukning/`](https://github.com/kentlundgren/Bjerred-el/tree/main/Kraftringen/Forbrukning).
 
 ## Repo
 

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="sv">
-<!-- Temperaturen i bastun och elen. Ny sida 2026-12-18, version 1.0. -->
+<!-- Temperaturen i bastun och elen. Ny sida 2026-12-18, version 1.0.
+     UPPDATERING 2026-12-18: måltemperaturen 75 grader, tabell för ändrad måltemperatur, ny avläsning. Version 1.1. -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,14 +23,30 @@
 <main>
   <h1 id="topp">Vad betyder bastuns temperatur för elen?</h1>
   <p class="sammanfattning">Jag uppskattar att en grad mer eller mindre i bastun ändrar elen med
-    ungefär 5 kWh per dygn, för de två bastuerna tillsammans. Det är en överslagsräkning. Ännu finns
+    ungefär 5,5 kWh per dygn, för de två bastuerna tillsammans, räknat från måltemperaturen 75 °C. Det är en överslagsräkning. Ännu finns
     för få temperaturer från bastun för att mäta sambandet.</p>
+
+  <h2 id="andra">Om måltemperaturen ändras</h2>
+  <p>Måltemperaturen är 75 °C. Så här räknar jag för ett helt år, med elen januari–november 2026 som grund.</p>
+  <p class="val"><label for="pris">Antaget elpris, kr per kWh
+    <input type="number" id="pris" min="0" max="20" step="0.1" value="3" inputmode="decimal"></label></p>
+  <div class="tabellram">
+    <table>
+      <caption id="Tabell1">Tabell 1. Ändrad måltemperatur (ungefär)</caption>
+      <thead>
+        <tr><th scope="col">Måltemperatur</th><th scope="col">kWh per dygn</th><th scope="col">kWh per år</th><th scope="col">kr per år</th></tr>
+      </thead>
+      <tbody id="andringsrader"></tbody>
+    </table>
+  </div>
+  <p class="not">Plus är mer el och minus är mindre. I kronorna är en ökad kostnad negativ (röd) och en
+    besparing positiv. Priset är ett antagande; det har varierat mycket under året.</p>
 
   <h2 id="avlasningar">Temperaturen i bastun</h2>
   <p>Appen MySentio visar temperaturen just nu, så jag skriver upp värdena när jag läser av dem.</p>
   <div class="tabellram">
     <table>
-      <caption id="Tabell1">Tabell 1. Avläsningar, °C</caption>
+      <caption id="Tabell2">Tabell 2. Avläsningar, °C</caption>
       <thead>
         <tr><th scope="col">När</th><th scope="col">Dambastun</th><th scope="col">Herrbastun</th><th scope="col">Läge</th></tr>
       </thead>
@@ -49,7 +66,7 @@
   <p class="not">Streckad linje: genomsnittligt samband. Varmvattnet är inte med.</p>
   <div class="tabellram">
     <table>
-      <caption id="Tabell2">Tabell 2. Bastuaggregaten månad för månad 2026</caption>
+      <caption id="Tabell3">Tabell 3. Bastuaggregaten månad för månad 2026</caption>
       <thead>
         <tr><th scope="col">Månad</th><th scope="col">Ute, °C</th><th scope="col">kWh i månaden</th><th scope="col">kWh per dygn</th></tr>
       </thead>
@@ -59,13 +76,13 @@
 
   <h2 id="grad">En grad i bastun</h2>
   <p>En bastu tappar värme ungefär i takt med skillnaden mellan temperaturen inne och ute. Delar jag
-    elen per dygn med den skillnaden får jag hur mycket varje grad kostar. Temperaturen under badtid
-    har jag inte läst av, så den är ett antagande som går att ändra.</p>
-  <p class="val"><label for="drift">Antagen temperatur i bastun, °C
-    <input type="number" id="drift" min="60" max="100" step="1" value="80" inputmode="numeric"></label></p>
+    elen per dygn med den skillnaden får jag hur mycket varje grad kostar. Jag räknar med
+    måltemperaturen. Om bastun faktiskt håller den under badtiden har jag inte kontrollerat.</p>
+  <p class="val"><label for="drift">Temperatur i bastun, °C
+    <input type="number" id="drift" min="60" max="100" step="1" value="75" inputmode="numeric"></label></p>
   <div class="tabellram">
     <table>
-      <caption id="Tabell3">Tabell 3. kWh per dygn och grad. Skillnad: bastun minus ute</caption>
+      <caption id="Tabell4">Tabell 4. kWh per dygn och grad. Skillnad: bastun minus ute</caption>
       <thead>
         <tr><th scope="col">Månad</th><th scope="col">kWh per dygn</th><th scope="col">Skillnad, °C</th><th scope="col">Per grad</th></tr>
       </thead>
@@ -80,8 +97,8 @@
   <ul>
     <li>Läs av båda bastuerna vid stängning, en gång på natten och strax före start. Då syns hur
       fort de svalnar.</li>
-    <li>Läs av en gång mitt i badtiden, så att antagandet i <a href="#Tabell3">Tabell 3</a> kan
-      bytas mot ett uppmätt värde.</li>
+    <li>Läs av en gång mitt i badtiden, för att se om måltemperaturen 75 °C i
+      <a href="#Tabell4">Tabell 4</a> stämmer.</li>
     <li>Vill man pröva en annan temperatur: ändra ungefär 5 grader i ett par veckor, läs av
       aggregatens mätare och jämför med veckor med liknande väder. Väntad skillnad är omkring
       25 kWh per dygn. En enda grad försvinner i variationen mellan dagarna.</li>
@@ -89,7 +106,7 @@
 
   <h2 id="forbehall">Vad siffrorna inte säger</h2>
   <ul>
-    <li>Räkningen i <a href="#Tabell3">Tabell 3</a> förutsätter att nästan all el till aggregaten
+    <li>Räkningen i <a href="#Tabell4">Tabell 4</a> förutsätter att nästan all el till aggregaten
       ersätter värme som försvinner. Går en del till annat blir siffran per grad lägre.</li>
     <li>Utetemperaturen är beräknad av Open-Meteo, inte mätt vid badet.</li>
     <li>Elva månader är få, och andra saker än temperaturen har ändrats under året.</li>
@@ -102,7 +119,7 @@
       <em>(Utetemperaturen.)</em></li>
   </ul>
 
-  <footer><p>Version 1.0 · 2026-12-18 · Kent Lundgren</p></footer>
+  <footer><p>Version 1.1 · 2026-12-18 · Kent Lundgren</p></footer>
 </main>
 
 <div id="meddelande" class="meddelande" role="status" hidden></div>
@@ -129,7 +146,7 @@
     <div class="tech-grid">
       <div class="tech-card">
         <h4>Två sätt att se på samma el</h4>
-        <p>Sambandet med utetemperaturen kommer ur elva månader. Värdet per grad i bastun är en räkning med en antagen temperatur.</p>
+        <p>Sambandet med utetemperaturen kommer ur elva månader. Värdet per grad i bastun är en räkning med måltemperaturen 75 °C.</p>
       </div>
       <div class="tech-card">
         <h4>Temperaturen i bastun</h4>

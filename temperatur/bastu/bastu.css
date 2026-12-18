@@ -22,3 +22,8 @@ input[type="number"] {
     padding: 6px 4px;
   }
 }
+
+/* Ökad kostnad i rött. */
+.minus {
+  color: #b03a2e;
+}

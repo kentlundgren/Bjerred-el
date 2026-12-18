@@ -25,7 +25,7 @@ window.MANADENS_FLASH = [
     ],
     lar: 'kW är effekt, alltså hur mycket el som används just nu. kWh är energi, effekten gånger tiden. ' +
          '100 kW under en hel timme blir 100 kWh.',
-    lank: { text: 'Fakturan för november, på elöversikten', href: '../index.html#flash' },
+    lank: { text: 'Fakturan för november, på elöversikten', href: '../../index.html#flash' },
     kalla: 'Mätvärden från Kraftringen och undermätarna, temperaturer beräknade för Bjärred av Open-Meteo.'
   }
 ];

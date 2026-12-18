@@ -1,7 +1,7 @@
 """Bygger temperatur_data.js: ett värde per dygn (hela anläggningen) och ett per månad
 (badet och restaurangen var för sig).
 
-Kör i mappen temperatur/:  python bygg_temperatur.py
+Kör i mappen temperatur/ute/:  python bygg_temperatur.py
 Temperaturerna ligger i data/temp_2026.json (Open-Meteo, Historical Weather API,
 55,72 N 13,03 Ö). Saknas filen hämtas den. Månaderna läses ur data.md (undermätarna)
 och data/temp_manad.json (månadens medeltemperatur, samma källa).
@@ -16,7 +16,7 @@ import sys
 import urllib.request
 
 HAR = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(HAR.parent / "oppettider"))
+sys.path.insert(0, str(HAR.parent.parent / "oppettider"))
 import bygg_profiler as profiler  # noqa: E402
 
 TEMPFIL = HAR / "data" / "temp_2026.json"
@@ -46,7 +46,7 @@ def manader():
     Februari-juli 2025 utelämnas: badet var stängt helt eller delvis för ombyggnad."""
     temp = json.loads(MANADSFIL.read_text(encoding="utf-8"))
     ut = []
-    for rad in (HAR.parent / "data.md").read_text(encoding="utf-8").splitlines():
+    for rad in (HAR.parent.parent / "data.md").read_text(encoding="utf-8").splitlines():
         falt = [f.strip() for f in rad.split("|")]
         traff = re.match(r"(\w{3}) (20\d\d)$", falt[1]) if len(falt) > 9 else None
         if not traff or traff[1] not in KORTA:
