@@ -472,9 +472,9 @@ table.bryt td {
   white-space: normal;
 }
 
-/* Undersidorna och syskonsidan i brödsmulorna. */
+/* Undersidorna i brödsmulorna: den som visas är markerad. */
 .smulor li.under a,
-.smulor li.syskon a {
+.smulor li.under .vald {
   display: inline-block;
   border: 1px solid #14568c;
   border-radius: 999px;
@@ -484,8 +484,9 @@ table.bryt td {
   font-weight: 600;
 }
 
-.smulor li.syskon::before {
-  content: "·";
+.smulor li.under .vald {
+  background: #14568c;
+  color: #fff;
 }
 
 .del-tak {
