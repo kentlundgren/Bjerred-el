@@ -3,6 +3,7 @@
 // UPPDATERING 2026-12-18: tabellen för ändrad måltemperatur.
 // UPPDATERING 2026-12-18: avsvalningen i grader per timme i Tabell 2.
 // UPPDATERING 2026-12-18: kurvan för avsvalningen över natten (Diagram 2, Tabell 5).
+// UPPDATERING 2026-12-18: formlerna för kurvorna vid pekning och som text.
 (function () {
   "use strict";
 
@@ -76,6 +77,50 @@
     return (c < 12 ? c + 24 : c) - 21.75;
   }
 
+  // Formeln för en kurva: T(t) = ute + (start - ute) · e^(-k · t), t i timmar efter stängning.
+  function formelHtml(M, ser) {
+    var s = M[ser];
+    return "T(t) = " + tal(M.ute) + " + " + tal(s.start - M.ute) + " · e<sup>−" + tal(s.k, 4) + " · t</sup>";
+  }
+
+  function formelText(M, ser) {
+    var s = M[ser];
+    return "T(t) = " + tal(M.ute) + " + " + tal(s.start - M.ute) + " · e upphöjt till −" + tal(s.k, 4) +
+      " gånger t, där t är timmar efter stängning 21.45";
+  }
+
+  function startaKurvtips(M) {
+    var tips = document.getElementById("kurvtips");
+    var tecken = { dam: "Dambastun", herr: "Herrbastun" };
+    function visa(e) {
+      var ser = e.target.getAttribute("data-ser");
+      if (!ser) { return; }
+      tips.innerHTML = "<strong>" + tecken[ser] + "</strong><br>" + formelHtml(M, ser) +
+        "<br>T i °C, t i timmar efter 21.45";
+      tips.hidden = false;
+      var r = e.target.getBoundingClientRect();
+      var px = e.clientX || (r.left + r.right) / 2;
+      var py = e.clientY || (r.top + r.bottom) / 2;
+      tips.style.left = Math.max(8, Math.min(px - tips.offsetWidth / 2, window.innerWidth - tips.offsetWidth - 8)) + "px";
+      tips.style.top = Math.max(8, py - tips.offsetHeight - 14) + "px";
+    }
+    function dolj() { tips.hidden = true; }
+    document.querySelectorAll(".kurvtraff").forEach(function (el) {
+      el.addEventListener("pointermove", visa);
+      el.addEventListener("pointerdown", visa);
+      el.addEventListener("focus", visa);
+      el.addEventListener("blur", dolj);
+      el.addEventListener("pointerleave", function (e) {
+        if (e.pointerType === "mouse") { dolj(); }
+      });
+    });
+    document.addEventListener("pointerdown", function (e) {
+      if (!e.target.closest || !e.target.closest(".kurvtraff")) { dolj(); }
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { dolj(); } });
+    window.addEventListener("scroll", dolj, { passive: true });
+  }
+
   function natt() {
     var M = window.BASTU_MODELL;
     var T = M.timmar;
@@ -118,7 +163,20 @@
       '<line x1="200" x2="230" y1="372" y2="372" stroke="#d0661f" stroke-width="2.5"/>' +
       '<text x="236" y="377">herrbastun</text>' +
       '<circle cx="358" cy="372" r="5" fill="#8695a4"/><text x="370" y="377">avläsning</text>';
+    // Osynliga, bredare träffytor över kurvorna, så att formeln går att nå med mus, tangent och tryck.
+    [["dam", "Dambastun"], ["herr", "Herrbastun"]].forEach(function (b) {
+      var punkter = [];
+      for (var t = 0; t < T; t += 0.25) { punkter.push(x(t) + "," + y(kurva(M, M[b[0]], t))); }
+      punkter.push(x(T) + "," + y(kurva(M, M[b[0]], T)));
+      svg += '<polyline class="kurvtraff" data-ser="' + b[0] + '" tabindex="0" fill="none" stroke="transparent" ' +
+        'stroke-width="20" pointer-events="stroke" points="' + punkter.join(" ") + '" aria-label="' + b[1] +
+        ": " + formelText(M, b[0]) + '"/>';
+    });
     document.getElementById("diagram2").innerHTML = svg + "</svg>";
+    startaKurvtips(M);
+    document.getElementById("formler").innerHTML = [["dam", "Dambastun"], ["herr", "Herrbastun"]].map(function (b) {
+      return "<li><strong>" + b[1] + ":</strong> " + formelHtml(M, b[0]) + "</li>";
+    }).join("");
 
     document.getElementById("nattrader").innerHTML = [["21.45", 0], ["23.00", 1.25], ["01.00", 3.25],
       ["03.00", 5.25], ["05.00", 7.25], ["07.30", T]].map(function (r) {

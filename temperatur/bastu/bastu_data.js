@@ -7,7 +7,8 @@ window.BASTU_AVLASNINGAR = [
   { tid: "2026-12-18, omkring kl. 01.10", dam: 45, herr: 40, lage: "Efter stängning" },
   { tid: "2026-12-18, omkring kl. 01.25", dam: 44, herr: 39, lage: "Efter stängning" },
   { tid: "2026-12-18, omkring kl. 02.50", dam: 39, herr: 33, lage: "Efter stängning" },
-  { tid: "2026-12-18, omkring kl. 03.10", dam: 33, herr: 32, lage: "Efter stängning" }
+  { tid: "2026-12-18, omkring kl. 03.10", dam: 33, herr: 32, lage: "Efter stängning" },
+  { tid: "2026-12-18, omkring kl. 03.26", dam: 30, herr: 29, lage: "Efter stängning" }
 ];
 
 // Bastuaggregatens undermätare (kWh under månaden) och månadens medeltemperatur ute.

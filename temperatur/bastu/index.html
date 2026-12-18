@@ -14,7 +14,8 @@
      UPPDATERING 2026-12-18: sammanfattningen anger även kWh per dygn. Version 1.11.
      UPPDATERING 2026-12-18: avläsning kl. 03.10, avsvalning per timme och avsnittet om hur fort bastun svalnar, utan kolumnen Läge. Version 1.12.
      UPPDATERING 2026-12-18: kurvan för avsvalningen över natten (Diagram 2, Tabell 5). Version 1.13.
-     UPPDATERING 2026-12-18: kurvan utgår från 75 °C vid stängning. Version 1.14. -->
+     UPPDATERING 2026-12-18: kurvan utgår från 75 °C vid stängning. Version 1.14.
+     UPPDATERING 2026-12-18: avläsning kl. 03.26 och formlerna för kurvorna. Version 1.15. -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -75,6 +76,7 @@
   <p class="pris">Tabellen visar min räkning, det lägre värdet. Med taket 10 kWh per dygn blir en grad
     ungefär 300 kWh på en vintermånad: omkring 520 kr utan moms med normalt elpris och 1 050 kr med
     novemberpriset. <a href="../index.html#varfor">Varför det finns ett tak</a>.</p>
+  <div id="kurvtips" class="arstips" role="tooltip" hidden></div>
   <div id="arstips" class="arstips" role="tooltip" hidden></div>
   <p class="not">Peka eller tryck på ett tal för att se vad det blir på ett år. I elkolumnen är minus
     mindre el. I kronorna är en besparing positiv och en ökad kostnad negativ (röd). Priset är månadens
@@ -102,7 +104,8 @@
   <p>Efter stängning svalnar bastuerna med ungefär 3 till 4 °C per timme, och långsammare ju närmare
     utetemperaturen de kommer. Så var det i herrbastun hela natten och i dambastun fram till 02.50.
     Mellan 02.50 och 03.10 föll dambastun 6 grader på 20 minuter, ungefär 18 °C per timme, medan
-    herrbastun föll en grad. Orsaken är oklar. Möjligheter är en öppnad dörr eller lucka,
+    herrbastun föll en grad. Kl. 03.26 var det 30 grader i dambastun och 29 i herrbastun, alltså
+    ungefär 11 °C per timme i båda sedan 03.10. Orsaken är oklar. Möjligheter är en öppnad dörr eller lucka,
     ventilationen, städning eller ett gammalt värde i appen. Hur det borde svalna syns i <a href="#Diagram2">Diagram 2</a>.</p>
   <p>Det betyder tre saker för räkningen. Avsvalningen kostar ingen el, eftersom aggregaten är
     avstängda, men det som svalnat ska värmas upp igen på morgonen, och en kallare start kräver mer
@@ -160,6 +163,11 @@
     <figcaption id="Diagram2">Diagram 2. Beräknad temperatur i bastuerna efter stängning (kurvor) och avläsningarna (punkter)</figcaption>
     <div id="diagram2" class="diagram"></div>
   </figure>
+  <p class="not">Peka på en kurva, eller tryck på den, så visas formeln. Samma formler utan aggregaten
+    påslagna, där T är temperaturen i °C och t är timmar efter stängning 21.45:</p>
+  <ul id="formler" class="formler"></ul>
+  <p class="not">Formeln säger att skillnaden mot luften ute, 2 °C, minskar med samma andel varje
+    timme. Exempel kl. 03.00 (t = 5,25): dambastun 2 + 73 · e<sup>−0,1473 · 5,25</sup> ≈ 36 °C.</p>
   <div class="tabellram">
     <table>
       <caption id="Tabell5">Tabell 5. Beräknad temperatur under natten, °C</caption>
@@ -177,7 +185,8 @@
     avläsning vid 22.30 skulle visa hur de första timmarna går. Vid start 07.30 är bastuerna enligt
     kurvan nere i ungefär <span id="slut-dam">–</span> och <span id="slut-herr">–</span> °C, och det är
     därifrån aggregaten ska värma upp. Dambastun gick från ungefär 2,5 grader över kurvan kl. 02.50 till
-    ungefär 2 grader under den kl. 03.10, se <a href="#avsvalning">Hur fort bastun svalnar</a>.</p>
+    ungefär 2 grader under den kl. 03.10 och ungefär 3,6 grader under den kl. 03.26, medan
+    herrbastun då ligger ungefär 1 grad över kurvan. Se <a href="#avsvalning">Hur fort bastun svalnar</a>.</p>
 
   <h2 id="mata">Så går det att mäta</h2>
   <ul>
@@ -205,7 +214,7 @@
       <em>(Utetemperaturen.)</em></li>
   </ul>
 
-  <footer><p>Version 1.14 · 2026-12-18 · Kent Lundgren</p></footer>
+  <footer><p>Version 1.15 · 2026-12-18 · Kent Lundgren</p></footer>
 </main>
 
 <div id="meddelande" class="meddelande" role="status" hidden></div>

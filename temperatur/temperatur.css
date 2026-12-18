@@ -495,3 +495,22 @@ table.bryt td {
   stroke-width: 1.5;
   stroke-dasharray: 5 3;
 }
+
+/* Formlerna för avsvalningskurvorna. */
+.formler {
+  list-style: none;
+  padding: 0;
+}
+
+.formler li {
+  margin: 0 0 6px;
+}
+
+.kurvtraff {
+  cursor: help;
+  outline: none;
+}
+
+.kurvtraff:focus-visible {
+  stroke: rgba(20, 86, 140, .25);
+}
