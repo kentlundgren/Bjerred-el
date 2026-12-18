@@ -1,0 +1,24 @@
+// Uppgifter till bastusidan. SKAPAD 2026-12-18.
+// Ändras för hand: nya avläsningar läggs sist i BASTU_AVLASNINGAR, nya månader sist i BASTU_MANADER.
+
+// Temperaturen i bastun, avläst i appen MySentio. Grader Celsius.
+window.BASTU_AVLASNINGAR = [
+  { tid: "2026-12-18, omkring kl. 01", dam: 46, herr: 40, lage: "Efter stängning" }
+];
+
+// Bastuaggregatens undermätare (kWh under månaden) och månadens medeltemperatur ute.
+// Januari–september: Spotpris/data/avlasning_data.js (kWh per dag gånger dagar).
+// Oktober och november: data.md. Utetemperatur: ../data/temp_manad.json (Open-Meteo).
+window.BASTU_MANADER = [
+  { manad: "Januari", dagar: 31, kwh: 14729, ute: -0.9 },
+  { manad: "Februari", dagar: 28, kwh: 11839, ute: -1.0 },
+  { manad: "Mars", dagar: 31, kwh: 12760, ute: 4.8 },
+  { manad: "April", dagar: 30, kwh: 11225, ute: 6.9 },
+  { manad: "Maj", dagar: 31, kwh: 9024, ute: 11.8 },
+  { manad: "Juni", dagar: 30, kwh: 7431, ute: 17.0 },
+  { manad: "Juli", dagar: 31, kwh: 8771, ute: 18.0 },
+  { manad: "Augusti", dagar: 31, kwh: 8807, ute: 17.5 },
+  { manad: "September", dagar: 30, kwh: 10101, ute: 15.4 },
+  { manad: "Oktober", dagar: 31, kwh: 10716, ute: 11.4 },
+  { manad: "November", dagar: 30, kwh: 12590, ute: 4.2 }
+];

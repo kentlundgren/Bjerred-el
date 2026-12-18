@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="sv">
+<!-- Temperaturen i bastun och elen. Ny sida 2026-12-18, version 1.0. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Temperaturen i bastun och elen</title>
+  <meta name="description" content="Vad en grad mer eller mindre i bastun kan betyda för elförbrukningen vid Bjerreds Saltsjöbad.">
+  <link rel="stylesheet" href="../temperatur.css">
+  <link rel="stylesheet" href="bastu.css">
+</head>
+<body>
+
+<nav class="smulor" aria-label="Brödsmulor">
+  <ol>
+    <li><a href="../../index.html">Elöversikt</a></li>
+    <li><a href="../index.html">Temperatur och effekt</a></li>
+    <li aria-current="page">Bastun</li>
+  </ol>
+</nav>
+
+<main>
+  <h1 id="topp">Vad betyder bastuns temperatur för elen?</h1>
+  <p class="sammanfattning">Jag uppskattar att en grad mer eller mindre i bastun ändrar elen med
+    ungefär 5 kWh per dygn, för de två bastuerna tillsammans. Det är en överslagsräkning. Ännu finns
+    för få temperaturer från bastun för att mäta sambandet.</p>
+
+  <h2 id="avlasningar">Temperaturen i bastun</h2>
+  <p>Appen MySentio visar temperaturen just nu, så jag skriver upp värdena när jag läser av dem.</p>
+  <div class="tabellram">
+    <table>
+      <caption id="Tabell1">Tabell 1. Avläsningar, °C</caption>
+      <thead>
+        <tr><th scope="col">När</th><th scope="col">Dambastun</th><th scope="col">Herrbastun</th><th scope="col">Läge</th></tr>
+      </thead>
+      <tbody id="avlasningsrader"></tbody>
+    </table>
+  </div>
+  <p class="not">Bastun stänger 21.45. Värden efter stängning visar en bastu som svalnar, inte
+    temperaturen under badtid.</p>
+
+  <h2 id="elen">Bastuaggregatens el</h2>
+  <p>Aggregaten har egna elmätare. Kallare månader har gått åt mer el: i genomsnitt ungefär
+    <strong id="lutning">–</strong> kWh mer per dygn för varje grad kallare ute, januari–november 2026.</p>
+  <figure>
+    <figcaption id="Diagram1">Diagram 1. Bastuaggregatens el mot temperaturen ute</figcaption>
+    <div id="diagram1" class="diagram"></div>
+  </figure>
+  <p class="not">Streckad linje: genomsnittligt samband. Varmvattnet är inte med.</p>
+  <div class="tabellram">
+    <table>
+      <caption id="Tabell2">Tabell 2. Bastuaggregaten månad för månad 2026</caption>
+      <thead>
+        <tr><th scope="col">Månad</th><th scope="col">Ute, °C</th><th scope="col">kWh i månaden</th><th scope="col">kWh per dygn</th></tr>
+      </thead>
+      <tbody id="manadsrader"></tbody>
+    </table>
+  </div>
+
+  <h2 id="grad">En grad i bastun</h2>
+  <p>En bastu tappar värme ungefär i takt med skillnaden mellan temperaturen inne och ute. Delar jag
+    elen per dygn med den skillnaden får jag hur mycket varje grad kostar. Temperaturen under badtid
+    har jag inte läst av, så den är ett antagande som går att ändra.</p>
+  <p class="val"><label for="drift">Antagen temperatur i bastun, °C
+    <input type="number" id="drift" min="60" max="100" step="1" value="80" inputmode="numeric"></label></p>
+  <div class="tabellram">
+    <table>
+      <caption id="Tabell3">Tabell 3. kWh per dygn och grad. Skillnad: bastun minus ute</caption>
+      <thead>
+        <tr><th scope="col">Månad</th><th scope="col">kWh per dygn</th><th scope="col">Skillnad, °C</th><th scope="col">Per grad</th></tr>
+      </thead>
+      <tbody id="gradrader"></tbody>
+    </table>
+  </div>
+  <p class="not">Siffran är lägre än sambandet med utetemperaturen i <a href="#Diagram1">Diagram 1</a>.
+    Kalla månader kan också ha haft fler besökare, fler dörröppningar och andra uppvärmningstider, och
+    inget av det följer med när termostaten ändras.</p>
+
+  <h2 id="mata">Så går det att mäta</h2>
+  <ul>
+    <li>Läs av båda bastuerna vid stängning, en gång på natten och strax före start. Då syns hur
+      fort de svalnar.</li>
+    <li>Läs av en gång mitt i badtiden, så att antagandet i <a href="#Tabell3">Tabell 3</a> kan
+      bytas mot ett uppmätt värde.</li>
+    <li>Vill man pröva en annan temperatur: ändra ungefär 5 grader i ett par veckor, läs av
+      aggregatens mätare och jämför med veckor med liknande väder. Väntad skillnad är omkring
+      25 kWh per dygn. En enda grad försvinner i variationen mellan dagarna.</li>
+  </ul>
+
+  <h2 id="forbehall">Vad siffrorna inte säger</h2>
+  <ul>
+    <li>Räkningen i <a href="#Tabell3">Tabell 3</a> förutsätter att nästan all el till aggregaten
+      ersätter värme som försvinner. Går en del till annat blir siffran per grad lägre.</li>
+    <li>Utetemperaturen är beräknad av Open-Meteo, inte mätt vid badet.</li>
+    <li>Elva månader är få, och andra saker än temperaturen har ändrats under året.</li>
+  </ul>
+
+  <h2 id="kallor">Källor</h2>
+  <ul class="kallor">
+    <li>Open-Meteo (u.å.) <em>Historical Weather API</em>. Tillgänglig:
+      <a href="https://open-meteo.com/en/docs/historical-weather-api">https://open-meteo.com/en/docs/historical-weather-api</a> (hämtad 2026-12-14).
+      <em>(Utetemperaturen.)</em></li>
+  </ul>
+
+  <footer><p>Version 1.0 · 2026-12-18 · Kent Lundgren</p></footer>
+</main>
+
+<div id="meddelande" class="meddelande" role="status" hidden></div>
+
+<a class="corner corner-left" href="https://github.com/kentlundgren/Bjerred-el/tree/main/temperatur/bastu" target="_blank" rel="noopener">{ } GitHub</a>
+<button type="button" class="corner corner-right" id="techBtn" aria-label="Tekniköversikt">&lt;/&gt; teknik</button>
+
+<div class="modal-overlay" id="techOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="techTitel">
+    <button type="button" class="modal-stang" id="techClose" aria-label="Stäng">&times;</button>
+    <h2 id="techTitel">Hur den här sidan är byggd</h2>
+    <h3>Tekniken</h3>
+    <div class="tech-grid">
+      <div class="tech-card">
+        <h4>Ren HTML, CSS och JavaScript</h4>
+        <p>Inga bibliotek. Diagrammet ritas som SVG av sidans egen kod och sidan fungerar från fil.</p>
+      </div>
+      <div class="tech-card">
+        <h4>En liten datafil</h4>
+        <p><code>bastu_data.js</code> innehåller avläsningarna och aggregatens el. Den fylls på för hand.</p>
+      </div>
+    </div>
+    <h3>Metoden</h3>
+    <div class="tech-grid">
+      <div class="tech-card">
+        <h4>Två sätt att se på samma el</h4>
+        <p>Sambandet med utetemperaturen kommer ur elva månader. Värdet per grad i bastun är en räkning med en antagen temperatur.</p>
+      </div>
+      <div class="tech-card">
+        <h4>Temperaturen i bastun</h4>
+        <p>Avläses i appen MySentio. Historik saknas, så varje värde skrivs upp för sig.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="bastu_data.js"></script>
+<script src="bastu.js"></script>
+</body>
+</html>

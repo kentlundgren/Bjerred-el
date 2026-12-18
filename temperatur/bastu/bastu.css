@@ -1,0 +1,24 @@
+/* Bastusidan. Grunden kommer från ../temperatur.css; här bara det som är eget. */
+
+/* Gult bara på inmatning. */
+input[type="number"] {
+  width: 7em;
+  background: #fff9c4;
+  border: 1px solid #b7a94a;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 1rem;
+}
+
+/* Smal skärm: låt tabellerna bryta raderna så att alla kolumner syns. */
+@media (max-width: 560px) {
+  table {
+    font-size: .8rem;
+  }
+
+  th,
+  td {
+    white-space: normal;
+    padding: 6px 4px;
+  }
+}

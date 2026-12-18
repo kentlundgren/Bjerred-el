@@ -8,6 +8,7 @@ badet och restaurangen var för sig månad för månad, och hela anläggningen d
 | Fil | Innehåll |
 |---|---|
 | [`index.html`](https://kentlundgren.github.io/Bjerred-el/temperatur/index.html) | Sidan |
+| [`bastu/`](https://kentlundgren.github.io/Bjerred-el/temperatur/bastu/) | Temperaturen i bastun och elen (egen README) |
 | [`temperatur.css`](https://github.com/kentlundgren/Bjerred-el/blob/main/temperatur/temperatur.css) | Stil |
 | [`temperatur.js`](https://github.com/kentlundgren/Bjerred-el/blob/main/temperatur/temperatur.js) | Tabeller och diagram |
 | [`temperatur_data.js`](https://github.com/kentlundgren/Bjerred-el/blob/main/temperatur/temperatur_data.js) | Värden per dygn och per månad, skapas av skriptet |
