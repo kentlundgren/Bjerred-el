@@ -440,3 +440,34 @@ footer {
   font-size: 1.7rem;
   cursor: pointer;
 }
+
+/* Samlingssidan: staplarna som delar upp en grads skillnad. */
+.delar svg {
+  max-width: 520px;
+}
+
+.del-forlust {
+  fill: #14568c;
+  background: #14568c;
+}
+
+.del-annat {
+  fill: #c5ced7;
+  background: #c5ced7;
+}
+
+.del-vatten {
+  fill: #d0661f;
+  background: #d0661f;
+}
+
+.diagram text.del-forlust-text,
+.diagram text.del-vatten-text {
+  fill: #fff;
+  background: none;
+}
+
+table.bryt th,
+table.bryt td {
+  white-space: normal;
+}

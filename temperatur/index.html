@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="sv">
 <!-- Samlingssida om temperaturen och elen. Ny 2026-12-18 på den adress där utesidan låg
-     (utesidan finns nu i ute/). Version 1.0. -->
+     (utesidan finns nu i ute/). Version 1.0.
+     UPPDATERING 2026-12-18: förklaringen av varför en grad ute och en grad i bastun skiljer sig. Version 1.1. -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,7 +11,7 @@
   <script>
     (function () {
       var gamla = ["#svaret", "#delarna", "#dygn", "#klasser", "#kallaste", "#forbehall", "#metod",
-        "#kallor", "#flash", "#Diagram1", "#Diagram2", "#Diagram3", "#Tabell1", "#Tabell2", "#Tabell3"];
+        "#flash", "#Diagram1", "#Diagram2", "#Diagram3", "#Tabell1", "#Tabell2", "#Tabell3"];
       if (gamla.indexOf(location.hash) !== -1 || location.search.indexOf("flash=") !== -1) {
         location.replace("ute/index.html" + location.search + location.hash);
       }
@@ -47,7 +48,7 @@
     i bastun, som har måltemperaturen 75 °C.</p>
 
   <div class="tabellram">
-    <table>
+    <table class="bryt">
       <caption id="Tabell1">Tabell 1. En grads skillnad, kWh per dygn (ungefär)</caption>
       <thead>
         <tr><th scope="col">Vad som ändras</th><th scope="col">kWh per dygn</th><th scope="col">Grund</th></tr>
@@ -60,8 +61,68 @@
     </table>
   </div>
   <p class="not">Hela badet är bastuaggregaten och varmvattnet. De två första raderna visar vad som har
-    följt med kylan, till exempel kan besöken också ha ändrats. Den sista är en räkning som ännu inte är
-    mätt.</p>
+    följt med kylan. Den sista är en räkning som ännu inte är mätt. <a href="#varfor">Varför skiljer
+    det så mycket?</a></p>
+
+  <h2 id="varfor">Varför 14 ute men bara 5,5 i bastun?</h2>
+  <p>En grad i bastun och en grad ute låter som samma sak. Men när jag vrider på termostaten ändras en
+    enda sak, och när det blir kallare ute ändras flera på en gång.</p>
+  <p><strong>En grad i bastun.</strong> Bastun är 75 °C och luften ute i snitt ungefär 10 °C, alltså
+    65 graders skillnad. En grad till gör skillnaden 1,5 % större. Aggregaten drar ungefär 353 kWh per
+    dygn, och 1,5 % av det är drygt 5 kWh.</p>
+  <p><strong>En grad ute.</strong> Samma 5 kWh finns med, och till dem kommer två delar till. Elmätarna
+    visar hur det fördelade sig 2026:</p>
+
+  <figure>
+    <figcaption id="Diagram1">Diagram 1. En grads skillnad, kWh per dygn</figcaption>
+    <div class="diagram delar">
+      <svg viewBox="0 0 360 134" role="img" aria-label="En grad varmare i bastun ger 5,4 kWh per dygn. En grad kallare ute ger 14,8, varav 5,4 samma värmeförlust, 4,1 annat i bastun och 5,3 varmvatten.">
+        <text x="0" y="16">1 °C varmare i bastun: 5,4</text>
+        <rect class="del-forlust" x="0" y="24" width="124.2" height="34"/>
+        <text x="62.1" y="46" text-anchor="middle" class="del-forlust-text">5,4</text>
+        <text x="0" y="84">1 °C kallare ute: 14,8</text>
+        <rect class="del-forlust" x="0" y="92" width="124.2" height="34"/>
+        <text x="62.1" y="114" text-anchor="middle" class="del-forlust-text">5,4</text>
+        <rect class="del-annat" x="124.2" y="92" width="94.3" height="34"/>
+        <text x="171.3" y="114" text-anchor="middle" class="del-annat-text">4,1</text>
+        <rect class="del-vatten" x="218.5" y="92" width="121.9" height="34"/>
+        <text x="279.4" y="114" text-anchor="middle" class="del-vatten-text">5,3</text>
+      </svg>
+    </div>
+  </figure>
+  <p class="forklaring not"><span><span class="ruta del-forlust"></span> värmeförlusten i bastun</span>
+    <span><span class="ruta del-annat"></span> annat i bastun, oförklarat</span>
+    <span><span class="ruta del-vatten"></span> varmvattnet</span></p>
+
+  <div class="tabellram">
+    <table class="bryt">
+      <caption id="Tabell2">Tabell 2. Vad en grad kallare ute består av, 2026</caption>
+      <thead>
+        <tr><th scope="col">Del</th><th scope="col">kWh per dygn</th><th scope="col">Följer med bastutermostaten?</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Värmeförlusten i bastun</th><td>5,4</td><td>ja</td></tr>
+        <tr><th scope="row">Annat i bastuaggregaten</th><td>4,1</td><td>troligen inte</td></tr>
+        <tr><th scope="row">Varmvattnet</th><td>5,3</td><td>nej</td></tr>
+        <tr><th scope="row">Summa, hela badet</th><td>14,8</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="not">14,8 gäller januari–november 2026, då bastu och varmvatten kan skiljas åt. För alla 22
+    månader blir det ungefär 14. Aggregaten tillsammans följde kylan med 9,5 kWh per grad, varmvattnet
+    med 5,3. Delningen av aggregatens 9,5 i två rader är min räkning, inte en mätning.</p>
+
+  <h3 id="annat">Vad är de 4,1?</h3>
+  <p>Det vet jag inte. Två förklaringar har jag kunnat pröva:</p>
+  <ul>
+    <li><strong>Fler badare när det är kallt?</strong> Nej. Inpasseringarna låg på 140–185 per dygn
+      januari–november 2026 och följde inte temperaturen.</li>
+    <li><strong>Längre öppet på vintern?</strong> Det räcker inte. Öppettiderna kortades 1 maj 2026, men
+      räknar jag bara maj–november följer aggregaten fortfarande kylan med ungefär 10 kWh per grad.</li>
+  </ul>
+  <p>Kvar finns till exempel blåsten vid havet, hur länge dörrarna står öppna, fukten och när
+    uppvärmningen börjar. Inget av det är mätt. Skulle något av det visa sig bero på bastuns temperatur,
+    blir en grad i bastun värd mer än 5,4.</p>
 
   <h2 id="ute">Utetemperaturen</h2>
   <p>Månad för månad och dygn för dygn, med kalla dagar och effekttoppar.
@@ -71,7 +132,20 @@
   <p>Vad det kostar eller sparar att ändra måltemperaturen, avläsningar och hur man kan mäta.
     <a href="bastu/index.html">Vad betyder bastuns temperatur för elen?</a></p>
 
-  <footer><p>Version 1.0 · 2026-12-18 · Kent Lundgren</p></footer>
+  <h2 id="kallor">Källor</h2>
+  <ul class="kallor">
+    <li>Bjerreds Saltsjöbad (2026a) <em>Inpasseringar</em>. Tillgänglig:
+      <a href="https://kentlundgren.github.io/foreningar/BjerredsSaltsjobad/inpasseringar/">inpasseringssidan</a> (hämtad 2026-12-18).
+      <em>(Besöken per månad.)</em></li>
+    <li>Bjerreds Saltsjöbad (2026b) <em>Månadsdata för elen</em>. Tillgänglig:
+      <a href="https://github.com/kentlundgren/Bjerred-el/blob/main/data.md">data.md på GitHub</a> (hämtad 2026-12-18).
+      <em>(Badets och aggregatens el.)</em></li>
+    <li>Open-Meteo (u.å.) <em>Historical Weather API</em>. Tillgänglig:
+      <a href="https://open-meteo.com/en/docs/historical-weather-api">https://open-meteo.com/en/docs/historical-weather-api</a> (hämtad 2026-12-14).
+      <em>(Utetemperaturen.)</em></li>
+  </ul>
+
+  <footer><p>Version 1.1 · 2026-12-18 · Kent Lundgren</p></footer>
 </main>
 
 <div id="meddelande" class="meddelande" role="status" hidden></div>
