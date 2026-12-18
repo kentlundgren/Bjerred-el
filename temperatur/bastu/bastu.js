@@ -2,6 +2,7 @@
 // UPPDATERING 2026-12-18: per månad, valbar förbrukning och elpris, årsvärden vid pekning.
 // UPPDATERING 2026-12-18: tabellen för ändrad måltemperatur.
 // UPPDATERING 2026-12-18: avsvalningen i grader per timme i Tabell 2.
+// UPPDATERING 2026-12-18: kurvan för avsvalningen över natten (Diagram 2, Tabell 5).
 (function () {
   "use strict";
 
@@ -59,6 +60,77 @@
         "</td><td>" + takt(a, fore, "dam") + "</td><td>" + takt(a, fore, "herr") +
         "</td></tr>";
     }).join("");
+  }
+
+  // Kurvan för en bastu: temperatur efter t timmar från stängning.
+  function kurva(m, s, t) {
+    return m.ute + (s.start - m.ute) * Math.exp(-s.k * t);
+  }
+
+  // Timmar från stängning 21.45 till en avläsning, ur klockslaget i texten. Efter midnatt räknas
+  // klockslaget som nästa dygn.
+  function efterStangning(tid) {
+    var m = /kl\. (\d\d)\.(\d\d)/.exec(tid);
+    if (!m) { return null; }
+    var c = +m[1] + +m[2] / 60;
+    return (c < 12 ? c + 24 : c) - 21.75;
+  }
+
+  function natt() {
+    var M = window.BASTU_MODELL;
+    var T = M.timmar;
+    var x = function (t) { return 52 + t / T * 640; };
+    var y = function (v) { return 300 - v / 70 * 260; };
+    var svg = '<svg viewBox="0 0 720 395" role="img" aria-label="Beräknad temperatur i dambastun och ' +
+      'herrbastun från stängning 21.45 till start 07.30, med avläsningarna.">';
+    for (var v = 0; v <= 70; v += 10) {
+      svg += '<line x1="52" x2="692" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#d5dde5"/>' +
+        '<text x="44" y="' + (y(v) + 5) + '" text-anchor="end">' + v + "</text>";
+    }
+    [["22.00", 0.25], ["00.00", 2.25], ["02.00", 4.25], ["04.00", 6.25], ["06.00", 8.25]].forEach(function (k) {
+      svg += '<text x="' + x(k[1]) + '" y="322" text-anchor="middle">' + k[0] + "</text>";
+    });
+    svg += '<text x="4" y="16">°C</text>' +
+      '<text x="372" y="346" text-anchor="middle">Klockslag, natten efter stängning</text>' +
+      '<line x1="' + x(0) + '" x2="' + x(0) + '" y1="34" y2="300" stroke="#8695a4"/>' +
+      '<text x="' + (x(0) + 5) + '" y="32">21.45 stängning</text>' +
+      '<line x1="' + x(T) + '" x2="' + x(T) + '" y1="34" y2="300" stroke="#8695a4"/>' +
+      '<text x="' + (x(T) - 5) + '" y="32" text-anchor="end">07.30 start</text>' +
+      '<line x1="52" x2="692" y1="' + y(M.ute) + '" y2="' + y(M.ute) + '" stroke="#8695a4" stroke-dasharray="2 4"/>' +
+      '<text x="' + (x(T) - 5) + '" y="' + (y(M.ute) - 6) + '" text-anchor="end">ute ' + M.ute + " °C</text>";
+    [["dam", "#14568c"], ["herr", "#d0661f"]].forEach(function (b) {
+      var punkter = [];
+      for (var t = 0; t < T; t += 0.25) { punkter.push(x(t) + "," + y(kurva(M, M[b[0]], t))); }
+      punkter.push(x(T) + "," + y(kurva(M, M[b[0]], T)));
+      svg += '<polyline fill="none" stroke="' + b[1] + '" stroke-width="2.5" points="' + punkter.join(" ") + '"/>';
+    });
+    AVLASNINGAR.forEach(function (a) {
+      var t = efterStangning(a.tid);
+      if (t === null || t < 0 || t > T) { return; }
+      [["dam", "#14568c"], ["herr", "#d0661f"]].forEach(function (b) {
+        svg += '<circle cx="' + x(t) + '" cy="' + y(a[b[0]]) + '" r="5" fill="' + b[1] + '" stroke="#fff" stroke-width="1.5"><title>' +
+          (b[0] === "dam" ? "Dambastun " : "Herrbastun ") + a.tid + ": " + a[b[0]] + " °C, beräknat " +
+          tal(kurva(M, M[b[0]], t), 1) + " °C</title></circle>";
+      });
+    });
+    svg += '<line x1="52" x2="82" y1="372" y2="372" stroke="#14568c" stroke-width="2.5"/>' +
+      '<text x="88" y="377">dambastun</text>' +
+      '<line x1="200" x2="230" y1="372" y2="372" stroke="#d0661f" stroke-width="2.5"/>' +
+      '<text x="236" y="377">herrbastun</text>' +
+      '<circle cx="358" cy="372" r="5" fill="#8695a4"/><text x="370" y="377">avläsning</text>';
+    document.getElementById("diagram2").innerHTML = svg + "</svg>";
+
+    document.getElementById("nattrader").innerHTML = [["21.45", 0], ["23.00", 1.25], ["01.00", 3.25],
+      ["03.00", 5.25], ["05.00", 7.25], ["07.30", T]].map(function (r) {
+      return '<tr><th scope="row">' + r[0] + "</th><td>" + tal(kurva(M, M.dam, r[1])) + "</td><td>" +
+        tal(kurva(M, M.herr, r[1])) + "</td></tr>";
+    }).join("");
+    document.getElementById("halvtid-dam").textContent = tal(Math.LN2 / M.dam.k, 1);
+    document.getElementById("halvtid-herr").textContent = tal(Math.LN2 / M.herr.k, 1);
+    document.getElementById("start-dam").textContent = tal(M.dam.start);
+    document.getElementById("start-herr").textContent = tal(M.herr.start);
+    document.getElementById("slut-dam").textContent = tal(kurva(M, M.dam, T));
+    document.getElementById("slut-herr").textContent = tal(kurva(M, M.herr, T));
   }
 
   function tabellManader() {
@@ -256,6 +328,7 @@
   tabellAvlasningar();
   tabellManader();
   diagram();
+  natt();
   tabellGrad();
   fyllVal();
   tabellAndring();

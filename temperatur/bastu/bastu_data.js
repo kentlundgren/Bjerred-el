@@ -26,3 +26,15 @@ window.BASTU_MANADER = [
   { manad: "Oktober", dagar: 31, kwh: 10716, ute: 11.4 },
   { manad: "November", dagar: 30, kwh: 12590, ute: 4.2 }
 ];
+
+// Avsvalningen över natten efter stängning 21.45 till start 07.30 (9,75 timmar).
+// Kurvan är temperatur = ute + (start - ute) * exp(-k * timmar sedan stängning). Värdena är
+// anpassade 2026-12-18 med minsta kvadrat på ln(temperatur - ute) till nattens avläsningar
+// (dambastun utan kl. 03.10) och ändras inte när nya avläsningar kommer, så att de kan jämföras
+// med kurvan. "start" är den temperatur kurvan ger vid stängning, inte en mätning.
+window.BASTU_MODELL = {
+  ute: 2,
+  timmar: 9.75,
+  dam: { start: 61.1, k: 0.0924 },
+  herr: { start: 58.0, k: 0.1156 }
+};
