@@ -1,5 +1,6 @@
 // Temperaturen och eleffekten 2026. Version 2.0, 2026-12-14.
 // UPPDATERING 2026-12-14: badet och restaurangen var för sig per månad (undermätarna).
+// UPPDATERING 2026-12-18: sammanfattningen anger även kWh per timme och per månad.
 (function () {
   "use strict";
 
@@ -182,8 +183,11 @@
     var utan = linje(MANADER.filter(function (p) { return p.manad !== "2026-01" && p.manad !== "2026-02"; }), "rest");
     document.getElementById("svaret").textContent =
       "Temperaturen påverkar främst badet. Varje grad kallare månad har i snitt gett badet cirka " +
-      tal(-bad.k) + " kWh mer per dygn, restaurangen cirka " + tal(-rest.k) +
-      " kWh. Utan januari och februari 2026 syns nästan inget samband för restaurangen.";
+      tal(-bad.k) + " kWh mer per dygn, det vill säga cirka " + tal(-bad.k / 24, 1) +
+      " kWh per timme och cirka " + tal(Math.round(-bad.k * 30 / 10) * 10) +
+      " kWh på en månad. För restaurangen är det cirka " + tal(-rest.k) + " kWh per dygn (" +
+      tal(-rest.k / 24, 1) + " per timme, cirka " + tal(Math.round(-rest.k * 30 / 10) * 10) +
+      " på en månad). Utan januari och februari 2026 syns nästan inget samband för restaurangen.";
     document.getElementById("grad").textContent =
       "Förklaringsgraden (1 betyder att temperaturen följer skillnaderna mellan månaderna helt, 0 inte " +
       "alls) är " + tal(bad.r2, 2) + " för badet och " + tal(rest.r2, 2) + " för restaurangen, och " +
