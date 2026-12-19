@@ -19,7 +19,8 @@
      UPPDATERING 2026-12-14: utetemperatur i Tabell 3 (Open-Meteo). Version 1.10.
      UPPDATERING 2026-12-14: länk till sidan om temperaturen. Version 1.11.
      UPPDATERING 2026-12-14: förtydligat vad måndagar och tisdagar innehåller. Version 1.12.
-     UPPDATERING 2026-12-19: länk till overslag/ (jämförelse med ett grovt överslag). Version 1.13. -->
+     UPPDATERING 2026-12-19: länk till overslag/ (jämförelse med ett grovt överslag). Version 1.13.
+     UPPDATERING 2026-12-19: "Se också"-ruta överst och länk i "Så är det räknat". Version 1.14. -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -55,9 +56,10 @@
     olika scenarier: hur mycket lägre elkostnaden skulle kunna bli om badet under en begränsad
     tid med höga elpriser öppnade senare än 07.30, med oförändrad stängning 22.00.
     Dagens öppettider gäller.</p>
-  <p>Ett grovt överslag, borttagna timmar delat på öppna timmar gånger kostnaden, ger ofta högre belopp
-    än den här modellen. Hur de två hänger ihop går jag igenom i
-    <a href="overslag/">Från ett grovt överslag till en uppmätt modell</a>.</p>
+  <p class="sammanfattning"><strong>Se också:</strong>
+    <a href="overslag/">Från ett grovt överslag till en uppmätt modell</a>. Ett grovt överslag, borttagna
+    timmar delat på öppna timmar gånger kostnaden, ger ofta högre belopp än den här modellen. Sidan går igenom
+    skillnaden steg för steg, med öppning 12.00 och 14.00 som exempel.</p>
 
   <section class="val" aria-label="Val">
     <label>Öppningstid
@@ -203,6 +205,9 @@
     badet 06.00, så jämförelsen med de tidigare månaderna är ungefärlig.</p>
 
   <h2 id="metod">Så är det räknat</h2>
+  <p>Jämför gärna med ett grovt överslag på
+    <a href="overslag/#trappan">Från ett grovt överslag till en uppmätt modell</a>, som visar i fyra steg varför
+    modellen ger lägre belopp.</p>
   <ol class="steg">
     <li>Förbrukningen timme för timme kommer ur elmätaren för hela anläggningen
       (<a href="https://github.com/kentlundgren/Bjerred-el/blob/main/Kraftringen/Forbrukning/El_Parkalleb_15_Bjarred_Jan_Nov_2026.xlsx">mätfilen för 2026</a>).</li>
@@ -254,7 +259,7 @@
       <em>(Utetemperaturen i <a href="#Tabell3">Tabell 3</a>.)</em></li>
   </ul>
 
-  <footer><p>Version 1.13 · 2026-12-19 · Kent Lundgren</p></footer>
+  <footer><p>Version 1.14 · 2026-12-19 · Kent Lundgren</p></footer>
 </main>
 
 <div id="meddelande" class="meddelande" role="status" hidden></div>

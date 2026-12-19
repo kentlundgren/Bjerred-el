@@ -16,6 +16,7 @@ Siffrorna bygger på mätdata och antaganden, är inte kvalitetssäkrade och ska
 | [`bygg_profiler.py`](https://github.com/kentlundgren/Bjerred-el/blob/main/oppettider/bygg_profiler.py) | Bygger datafilen: `python bygg_profiler.py` |
 | [`og-oppettider.jpg`](https://kentlundgren.github.io/Bjerred-el/oppettider/og-oppettider.jpg), [`bygg_og_bild.py`](https://github.com/kentlundgren/Bjerred-el/blob/main/oppettider/bygg_og_bild.py) | Delningsbilden och skriptet som ritar den: `python bygg_og_bild.py` |
 | [`PRD.md`](https://github.com/kentlundgren/Bjerred-el/blob/main/oppettider/PRD.md) | Krav, metod och öppna frågor |
+| [`overslag/`](https://kentlundgren.github.io/Bjerred-el/oppettider/overslag/) | Från ett grovt överslag till den uppmätta modellen ([README](https://github.com/kentlundgren/Bjerred-el/blob/main/oppettider/overslag/README.md)) |
 
 Direktlänk till ett scenario:
 [öppna 12.00](https://kentlundgren.github.io/Bjerred-el/oppettider/?oppnar=12:00&manad=2026-11#besparing).
