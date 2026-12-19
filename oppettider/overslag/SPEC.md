@@ -1,6 +1,6 @@
 # SPEC: från ett grovt överslag till den uppmätta modellen
 
-Version 0.1 · 2026-12-19 · utkast för gemensam granskning · Kent Lundgren
+Version 0.2 · 2026-12-19 · utkast för gemensam granskning · Kent Lundgren
 
 Specifikation för sidan `oppettider/overslag/`. Sidan visar steg för steg hur ett överslag
 (timmar × kostnad per timme) skiljer sig från den uppmätta modellen på
@@ -61,8 +61,6 @@ Alla indata är gula fält på sidan. Förvalen gör att sidan visar ett fullst�
 | Underlag för HE:s metod | HE:s uppskattning, 70 000 kr | HE:s uppskattning eller räknat ur fakturan (kWh × månadens pris) | HE:s tal är en uppskattning |
 | Kronor för underlaget | inklusive moms (HE:s tal antas vara det) | inklusive eller exklusive moms | Antagande, ska bekräftas |
 | Öppna timmar i dag (T) | 14,5 timmar per dag | 13–14,5 timmar per dag. 13 är HE:s tal | Webbplatsen 14,5, HE 13 |
-| Förbrukning i underlaget | bastu plus varmvatten, 15 498 kWh | bastu plus varmvatten eller bara bastu (12 590 kWh) | Mätt (mätarställningar) |
-| Visa belopp | exklusive moms | exklusive moms först, inklusive moms bredvid | Förval |
 
 Direktlänk: valen ligger i adressen, till exempel `?oppnar=12:00&manad=2026-11&forv=1#trappan`.
 
@@ -103,7 +101,7 @@ Kronor: `kr = Σ ((idag[i] − ny[i]) / 2 × (spot[⌊i/2⌋] + avgifter) / 100)
 
 ### 4.3 Hur kedjan visas (trappan)
 
-Fyra staplar i Diagram 1 och en tabell (Tabell 3), per vald öppning:
+Fem staplar i Diagram 1 och en tabell (Tabell 2 på sidan), per vald öppning:
 
 1. **HE:s metod** (4.1)
 2. **Efter nattnivån** (steg b)
@@ -204,7 +202,7 @@ flera dygn, kan skilja de två åt (PRD avsnitt 4.4 och 7).
 - **Förvärmning mindre än 0,5 timme:** inte ett val.
 - **Månader med 30 eller 31 dagar:** dagsvärdet multipliceras med månadens dagar (`dagar` i datafilen).
 - **Månad utan mätdata:** inte valbar. Januari–april hade öppning 06.00 och har en annan profil.
-- **Underlag med bara bastu:** U blir 12 590 kWh (och kronor i samma andel, 81 %).
+- **Underlag:** kWh är alltid bastu plus varmvatten i vald månad (`kwhBad`). "HE:s uppskattning" är bara valbart för november och slår över till fakturan för andra månader.
 - **T mindre än timmarna som tas bort:** stoppas med en förklaring.
 
 ## 9. Facit för testet
@@ -239,14 +237,17 @@ Raden för 08.30 är en kontroll mot huvudsidan (255 kWh per månad, troligt vä
 
 ## 10. Sidans ordning
 
-1. **Frågan** (avsnitt 1) och ett kort svar med två tal: HE:s metod och den uppmätta modellen.
-2. **En rad om timmarna:** "Öppnar kl 12 = 4,5 timmar bort, uppvärmningen startar 11.00".
-3. **Så har HE räknat** (Tabell 4), med frågan till HE om 13 timmar och momsen.
-4. **Trappan** (Diagram 1, Tabell 3): fyra steg från HE:s metod till det troliga värdet.
-5. **Uppvärmningen** (Tabell 5) och dubbel försiktighet (avsnitt 6).
-6. **Indata i gult** (Tabell 2): öppnar, förvärmning, andel som sparas, månad (pris), underlag, moms.
-7. **Dygnsdiagram** för vald öppning, samma som på huvudsidan.
-8. **Antaganden, mätt och antaget** (Tabell 6) och källor.
+Sidans tabeller numreras i läsordning (Tabell 1–4 på sidan) och följer inte numren i den här filen.
+
+1. **Frågan** (avsnitt 1).
+2. **Förutsättningar** i gula fält (Tabell 2 i den här filen), med knappar för HE:s två alternativ och en rad om timmarna:
+   "Öppnar 12.00: 4,5 timmar bort, uppvärmningen startar 11.00".
+3. **Kort svar:** en mening och tre tal (HE:s metod, uppmätt modell i kr och i kWh).
+4. **Så har HE räknat** (Tabell 1 på sidan).
+5. **Trappan** (Diagram 1, Tabell 2 på sidan): fem staplar från HE:s metod till det troliga värdet.
+6. **Uppvärmningen** (Tabell 3 på sidan) och dubbel försiktighet (avsnitt 6).
+7. **Dygnsdiagram** (Diagram 2) för vald öppning. Till skillnad från huvudsidan utan pekning.
+8. **Mätt och antaget** (Tabell 4 på sidan), frågor till HE och källor.
 
 Alla valda värden räknas om direkt. Varje rubrik, tabell och diagram har ett stabilt `#`-ankare.
 Hörnlänkarna `{ } GitHub` och `</> teknik`, versionsrad och brödsmulor kopieras från `Presentationer/Nr1/` och
@@ -263,7 +264,7 @@ Hörnlänkarna `{ } GitHub` och `</> teknik`, versionsrad och brödsmulor kopier
 | 1 | Vad avser HE:s 13 öppna timmar? | Fråga HE. Sidan visar hans tal som de står och räknar även med webbplatsens 14,5 timmar |
 | 2 | Är HE:s 70 000 kr inklusive moms? | Antas vara det. Fråga HE |
 | 3 | Är 5,5 timmar för kl 12 avsett som det står? | Visa båda (Tabell 4) |
-| 4 | Ska varmvattnet ingå i underlaget? | Ja som förval (HE:s 70 000 kr), med val "bara bastu" |
+| 4 | Ska varmvattnet ingå i underlaget? | Ja (HE:s 70 000 kr och `kwhBad`). Ett val för bara bastu finns inte, eftersom varmvatten saknas per månad |
 | 5 | Ska priset för andra månader än november gälla med novembers profil? | Nej. Månaden styr både pris och profil |
 
 ## 12. Test och acceptans
@@ -277,4 +278,5 @@ Hörnlänkarna `{ } GitHub` och `</> teknik`, versionsrad och brödsmulor kopier
 
 ## Ändringslogg
 
+- 0.2 (2026-12-19): sidan byggd. Valen "förbrukning i underlaget" och "visa belopp" utgår, sidans ordning och tabellnumrering beskrivs, underlaget för HE:s metod är bara valbart för november.
 - 0.1 (2026-12-19): första utkastet.

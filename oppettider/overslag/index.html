@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="sv">
+<!-- Från ett grovt överslag till en uppmätt modell: vad sparar senare öppning? Ny sida 2026-12-19, version 1.0.
+     Bygger på SPEC.md i samma mapp. Beräkningen ligger i kalkyl.js och testas av test_overslag.js. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Från ett grovt överslag till en uppmätt modell: senare öppning och elkostnad</title>
+  <meta name="description" content="Ett grovt överslag om vad senare öppning sparar i elkostnad, jämfört med en modell som bygger på uppmätt förbrukning. Bara en analys, inget är beslutat.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:title" content="Senare öppning och elkostnad: överslag mot uppmätt modell">
+  <meta property="og:description" content="Bara en analys, inget är beslutat. Steg för steg från ett grovt överslag till en modell som bygger på uppmätt förbrukning.">
+  <meta property="og:url" content="https://kentlundgren.github.io/Bjerred-el/oppettider/overslag/">
+  <link rel="stylesheet" href="overslag.css">
+</head>
+<body>
+
+<nav class="smulor" aria-label="Brödsmulor">
+  <ol>
+    <li><a href="../../index.html">Elöversikt</a></li>
+    <li><a href="../index.html">Scenarioanalys</a></li>
+    <li aria-current="page">Från överslag till mätdata</li>
+  </ol>
+</nav>
+
+<main>
+  <h1 id="topp">Från ett grovt överslag till en uppmätt modell: vad sparar senare öppning?</h1>
+  <p class="ingress"><strong>Det här är bara en analys. Inget är beslutat.</strong> Sidan går igenom ett
+    grovt överslag steg för steg och jämför det med den modell som bygger på uppmätt förbrukning på
+    <a href="../index.html">Scenarioanalys: vad skulle ändrade öppettider betyda för elkostnaden?</a>.
+    Beloppen visas exklusive moms, och beloppen inklusive moms står bredvid.</p>
+
+  <h2 id="fragan">Frågan</h2>
+  <blockquote>
+    <p><span class="fk" tabindex="0" data-f="HE är den förkortning som används för den som gjorde överslaget.">HE</span>
+      har gjort ett grovt överslag. Bastun har 13 öppna timmar om dagen, alltså 390 timmar i månaden.
+      Föreningens andel av novemberräkningen uppskattas till cirka 70 000 kr. Om bastun är stängd
+      till kl 14 blir det 7,5 öppna timmar om dagen (225 timmar i månaden), och besparingen blir
+      cirka 26 000 kr i månaden. Om den är stängd till kl 12 blir besparingen cirka 30 000 kr i månaden.
+      Är tänkesättet rätt?</p>
+  </blockquote>
+  <p>Tänkesättet pekar åt rätt håll: senare öppning sparar el. Överslaget räknar däremot varje borttagen
+    timme som en genomsnittlig timme, och det ger i praktiken ett högsta tak. Nedan går jag igenom det
+    i fyra steg, och du kan själv ändra förutsättningarna.</p>
+
+  <h2 id="forutsattningar">Förutsättningar</h2>
+  <p class="not">Gula fält går att ändra. Förvalen visar ett fullständigt exempel för november 2026.</p>
+  <section class="val" aria-label="Förutsättningar">
+    <label>Öppnar
+      <select id="oppnar"></select>
+    </label>
+    <label>Värmen sätts på före öppning
+      <select id="forvarmning">
+        <option value="0.5">30 minuter</option>
+        <option value="1" selected>1 timme</option>
+        <option value="1.5">1,5 timmar</option>
+      </select>
+    </label>
+    <label>Andel som sparas
+      <select id="andel">
+        <option value="0.5">50 % (försiktigt)</option>
+        <option value="0.6">60 %</option>
+        <option value="0.75" selected>75 % (troligt)</option>
+        <option value="0.9">90 %</option>
+        <option value="1">100 % (högt)</option>
+      </select>
+    </label>
+    <label>Förbrukning och priser för
+      <select id="manad"></select>
+    </label>
+    <label>Öppna timmar per dag i dag
+      <select id="timmar">
+        <option value="14.5" selected>14,5 timmar (07.30–22.00, webbplatsen)</option>
+        <option value="13">13 timmar (HE:s antagande)</option>
+      </select>
+    </label>
+    <label>Underlag för HE:s metod
+      <select id="underlag">
+        <option value="he" selected>HE:s uppskattning, 70 000 kr i november</option>
+        <option value="faktura">Räknat ur fakturan: kWh × månadens pris</option>
+      </select>
+    </label>
+    <label>HE:s 70 000 kr är
+      <select id="moms">
+        <option value="inkl" selected>inklusive moms</option>
+        <option value="exkl">exklusive moms</option>
+      </select>
+    </label>
+  </section>
+  <p class="knappar">Prova HE:s två alternativ:
+    <button type="button" id="kl12">Öppnar kl 12</button>
+    <button type="button" id="kl14">Öppnar kl 14</button></p>
+  <p id="timrad" class="sammanfattning"></p>
+
+  <h2 id="svar">Kort svar</h2>
+  <p id="sammanfattning" class="sammanfattning">Kräver JavaScript.</p>
+  <div class="nyckeltal">
+    <div><span class="stort" id="nk1">–</span><span>kr per månad exkl. moms, HE:s metod</span></div>
+    <div><span class="stort" id="nk2">–</span><span>kr per månad exkl. moms, uppmätt modell, troligt</span></div>
+    <div><span class="stort" id="nk3">–</span><span>kWh per månad, uppmätt modell, troligt</span></div>
+  </div>
+  <p class="not" id="spann"></p>
+
+  <h2 id="he">Så har HE räknat</h2>
+  <p>Metoden är: besparing = borttagna timmar ÷ öppna timmar × underlaget. Tabell 1 visar HE:s tal så som de
+    står, och samma metod med dagens öppning 07.30.</p>
+  <div class="tabellram">
+    <table>
+      <caption id="Tabell1">Tabell 1. HE:s metod med olika timmar, kronor per månad</caption>
+      <thead>
+        <tr>
+          <th scope="col">Rad</th>
+          <th scope="col">Timmar som tas bort, per dag</th>
+          <th scope="col">Öppna timmar kvar, per dag</th>
+          <th scope="col">Så räknat</th>
+          <th scope="col">Kronor exkl. moms</th>
+          <th scope="col">Kronor inkl. moms</th>
+        </tr>
+      </thead>
+      <tbody id="herader"></tbody>
+    </table>
+  </div>
+  <p class="not">Besparingen är positiv när scenariot är billigare. Rad 1 och 2 ger samma belopp, eftersom båda räknar på
+    5,5 timmar. Kvarvarande kostnad vid 225 öppna timmar blir 225 / 390 × 70 000 = 40 400 kr, och besparingen
+    alltså 29 600 kr inklusive moms.</p>
+
+  <h2 id="trappan">Från HE:s metod till det troliga värdet</h2>
+  <p>Tabell 2 och Diagram 1 går från HE:s siffra till det troliga värdet i fyra steg.</p>
+  <ol class="steg">
+    <li><strong>HE:s metod.</strong> Varje borttagen timme räknas som en genomsnittlig timme: underlaget delat på de öppna timmarna.</li>
+    <li><strong>Uppmätt förbrukning under samma timmar.</strong> Vad anläggningen faktiskt drog en måndag eller tisdag mellan 07.30 och den nya öppningen.
+      Den ligger nära HE:s siffra, så timmarna i sig skiljer inte mycket.</li>
+    <li><strong>Över <span class="fk" tabindex="0" data-f="Förbrukningen när badet är stängt, till exempel kylar, pumpar och annat som går dygnet runt. Mätt som medeleffekt under natten, i kW.">nattnivån</span>.</strong>
+      En del av förbrukningen finns kvar även när badet är stängt. Den faller inte bort.</li>
+    <li><strong>Med uppvärmningen som kommer tillbaka.</strong> Bastun ska värmas upp inför öppning. Uppvärmningstoppen kl 07–08 flyttas till den nya starten, den försvinner inte.</li>
+    <li><strong>Troligt värde.</strong> Andelen som sparas (förvald 75 %): en kallare bastu tar igen en del senare.</li>
+  </ol>
+  <div class="tabellram">
+    <table>
+      <caption id="Tabell2">Tabell 2. Fyra steg från HE:s metod till det troliga värdet, per månad</caption>
+      <thead>
+        <tr>
+          <th scope="col">Steg</th>
+          <th scope="col">kWh per månad</th>
+          <th scope="col">Kronor exkl. moms</th>
+          <th scope="col">Kronor inkl. moms</th>
+          <th scope="col">Andel av HE:s metod</th>
+        </tr>
+      </thead>
+      <tbody id="trapprader"></tbody>
+    </table>
+  </div>
+  <p class="not">Kronorna är avrundade till hela hundratal. Underlaget i steg 1 är bastu och varmvatten, medan den uppmätta
+    profilen gäller hela anläggningen en måndag eller tisdag (restaurangen stängd). Därför är steg 2 en kontroll av timmarna,
+    inte en delsumma av steg 1.</p>
+  <figure>
+    <figcaption id="Diagram1">Diagram 1. Sparade kWh per månad, steg för steg</figcaption>
+    <div id="diagram1" class="diagram"></div>
+    <p class="not">Stapel 1 är HE:s metod, stapel 5 det troliga värdet i den uppmätta modellen.</p>
+  </figure>
+
+  <h2 id="uppvarmning">Uppvärmningen: när startar bastun?</h2>
+  <p>I dag startar bastun omkring 30 minuter före öppning, alltså 07.00 vid öppning 07.30 (toppen kl 07–08 syns i timvärdena).
+    Efter en längre stängning är bastun kallare och behöver värmas längre. Hur mycket längre är inte mätt, därför är
+    <span class="fk" tabindex="0" data-f="Tiden mellan att aggregaten slås på och att badet öppnar. I dag omkring 30 minuter.">förvärmningen</span>
+    ett val: 30 minuter, 1 timme (förval) eller 1,5 timmar. Tabell 3 visar hur starttiden följer öppningen.</p>
+  <div class="tabellram">
+    <table>
+      <caption id="Tabell3">Tabell 3. Uppvärmningens starttid och besparing, troligt värde per månad</caption>
+      <thead>
+        <tr>
+          <th scope="col">Öppnar</th>
+          <th scope="col">Förvärmning</th>
+          <th scope="col">Uppvärmningen startar</th>
+          <th scope="col">Aggregaten av extra, timmar per dag</th>
+          <th scope="col">kWh per månad</th>
+          <th scope="col">Kronor exkl. moms</th>
+        </tr>
+      </thead>
+      <tbody id="starttider"></tbody>
+    </table>
+  </div>
+  <p class="not">Förvärmningen och andelen som sparas fångar delvis samma sak: att värme tas igen efter en kall start.
+    Tillsammans ger de ett försiktigt spann. Mätning av bastuns temperatur vid stängning och strax före start kan skilja de två åt.</p>
+
+  <h2 id="dygn">Ett dygn före och efter</h2>
+  <figure>
+    <figcaption id="Diagram2">Diagram 2. Effekt över dygnet, i dag och med vald öppning, måndagar och tisdagar (kW)</figcaption>
+    <div id="diagram2" class="diagram"></div>
+    <p class="not">Grå linje: uppmätt effekt i dag. Blå linje: beräknad effekt med vald öppning, före andelen som sparas.
+      Mellan den nya uppvärmningsstarten och dagens starttid ligger effekten på nattnivån.</p>
+  </figure>
+
+  <h2 id="matt">Vad som är mätt och vad som är antaget</h2>
+  <div class="tabellram">
+    <table>
+      <caption id="Tabell4">Tabell 4. Mätt, hämtat ur faktura och antaget</caption>
+      <thead>
+        <tr><th scope="col">Uppgift</th><th scope="col">Status</th><th scope="col">Källa</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Bastu 12 590 kWh och varmvatten 2 908 kWh i november 2026</th><td>Mätt</td><td><a href="https://github.com/kentlundgren/Bjerred-el/blob/main/data.md">Mätarställningar, data.md</a></td></tr>
+        <tr><th scope="row">Priser: spot 277,69, nät 29,88, skatt 36,00, rörliga 5,59 och påslag 2,50 öre per kWh</th><td>Ur faktura</td><td><a href="../../Kraftringen/Fakturor/202611_Kraftringen_Nov_2026_3228066506.pdf">Kraftringens faktura 3228066506</a></td></tr>
+        <tr><th scope="row">Förbrukning timme för timme, per veckodag och månad</th><td>Mätt</td><td><a href="https://github.com/kentlundgren/Bjerred-el/tree/main/Kraftringen/Forbrukning">Kraftringens timvärden</a></td></tr>
+        <tr><th scope="row">Förvärmning 30 minuter</th><td>Mätt (toppen kl 07–08)</td><td>Timvärdena</td></tr>
+        <tr><th scope="row">Förvärmning längre än 30 minuter</th><td>Antaget</td><td><a href="https://github.com/kentlundgren/Bjerred-el/blob/main/oppettider/PRD.md">PRD.md, avsnitt 4.4</a></td></tr>
+        <tr><th scope="row">Andel som sparas, 50–100 %</th><td>Antaget</td><td><a href="https://github.com/kentlundgren/Bjerred-el/blob/main/oppettider/PRD.md">PRD.md, avsnitt 4.2</a></td></tr>
+        <tr><th scope="row">70 000 kr och 13 öppna timmar per dag</th><td>HE:s uppskattning</td><td>Inte bekräftat, se frågorna nedan</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="fragor">Några saker jag undrar över</h2>
+  <ul>
+    <li>Vad avser de 13 timmarna? Om bastun öppnar 08.30 och stänger 21.30 stämmer 7,5 öppna timmar efter kl 14, men webbplatsen
+      anger öppet 07.30–22.00.</li>
+    <li>Är 70 000 kr inklusive moms? Det är förvalet här. Bastu och varmvatten kostade i november cirka 68 000 kr inklusive moms
+      (15 498 kWh × 4,40 kr).</li>
+    <li>Gäller 5,5 timmar per dag även för öppning kl 12? Med dagens öppning 07.30 tas 4,5 timmar bort.</li>
+  </ul>
+
+  <h2 id="kallor">Källor</h2>
+  <ul class="kallor">
+    <li>Bjerreds Saltsjöbad (u.å.) <em>Badet</em>. Tillgänglig:
+      <a href="https://bjerredskallbadhus.se/badet/">https://bjerredskallbadhus.se/badet/</a> (hämtad 2026-10-15).
+      <em>(Dagens öppettider.)</em></li>
+    <li>Elpriset just nu (u.å.) <em>Spotpriser, elområde SE4</em>. Tillgänglig:
+      <a href="https://www.elprisetjustnu.se/">https://www.elprisetjustnu.se/</a> (hämtad 2026-12-05).
+      <em>(Spotpris per timme.)</em></li>
+    <li>Kraftringen (2026) <em>Fakturor till Föreningen Bjerreds Saltsjöbad, maj–november</em>. Tillgänglig:
+      <a href="https://github.com/kentlundgren/Bjerred-el/tree/main/Kraftringen/Fakturor">GitHub</a> (hämtad 2026-12-13).
+      <em>(Avgifter per kWh.)</em></li>
+    <li>Kraftringen (2026) <em>Timvärden för förbrukning, januari–november</em>. Tillgänglig:
+      <a href="https://github.com/kentlundgren/Bjerred-el/tree/main/Kraftringen/Forbrukning">GitHub</a> (hämtad 2026-12-13).
+      <em>(Profilen per timme.)</em></li>
+  </ul>
+
+  <footer><p>Version 1.0 · 2026-12-19 · Kent Lundgren</p></footer>
+</main>
+
+<div id="meddelande" class="meddelande" role="status" hidden></div>
+
+<a class="corner corner-left" href="https://github.com/kentlundgren/Bjerred-el/tree/main/oppettider/overslag" target="_blank" rel="noopener">{ } GitHub</a>
+<button type="button" class="corner corner-right" id="techBtn" aria-label="Tekniköversikt">&lt;/&gt; teknik</button>
+
+<div class="modal-overlay" id="techOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="techTitel">
+    <button type="button" class="modal-stang" id="techClose" aria-label="Stäng">&times;</button>
+    <h2 id="techTitel">Hur den här sidan är byggd</h2>
+    <h3>Tekniken</h3>
+    <div class="tech-grid">
+      <div class="tech-card">
+        <h4>Ren HTML, CSS och JavaScript</h4>
+        <p>Inga ramverk eller bibliotek. Diagrammen ritas som SVG av sidans egen kod, och ingen data skickas någonstans.</p>
+      </div>
+      <div class="tech-card">
+        <h4>Beräkningen är skild från sidan</h4>
+        <p><code>kalkyl.js</code> innehåller formlerna utan DOM, och <code>node test_overslag.js</code> jämför dem med facit i <code>SPEC.md</code>. Datan är samma fil som huvudsidan använder.</p>
+      </div>
+    </div>
+    <h3>Metoden</h3>
+    <div class="tech-grid">
+      <div class="tech-card">
+        <h4>Specifikation först</h4>
+        <p>Formler, indata, gränsfall och facit står i <a href="https://github.com/kentlundgren/Bjerred-el/blob/main/oppettider/overslag/SPEC.md">SPEC.md</a> innan sidan byggdes.</p>
+      </div>
+      <div class="tech-card">
+        <h4>Mätt profil, antagen andel</h4>
+        <p>Profilen är mätt. Förvärmning längre än 30 minuter och andelen som sparas är antaganden.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../oppettider_data.js"></script>
+<script src="kalkyl.js"></script>
+<script src="overslag.js"></script>
+</body>
+</html>

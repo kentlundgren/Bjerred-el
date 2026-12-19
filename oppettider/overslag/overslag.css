@@ -1,0 +1,77 @@
+/* Från överslag till uppmätt modell. Version 1.0, 2026-12-19.
+   Grunden (ram, tabeller, diagram, hörn, modal) delas med huvudsidan. */
+@import url("../oppettider.css");
+
+blockquote {
+  margin: 12px 0;
+  padding: 2px 14px;
+  border-left: 4px solid #aab7c4;
+  background: #f4f6f8;
+}
+
+.ingress {
+  font-size: 1.05rem;
+}
+
+.steg li {
+  margin-bottom: 6px;
+}
+
+.knappar button {
+  border: 1px solid #14568c;
+  background: #fff;
+  color: #14568c;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: .95rem;
+  cursor: pointer;
+}
+
+.knappar button:hover,
+.knappar button:focus {
+  background: #eaf3fb;
+}
+
+/* Förklaring vid hovring, fokus och tryck. */
+.fk {
+  position: relative;
+  border-bottom: 1px dotted #14568c;
+  cursor: help;
+}
+
+.fk::after {
+  content: attr(data-f);
+  position: absolute;
+  left: 0;
+  bottom: 125%;
+  z-index: 20;
+  width: max-content;
+  max-width: 260px;
+  background: #1c2833;
+  color: #fff;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: .8rem;
+  font-weight: 400;
+  line-height: 1.35;
+  display: none;
+}
+
+.fk:hover::after,
+.fk:focus::after {
+  display: block;
+}
+
+.diagram .rubrik {
+  font-size: 14px;
+}
+
+@media (max-width: 560px) {
+  .fk::after {
+    max-width: 200px;
+  }
+
+  .diagram .rubrik {
+    font-size: 19px;
+  }
+}

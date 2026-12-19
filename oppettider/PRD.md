@@ -1,6 +1,6 @@
 # PRD: simulering av kortare öppettider på badet
 
-Version 0.19 · 2026-12-14 · utkast för gemensam planering · Kent Lundgren
+Version 0.20 · 2026-12-19 · utkast för gemensam planering · Kent Lundgren
 
 Inga ändrade öppettider är beslutade. Dokumentet beskriver ett räkneverktyg.
 
@@ -315,6 +315,7 @@ testerna kan jämföra mot.
 
 ## Ändringslogg
 
+- 0.20 (2026-12-19): sidan 1.13 länkar till [`overslag/`](overslag/README.md), som går igenom ett grovt överslag mot modellen (specifikation i `overslag/SPEC.md`).
 - 0.19 (2026-12-14): sidan 1.12. Måndagar och tisdagar innehåller även restaurangens dygnet runt-förbrukning. Badets del mäts med undermätare för två bastuaggregat och varmvatten.
 - 0.18 (2026-12-14): sidan 1.11 länkar till den nya sidan om temperaturen och eleffekten (`temperatur/`).
 - 0.17 (2026-12-14): sidan 1.10. Tabell 3 visar utetemperaturen (Open-Meteo, 55,72 N 13,03 Ö) de tio högsta timmarna.
