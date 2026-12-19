@@ -5,6 +5,11 @@
 Uppskattning av sparade kWh och kronor om badet öppnar senare än 07.30. Sammanställd av Kent Lundgren.
 Siffrorna bygger på mätdata och antaganden, är inte kvalitetssäkrade och ska kontrolleras mot källan.
 
+**Se också:** [Från ett grovt överslag till en uppmätt modell](https://kentlundgren.github.io/Bjerred-el/oppettider/overslag/)
+([README](https://github.com/kentlundgren/Bjerred-el/blob/main/oppettider/overslag/README.md) och
+[specifikation](https://github.com/kentlundgren/Bjerred-el/blob/main/oppettider/overslag/SPEC.md)).
+Sidan går igenom ett grovt överslag, borttagna timmar delat på öppna timmar gånger kostnaden, steg för steg mot modellen här.
+
 ## Filer
 
 | Fil | Innehåll |

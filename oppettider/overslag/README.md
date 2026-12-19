@@ -15,6 +15,7 @@ Beloppen visas exklusive moms, med inklusive moms bredvid. Inget om öppettidern
 | [`overslag.js`](https://github.com/kentlundgren/Bjerred-el/blob/main/oppettider/overslag/overslag.js) | Val, tabeller och diagram |
 | [`kalkyl.js`](https://github.com/kentlundgren/Bjerred-el/blob/main/oppettider/overslag/kalkyl.js) | Beräkningen utan DOM |
 | [`test_overslag.js`](https://github.com/kentlundgren/Bjerred-el/blob/main/oppettider/overslag/test_overslag.js) | Test mot facit i SPEC: `node test_overslag.js` |
+| [`og-overslag.jpg`](https://kentlundgren.github.io/Bjerred-el/oppettider/overslag/og-overslag.jpg), [`bygg_og_bild.py`](https://github.com/kentlundgren/Bjerred-el/blob/main/oppettider/overslag/bygg_og_bild.py) | Delningsbilden och skriptet som ritar den: `python bygg_og_bild.py` |
 | [`SPEC.md`](https://github.com/kentlundgren/Bjerred-el/blob/main/oppettider/overslag/SPEC.md) | Formler, indata, gränsfall och facit |
 
 Datan kommer från [`../oppettider_data.js`](https://github.com/kentlundgren/Bjerred-el/blob/main/oppettider/oppettider_data.js), samma fil som scenarioanalysen använder.
