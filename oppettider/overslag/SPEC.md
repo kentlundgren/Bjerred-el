@@ -1,6 +1,6 @@
 # SPEC: från ett grovt överslag till den uppmätta modellen
 
-Version 0.2 · 2026-12-19 · utkast för gemensam granskning · Kent Lundgren
+Version 0.3 · 2026-12-19 · utkast för gemensam granskning · Kent Lundgren
 
 Specifikation för sidan `oppettider/overslag/`. Sidan visar steg för steg hur ett överslag
 (timmar × kostnad per timme) skiljer sig från den uppmätta modellen på
@@ -92,6 +92,12 @@ Profilen har 48 halvtimmar, där halvtimme `i` hör till timme `⌊i/2⌋`, och 
 | b | `a − N × h` | Bara det som ligger över nattnivån |
 | c | `Σ (idag[i] − ny[i]) / 2`, där `ny[i] = N` för de `2s` halvtimmarna från halvtimme 14, och toppen (07.00–08.00) återkommer vid uppvärmningens nya start | Med uppvärmningen som kommer tillbaka |
 | d | `c × f` | Troligt värde (andel som sparas) |
+
+Steg c delas i två ytor, som Diagram 2 visar: **sparas** (grön, halvtimmar där dagens effekt är högre än scenariots) och
+**tillkommer** (orange, halvtimmar där scenariots effekt är högre, det vill säga uppvärmningstoppen som flyttas).
+`sparas − tillkommer = steg c`. November 2026, öppnar 12.00, förvärmning 1 timme: sparas 3 552 kWh per månad
+(118,4 kWh per dag), tillkommer 822 kWh per månad (27,4 kWh per dag), skillnaden 2 730 kWh per månad, och med
+f = 0,75 blir det 2 047 kWh per månad.
 
 Månadsvärde = dagsvärde × antal dagar i månaden. Steg c är identiskt med `rakna(...).kwh` på huvudsidan och
 ska ge samma tal. Steg c är högsta besparingen (f = 1).
@@ -278,5 +284,6 @@ Hörnlänkarna `{ } GitHub` och `</> teknik`, versionsrad och brödsmulor kopier
 
 ## Ändringslogg
 
+- 0.3 (2026-12-19): steg c delas i ytorna sparas och tillkommer (Diagram 2), med facit.
 - 0.2 (2026-12-19): sidan byggd. Valen "förbrukning i underlaget" och "visa belopp" utgår, sidans ordning och tabellnumrering beskrivs, underlaget för HE:s metod är bara valbart för november.
 - 0.1 (2026-12-19): första utkastet.

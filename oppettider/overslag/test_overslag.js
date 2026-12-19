@@ -56,6 +56,12 @@ he.forEach(function (r) {
   nara(t + ", kr inkl. moms", x.kr * K.MOMS, r[3], 1);
 });
 
+// Ytorna i Diagram 2 (SPEC 4.2): sparas minus tillkommer = steg c. Facit för 12.00, förvärmning 1 timme.
+var y = K.profilsteg(m, 4.5, 1, 0.75);
+nara("sparas, 12.00/1 timme (kWh per månad)", y.ytor.spar, 3552, 1);
+nara("tillkommer, 12.00/1 timme (kWh per månad)", y.ytor.till, 822, 1);
+nara("sparas minus tillkommer = steg c", y.ytor.spar - y.ytor.till, y.c.kwh, 0.001);
+
 // Gränsfall
 assert.strictEqual(K.profilsteg(m, 0, 0.5, 0.75).c.kwh, 0, "öppnar 07.30 ger 0");
 assert.strictEqual(K.profilsteg(m, 0.5, 1, 0.75).c.kwh, 0, "förvärmning minus 0,5 timme minst lika stor som h ger 0");

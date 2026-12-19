@@ -1,4 +1,4 @@
-/* Från överslag till uppmätt modell. Version 1.0, 2026-12-19.
+/* Från överslag till uppmätt modell. Version 1.1, 2026-12-19.
    Grunden (ram, tabeller, diagram, hörn, modal) delas med huvudsidan. */
 @import url("../oppettider.css");
 
@@ -74,4 +74,14 @@ blockquote {
   .diagram .rubrik {
     font-size: 19px;
   }
+}
+
+.diagram .gronText {
+  fill: #14502a;
+  font-weight: 700;
+}
+
+.diagram .orangeText {
+  fill: #8a3f12;
+  font-weight: 700;
 }

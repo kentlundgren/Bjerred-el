@@ -1,4 +1,5 @@
-// Beräkningskärna för oppettider/overslag/. Version 1.0, 2026-12-19.
+// Beräkningskärna för oppettider/overslag/. Version 1.1, 2026-12-19.
+// UPPDATERING 2026-12-19: profilsteg ger även ytorna sparas och tillkommer (Diagram 2). Version 1.1.
 // Ren funktionsfil utan DOM, så att test_overslag.js kan köra den i Node.
 // Formlerna står i SPEC.md (avsnitt 4). Profilen är medel för måndagar och tisdagar i månaden,
 // 24 timvärden i kW, och uppvärmningen startar i halvtimme 14 (07.00).
@@ -57,15 +58,22 @@
       b.kwh += (p.idag[i] - m.natt) / 2;
       b.kr += (p.idag[i] - m.natt) / 2 * pris(m, i);
     }
+    var spar = 0;   // grön yta i Diagram 2: el som faller bort, kWh per dag
+    var till = 0;   // orange yta: el som tillkommer när uppvärmningstoppen flyttas, kWh per dag
     for (i = 0; i < 48; i++) {
       var s = (p.idag[i] - p.ny[i]) / 2;
       c.kwh += s;
       c.kr += s * pris(m, i);
+      if (s > 0) { spar += s; } else { till -= s; }
     }
     function dagar(x, andel) {
       return { kwh: x.kwh * m.dagar * andel, kr: x.kr * m.dagar * andel };
     }
-    return { a: dagar(a, 1), b: dagar(b, 1), c: dagar(c, 1), d: dagar(c, f), profil: p };
+    // Sparas minus tillkommer = steg c (högsta besparingen), per månad.
+    return {
+      a: dagar(a, 1), b: dagar(b, 1), c: dagar(c, 1), d: dagar(c, f), profil: p,
+      ytor: { spar: spar * m.dagar, till: till * m.dagar, sparDag: spar, tillDag: till }
+    };
   }
 
   // HE:s metod (SPEC 4.1): underlaget fördelas jämnt över dagens öppna timmar.

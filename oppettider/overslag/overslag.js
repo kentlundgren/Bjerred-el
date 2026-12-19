@@ -1,4 +1,5 @@
-// Från överslag till uppmätt modell. Version 1.0, 2026-12-19.
+// Från överslag till uppmätt modell. Version 1.1, 2026-12-19.
+// UPPDATERING 2026-12-19: Diagram 2 visar ytorna sparas (grön) och tillkommer (orange) med kWh. Version 1.1.
 // Beräkningen ligger i kalkyl.js (OVERSLAG), data i ../oppettider_data.js.
 // Valen ligger i adressen, så att en länk visar samma scenario.
 (function () {
@@ -153,28 +154,64 @@
     el("diagram1").innerHTML = ut;
   }
 
+  // Diagram 2: grå linje i dag, blå linje med vald öppning. Grön yta = el som faller bort (sparas),
+  // orange yta = el som tillkommer när uppvärmningstoppen flyttas. Sparas minus tillkommer = steg c.
   function diagramDygn(L) {
     var p = L.steg.profil;
     var b = 640, hojd = 300, vm = 50, hm = 14, bt = 40;
     var topp = Math.ceil(Math.max.apply(null, p.idag) / 20) * 20;
-    var x = function (i) { return vm + i * (b - vm - hm) / 47; };
+    var x = function (i) { return vm + i * (b - vm - hm) / 48; };
     var y = function (v) { return hojd - bt - v / topp * (hojd - bt - 20); };
-    function linje(vard, farg) {
-      return "<polyline fill=\"none\" stroke=\"" + farg + "\" stroke-width=\"3\" points=\"" +
-        vard.map(function (v, i) { return x(i).toFixed(1) + "," + y(v).toFixed(1); }).join(" ") + "\"/>";
+    function trappa2(vard, farg, bredd) {
+      var pkt = [];
+      vard.forEach(function (v, i) { pkt.push(x(i).toFixed(1) + "," + y(v).toFixed(1), x(i + 1).toFixed(1) + "," + y(v).toFixed(1)); });
+      return "<polyline fill=\"none\" stroke=\"" + farg + "\" stroke-width=\"" + bredd + "\" points=\"" + pkt.join(" ") + "\"/>";
     }
-    var ut = "<svg viewBox=\"0 0 " + b + " " + hojd + "\" role=\"img\" aria-label=\"Effekt över dygnet i dag och med vald öppning\">";
+    var ut = "<svg viewBox=\"0 0 " + b + " " + hojd + "\" role=\"img\" aria-label=\"Effekt över dygnet i dag och med vald öppning, med sparad och tillkommande el markerad\">";
     for (var g = 0; g <= topp; g += 20) {
       ut += "<line x1=\"" + vm + "\" y1=\"" + y(g) + "\" x2=\"" + (b - hm) + "\" y2=\"" + y(g) + "\" stroke=\"#e1e6eb\"/>";
       ut += svgText(vm - 6, y(g) + 5, Math.round(g), "end", "rubrik");
     }
     for (var t = 0; t <= 24; t += 4) {
-      ut += svgText(x(Math.min(47, t * 2)) + (t === 24 ? -8 : 0), hojd - bt + 22, (t < 10 ? "0" : "") + t, "middle", "rubrik");
+      ut += svgText(x(t * 2) + (t === 24 ? -8 : 0), hojd - bt + 22, (t < 10 ? "0" : "") + t, "middle", "rubrik");
     }
-    ut += linje(p.idag, "#8a96a3") + linje(p.ny, "#14568c");
+    // Ytor, en halvtimme i taget
+    var gron = [], orange = [];
+    p.idag.forEach(function (v, i) {
+      var diff = v - p.ny[i];
+      if (Math.abs(diff) < 0.01) { return; }
+      var farg = diff > 0 ? "#8fd19e" : "#f2a477";
+      ut += "<rect x=\"" + x(i).toFixed(1) + "\" y=\"" + y(Math.max(v, p.ny[i])).toFixed(1) + "\" width=\"" +
+        (x(i + 1) - x(i)).toFixed(1) + "\" height=\"" + (Math.abs(y(v) - y(p.ny[i]))).toFixed(1) + "\" fill=\"" + farg + "\"/>";
+      (diff > 0 ? gron : orange).push({ i: i, diff: Math.abs(diff), mitt: (v + p.ny[i]) / 2 });
+    });
+    ut += trappa2(p.idag, "#8a96a3", 5) + trappa2(p.ny, "#14568c", 3);
+    function plats(lista) {
+      var tot = 0, xs = 0;
+      lista.forEach(function (e) { tot += e.diff; xs += (e.i + 0.5) * e.diff; });
+      return tot ? xs / tot : 0;
+    }
+    if (gron.length) {
+      ut += svgText(x(plats(gron)), y(topp * 0.3), "sparas", "middle", "rubrik gronText");
+    }
+    if (orange.length) {
+      var oi = plats(orange);
+      var hogerut = x(oi) < b - 150;
+      ut += svgText(x(oi) + (hogerut ? 22 : -22), y(p.ny[Math.round(oi - 0.5)]) + 4, "tillkommer", hogerut ? "start" : "end", "rubrik orangeText");
+    }
     ut += "<text x=\"" + (b / 2) + "\" y=\"" + (hojd - 6) + "\" text-anchor=\"middle\" class=\"rubrik\">Klockan (timme)</text>";
     ut += "</svg>";
     el("diagram2").innerHTML = ut;
+
+    // Räkningen under diagrammet
+    var y2 = L.steg.ytor;
+    var netto = y2.spar - y2.till;
+    el("ytor").innerHTML =
+      "<span class=\"ruta gron\"></span> <strong>Sparas:</strong> " + tio(y2.spar) + " kWh per månad (" + tal(y2.sparDag) +
+      " kWh per dag) &nbsp; <span class=\"ruta orange\"></span> <strong>Tillkommer:</strong> " + tio(y2.till) + " kWh per månad (" +
+      tal(y2.tillDag) + " kWh per dag).<br>" +
+      "Sparas minus tillkommer = <strong>" + tio(netto) + " kWh per månad</strong> (högsta värdet, steg 4 i Tabell 2). " +
+      "Med andelen " + Math.round(L.f * 100) + " % blir det <strong>" + tio(netto * L.f) + " kWh per månad</strong>, det troliga värdet.";
   }
 
   function rita() {

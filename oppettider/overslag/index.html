@@ -2,6 +2,7 @@
 <html lang="sv">
 <!-- Från ett grovt överslag till en uppmätt modell: vad sparar senare öppning? Ny sida 2026-12-19, version 1.0.
      UPPDATERING 2026-12-19: delningsbild (og-overslag.jpg, bygg_og_bild.py). Version 1.1.
+     UPPDATERING 2026-12-19: Diagram 2 med gröna och orange ytor och räkning i kWh. Version 1.2.
      Bygger på SPEC.md i samma mapp. Beräkningen ligger i kalkyl.js och testas av test_overslag.js. -->
 <head>
   <meta charset="utf-8">
@@ -197,8 +198,11 @@
   <figure>
     <figcaption id="Diagram2">Diagram 2. Effekt över dygnet, i dag och med vald öppning, måndagar och tisdagar (kW)</figcaption>
     <div id="diagram2" class="diagram"></div>
+    <p id="ytor" class="sammanfattning"></p>
     <p class="not">Grå linje: uppmätt effekt i dag. Blå linje: beräknad effekt med vald öppning, före andelen som sparas.
-      Mellan den nya uppvärmningsstarten och dagens starttid ligger effekten på nattnivån.</p>
+      Grön yta är el som faller bort: mellan den nya uppvärmningsstarten och dagens starttid ligger effekten på nattnivån.
+      Orange yta är el som tillkommer: uppvärmningstoppen flyttas till den nya starten och blir inte mindre.
+      Ytorna är kWh per dag, och räkningen ovan gäller en månad.</p>
   </figure>
 
   <h2 id="matt">Vad som är mätt och vad som är antaget</h2>
@@ -245,7 +249,7 @@
       <em>(Profilen per timme.)</em></li>
   </ul>
 
-  <footer><p>Version 1.1 · 2026-12-19 · Kent Lundgren</p></footer>
+  <footer><p>Version 1.2 · 2026-12-19 · Kent Lundgren</p></footer>
 </main>
 
 <div id="meddelande" class="meddelande" role="status" hidden></div>
