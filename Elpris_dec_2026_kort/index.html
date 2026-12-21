@@ -6,6 +6,7 @@
   TILLFÄLLIG, skapad 2026-12-21. Rena HTML/CSS/JS-filer (elpris_dec_kort.css, elpris_dec_kort.js), inga bibliotek, ingen server.
 
   UPPDATERING 2026-12-21: Första versionen (1.0).
+  UPPDATERING 2026-12-21: November visas efter en paus och är starkt röd, december ljusare röd. Version 1.1.
 -->
 <html lang="sv">
 <head>
@@ -42,7 +43,7 @@
     <div id="scen" class="scen-ram">
       <div id="flash" class="flash" aria-hidden="true"></div>
       <div id="diagram" class="diagram" role="img" aria-label="Animerat stapeldiagram: spotpriset i SE4 per månad januari till november 2026 ligger mellan 66,55 och 264,01 öre/kWh. December, dag 1–21, är 238,72 öre/kWh. Rekordmånaden augusti 2022 var 304,99."></div>
-      <div id="stortal" class="stortal" aria-hidden="true"><span class="stortal-tal" id="stortal-tal">0</span><span class="stortal-enhet">öre/kWh</span></div>
+      <div id="stortal" class="stortal" aria-hidden="true"><span class="stortal-tal" id="stortal-tal">0</span><span class="stortal-enhet" id="stortal-enhet">öre/kWh</span></div>
     </div>
     <p id="rubrik-dyn" class="rubrik-dyn" aria-live="polite">&nbsp;</p>
     <p class="jamfor">December hittills ligger 10&nbsp;% under november (264,01 öre/kWh) men 52&nbsp;% över oktober (157,30). Det är 3,7 gånger så mycket som i december 2025 (64,88). November slutade under rekordet från augusti 2022.</p>
@@ -75,8 +76,8 @@
     <h3 class="tech-section-title">Tekniken</h3>
     <div class="tech-grid">
       <div class="tech-card"><h3>Vanlig HTML, CSS och JavaScript</h3><p>Tre filer, <code>index.html</code>, <code>elpris_dec_kort.css</code> och <code>elpris_dec_kort.js</code>. Inga bibliotek och inget byggsteg.</p></div>
-      <div class="tech-card"><h3>Diagrammet är SVG</h3><p>Staplarna ritas av koden och växer med CSS-övergångar (<code>transform: scaleY</code>). Decemberstapeln har en egen övergång som slår över toppen.</p></div>
-      <div class="tech-card"><h3>Tidslinje i JavaScript</h3><p>En async-funktion kör stegen i ordning: en månad i taget, rekordlinjen, sedan december. "Spela igen" avbryter och startar om, och "Hoppa över" visar slutläget direkt.</p></div>
+      <div class="tech-card"><h3>Diagrammet är SVG</h3><p>Staplarna ritas av koden och växer med CSS-övergångar (<code>transform: scaleY</code>). Novemberstapeln har en egen övergång som slår över toppen.</p></div>
+      <div class="tech-card"><h3>Tidslinje i JavaScript</h3><p>En async-funktion kör stegen i ordning: en månad i taget, rekordlinjen, november efter en paus och sist december. "Spela igen" avbryter och startar om, och "Hoppa över" visar slutläget direkt.</p></div>
       <div class="tech-card"><h3>Hänsyn till rörelsekänslighet</h3><p>Om webbläsaren är inställd på minskad rörelse (<code>prefers-reduced-motion</code>) visas slutläget direkt, utan animation.</p></div>
       <div class="tech-card"><h3>Ingen data skickas</h3><p>Sidan pratar inte med någon server och sparar ingenting hos besökaren.</p></div>
       <div class="tech-card"><h3>Delningsbilden</h3><p>Bilden <code>og-elpris-dec-kort.jpg</code> (1200×630) är diagrammets slutläge. Den byggs av <code>bygg_og_bild_dec_kort.py</code> med Pillow.</p></div>

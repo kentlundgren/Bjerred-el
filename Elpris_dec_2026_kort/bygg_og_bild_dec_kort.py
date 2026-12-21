@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-bygg_og_bild_dec_kort.py (version 1.0, SKAPAD 2026-12-21)
+bygg_og_bild_dec_kort.py (version 1.1, SKAPAD 2026-12-21)
 
 Bygger delningsbilden og-elpris-dec-kort.jpg (1200 x 630 px) för sidan Elpris_dec_2026_kort/index.html. Bilden är slutläget av sidans
 animerade diagram: spotpriset i SE4 januari–december 2026 (december = dag 1–21) och rekordlinjen för augusti 2022 (304,99).
@@ -27,6 +27,7 @@ DAMPAD = (170, 183, 195)
 RUTNAT = (58, 74, 92)
 BLA = (86, 160, 220)
 ROD = (231, 76, 60)
+ROD_LJUS = (240, 150, 138)
 
 FONT_FETT = r"C:\Windows\Fonts\segoeuib.ttf"
 FONT_VANLIG = r"C:\Windows\Fonts\segoeui.ttf"
@@ -76,11 +77,13 @@ def main():
     for i, v in enumerate(SE4):
         cx = x0 + steg * i + steg / 2
         dec = i == n - 1
-        d.rectangle([cx - bw / 2, y_av(v), cx + bw / 2, y_botten], fill=ROD if dec else BLA)
+        d.rectangle([cx - bw / 2, y_av(v), cx + bw / 2, y_botten], fill=ROD_LJUS if dec else (ROD if i == n - 2 else BLA))
         d.text((cx, y_botten + 10), KORT[i], font=font(22), fill=LJUS, anchor="mt")
         if dec:
-            d.text((cx, y_av(v) - 8), fmt(v), font=font(32, True), fill=ROD, anchor="ms")
-        elif i >= n - 3:
+            d.text((cx, y_av(v) - 8), fmt(v), font=font(32, True), fill=ROD_LJUS, anchor="ms")
+        elif i == n - 2:
+            d.text((cx - 8, y_av(v) - 8), fmt(v), font=font(32, True), fill=ROD, anchor="ms")
+        elif i == n - 3:
             d.text((cx, y_av(v) - 8), fmt(v), font=font(22), fill=LJUS, anchor="ms")
     d.text((x0 + steg * (n - 1) + steg / 2, y_botten + 36), "dag 1–21", font=font(18), fill=ROD, anchor="mt")
 
@@ -90,7 +93,7 @@ def main():
     d.text((x0 + 8, yr - 6), "Rekord: augusti 2022, " + fmt(REKORD) + " öre/kWh", font=font(24, True), fill=ROD, anchor="ls")
 
     # Poängen i tomrummet ovanför de blå staplarna
-    d.text((x0 + 20, 340), "Fortsatt dyrt", font=font(76, True), fill=LJUS, anchor="ls")
+    d.text((x0 + 20, 340), "Lite lägre i december", font=font(58, True), fill=LJUS, anchor="ls")
     d.text((x0 + 22, 390), "21 dagar in i december, öre/kWh", font=font(34), fill=DAMPAD, anchor="ls")
 
     d.text((60, 596), "Bjerreds Saltsjöbad  ·  Kent Lundgren  ·  Källor: elbruk.se och elprisetjustnu.se (utan moms)", font=font(21), fill=DAMPAD)

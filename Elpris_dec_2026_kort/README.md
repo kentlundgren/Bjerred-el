@@ -2,9 +2,9 @@
 
 - **Live:** [https://kentlundgren.github.io/Bjerred-el/Elpris_dec_2026_kort/](https://kentlundgren.github.io/Bjerred-el/Elpris_dec_2026_kort/)
 
-Version 1.0 · 2026-12-21
+Version 1.1 · 2026-12-21
 
-Ett diagram över spotpriset i SE4 januari–november 2026 pekas ut en månad i taget, rekordet från augusti 2022 (304,99 öre/kWh) ritas in och sist kommer decemberstapeln (238,72 öre/kWh, dag 1–21). Byggd på [novembersidan](https://kentlundgren.github.io/Bjerred-el/Elpris_nov_2026_kort/).
+Ett diagram över spotpriset i SE4 januari–november 2026 pekas ut en månad i taget, rekordet från augusti 2022 (304,99 öre/kWh) ritas in, sedan kommer november efter en paus (264,01 öre/kWh, starkt röd) och sist december (238,72 öre/kWh, dag 1–21, ljusare röd). Byggd på [novembersidan](https://kentlundgren.github.io/Bjerred-el/Elpris_nov_2026_kort/).
 
 Januari–november kommer från Elbruk. December till och med den 21 är räknat ur kvartspriserna hos Elprisetjustnu, eftersom Elbruks decembersiffra även tar med kommande dygn som redan har publicerats. För 1–22 december ger de båda källorna 236,99 respektive 237,04 öre/kWh.
 

@@ -4,6 +4,7 @@
   Gult används inte (inga inmatningsfält). Rött markerar december (pågående månad) och rekordlinjen, blått övriga månader.
 
   UPPDATERING 2026-12-21: Första versionen (1.0), byggd på novembersidans stilmall.
+  UPPDATERING 2026-12-21: November starkt röd med egen övergång, december ljusare röd. Version 1.1.
 */
 
 :root {
@@ -16,6 +17,7 @@
   --bla: #2a7fc4;
   --bla-mork: #14507f;
   --rod: #d9392b;
+  --rod-ljus: #ec877c;
   --notis-bg: #e3f0fb;
   --notis-kant: #2a7fc4;
   --notis-text: #0b3d66;
@@ -53,8 +55,9 @@ a { color: #0b5a9a; }
 .stapel { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); transition: transform 460ms cubic-bezier(.2, .8, .3, 1); }
 .stapel.visas { transform: scaleY(1); }
 .stapel.aktiv { fill: var(--bla-mork) !important; }
-.stapel.dec { fill: var(--rod); }
-.stapel.dec.visas { transition: transform 760ms cubic-bezier(.15, 1.45, .3, 1); filter: drop-shadow(0 0 10px rgba(217, 57, 43, .85)); }
+.stapel.nov { fill: var(--rod); }
+.stapel.dec { fill: var(--rod-ljus); }
+.stapel.nov.visas { transition: transform 760ms cubic-bezier(.15, 1.45, .3, 1); filter: drop-shadow(0 0 10px rgba(217, 57, 43, .85)); }
 .varde { opacity: 0; transition: opacity 260ms ease; }
 .varde.visas { opacity: 1; }
 .manad-namn { fill: var(--text); }
@@ -72,6 +75,7 @@ a { color: #0b5a9a; }
 .stortal { position: absolute; left: 9%; top: 27%; opacity: 0; transform: scale(.6); transform-origin: left top; transition: opacity 300ms ease, transform 500ms cubic-bezier(.2, 1.4, .4, 1); pointer-events: none; }
 .stortal.visas { opacity: 1; transform: scale(1); }
 .stortal-tal { display: block; font-size: clamp(2.6rem, 11vw, 6rem); font-weight: 800; line-height: 1; color: var(--rod); text-shadow: 0 2px 0 rgba(255, 255, 255, .9); }
+.stortal.dec .stortal-tal { color: #e06b5f; }
 .stortal-enhet { display: block; font-size: clamp(.9rem, 2.6vw, 1.3rem); color: var(--text); font-weight: 600; }
 
 .rubrik-dyn { min-height: 2.6em; font-size: 1.2rem; font-weight: 600; text-align: center; margin: 10px 0 6px; }
@@ -109,7 +113,7 @@ abbr.ord:hover::after, abbr.ord:focus::after { opacity: 1; visibility: visible; 
 .tech-card p { margin: 0; font-size: .86rem; }
 
 @media (prefers-reduced-motion: reduce) {
-  .stapel, .stapel.dec.visas, .varde, .pekare, .rekordlinje, .stortal, .dec-ledtext { transition: none; }
+  .stapel, .stapel.nov.visas, .varde, .pekare, .rekordlinje, .stortal, .dec-ledtext { transition: none; }
   .flash.kor, .scen-ram.skakar, .pulsar.visas { animation: none; }
 }
 @media print { .corner, .modal-overlay, .knappar { display: none !important; } }

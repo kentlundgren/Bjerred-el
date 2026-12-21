@@ -8,11 +8,12 @@
   TILLFÄLLIG sida skapad 2026-12-21 (21 dagar av december).
 
   UPPDATERING 2026-12-21: Första versionen (1.0), byggd på novembersidan.
+  UPPDATERING 2026-12-21: November kommer efter rekordlinjen, efter en paus, och är starkt röd. December är ljusare röd. Version 1.1.
 */
 (function () {
   'use strict';
 
-  var VERSION = '1.0';
+  var VERSION = '1.1';
   var VERSIONSDATUM = '2026-12-21';
 
   // Spotpris SE4, öre/kWh, månadsmedel. Januari–november: Elbruk (2026), avläst 2026-12-21. December = dag 1–21, räknat ur
@@ -22,6 +23,7 @@
   var NAMN = ['Januari', 'Februari', 'Mars', 'April', 'Maj', 'Juni', 'Juli', 'Augusti', 'September', 'Oktober', 'November', 'December'];
   var KORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Maj', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dec'];
   var SISTA = SE4.length - 1;                  // index för pågående månad (december)
+  var NOV = SISTA - 1;                         // index för november
 
   var B = 760, H = 420, L = 46, R = 14, T = 46, BOT = 52, MAX = 350;
   var W = B - L - R, HH = H - T - BOT, STEG = W / SE4.length, BW = STEG * 0.62;
@@ -30,7 +32,7 @@
   function fmt(x) { return x.toLocaleString('sv-SE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function yAv(v) { return T + HH - v / MAX * HH; }
   function xMitt(i) { return L + i * STEG + STEG / 2; }
-  var SLUTRUBRIK = 'Fortsatt dyrt: ' + fmt(SE4[SISTA]) + ' öre/kWh den 1–21 december';
+  var SLUTRUBRIK = 'Lite lägre hittills i december: ' + fmt(SE4[SISTA]) + ' öre/kWh (dag 1–21)';
   var minskadRorelse = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ===================================================================
@@ -44,14 +46,14 @@
     });
     s += '<text x="' + L + '" y="22" font-size="13" fill="#5a6868">öre/kWh, spotpris SE4</text>';
     SE4.forEach(function (v, i) {
-      var dec = (i === SISTA), x = xMitt(i) - BW / 2, y = yAv(v), h = T + HH - y;
+      var dec = (i === SISTA), nov = (i === NOV), rod = dec || nov, x = xMitt(i) - BW / 2, y = yAv(v), h = T + HH - y;
       s += '<g><title>' + (dec ? 'December, dag 1–21' : NAMN[i]) + ': ' + fmt(v) + ' öre/kWh</title>' +
-           '<rect class="stapel' + (dec ? ' dec' : '') + '" id="s' + i + '" x="' + x + '" y="' + y + '" width="' + BW + '" height="' + h + '" rx="2" fill="' + (dec ? '#d9392b' : '#2a7fc4') + '"/></g>' +
-           '<text class="varde" id="v' + i + '" x="' + xMitt(i) + '" y="' + (y - 7) + '" font-size="' + (dec ? 16 : 13) + '" font-weight="' + (dec ? 800 : 400) + '" fill="' + (dec ? '#d9392b' : '#1c2a2a') + '" text-anchor="middle">' + fmt(v) + '</text>' +
+           '<rect class="stapel' + (dec ? ' dec' : '') + (nov ? ' nov' : '') + '" id="s' + i + '" x="' + x + '" y="' + y + '" width="' + BW + '" height="' + h + '" rx="2" fill="' + (nov ? '#d9392b' : (dec ? '#ec877c' : '#2a7fc4')) + '"/></g>' +
+           '<text class="varde" id="v' + i + '" x="' + xMitt(i) + '" y="' + (y - 7) + '" font-size="' + (rod ? 16 : 13) + '" font-weight="' + (rod ? 800 : 400) + '" fill="' + (nov ? '#d9392b' : (dec ? '#c4574c' : '#1c2a2a')) + '" text-anchor="middle">' + fmt(v) + '</text>' +
            '<text class="manad-namn" x="' + xMitt(i) + '" y="' + (T + HH + 18) + '" font-size="13" text-anchor="middle">' + KORT[i] + '</text>';
     });
-    s += '<text class="dec-ledtext" id="dec-dagar" x="' + xMitt(SISTA) + '" y="' + (T + HH + 34) + '" font-size="11" fill="#d9392b" text-anchor="middle">dag 1–21</text>';
-    s += '<text class="dec-ledtext pulsar" id="dec-fraga" x="' + xMitt(SISTA) + '" y="' + (yAv(170)) + '" font-size="38" font-weight="800" fill="#d9392b" text-anchor="middle">?</text>';
+    s += '<text class="dec-ledtext" id="dec-dagar" x="' + xMitt(SISTA) + '" y="' + (T + HH + 34) + '" font-size="11" fill="#c4574c" text-anchor="middle">dag 1–21</text>';
+    s += '<text class="dec-ledtext pulsar" id="nov-fraga" x="' + xMitt(NOV) + '" y="' + (yAv(170)) + '" font-size="38" font-weight="800" fill="#d9392b" text-anchor="middle">?</text>';
     var yr = yAv(AUG_2022);
     s += '<g class="rekordlinje" id="rekord"><line x1="' + L + '" x2="' + (B - R) + '" y1="' + yr + '" y2="' + yr + '" stroke="#d9392b" stroke-width="2"/>' +
          '<text x="' + (L + 8) + '" y="' + (yr - 8) + '" font-size="14" font-weight="700" fill="#d9392b">Rekord: augusti 2022, ' + fmt(AUG_2022) + ' öre/kWh</text></g>';
@@ -70,9 +72,15 @@
   function klass(id, k, pa) { var e = el(id); if (e) { e.classList.toggle(k, pa); } }
   function rubrik(t, stor) { var e = el('rubrik-dyn'); e.textContent = t; e.classList.toggle('stor', !!stor); }
 
+  // Det stora talet visar först november (starkt röd) och sedan december (ljusare röd).
+  function stortalFor(dec) {
+    klass('stortal', 'dec', dec);
+    el('stortal-enhet').textContent = dec ? 'öre/kWh, 1–21 december' : 'öre/kWh, november';
+  }
+
   function nollstall() {
     SE4.forEach(function (_, i) { klass('s' + i, 'visas', false); klass('s' + i, 'aktiv', false); klass('v' + i, 'visas', false); });
-    klass('rekord', 'visas', false); klass('pekare', 'visas', false); klass('dec-dagar', 'visas', false); klass('dec-fraga', 'visas', false);
+    klass('rekord', 'visas', false); klass('pekare', 'visas', false); klass('dec-dagar', 'visas', false); klass('nov-fraga', 'visas', false);
     klass('stortal', 'visas', false); klass('flash', 'kor', false); klass('scen', 'skakar', false);
     el('stortal-tal').textContent = '0,00';
     rubrik(' ', false);
@@ -80,7 +88,8 @@
 
   function slutlage() {
     SE4.forEach(function (_, i) { klass('s' + i, 'visas', true); klass('s' + i, 'aktiv', false); klass('v' + i, 'visas', true); });
-    klass('rekord', 'visas', true); klass('pekare', 'visas', false); klass('dec-dagar', 'visas', true); klass('dec-fraga', 'visas', false);
+    klass('rekord', 'visas', true); klass('pekare', 'visas', false); klass('dec-dagar', 'visas', true); klass('nov-fraga', 'visas', false);
+    stortalFor(true);
     el('stortal-tal').textContent = fmt(SE4[SISTA]);
     klass('stortal', 'visas', true);
     rubrik(SLUTRUBRIK, true);
@@ -106,20 +115,20 @@
     if (minskadRorelse) { slutlage(); return; }
     if (!(await vanta(350, id))) { return; }
 
-    // Januari–november, en månad i taget
+    // Januari–oktober, en månad i taget
     var pek = el('pekare');
-    for (var i = 0; i < SISTA; i++) {
+    for (var i = 0; i < NOV; i++) {
       pek.style.transform = 'translate(' + xMitt(i) + 'px, ' + (yAv(SE4[i]) - 22) + 'px)';
       klass('pekare', 'visas', true);
       if (i > 0) { klass('s' + (i - 1), 'aktiv', false); }
       klass('s' + i, 'aktiv', true);
       klass('s' + i, 'visas', true);
       klass('v' + i, 'visas', true);
-      var extra = (i === 3) ? ' (lägst i år)' : (i === 10 ? ' (dyraste hela månaden i år)' : '');
+      var extra = (i === 3) ? ' (lägst i år)' : '';
       rubrik(NAMN[i] + ': ' + fmt(SE4[i]) + ' öre/kWh' + extra, false);
-      if (!(await vanta(i === 10 ? 1300 : 480, id))) { return; }
+      if (!(await vanta(i === NOV - 1 ? 900 : 480, id))) { return; }
     }
-    klass('s' + (SISTA - 1), 'aktiv', false);
+    klass('s' + (NOV - 1), 'aktiv', false);
     klass('pekare', 'visas', false);
 
     // Rekordet från augusti 2022
@@ -127,22 +136,36 @@
     klass('rekord', 'visas', true);
     if (!(await vanta(2200, id))) { return; }
 
-    // Novembers tio första dagar
-    rubrik('Och så december, de första 21 dagarna …', false);
-    klass('dec-dagar', 'visas', true);
-    klass('dec-fraga', 'visas', true);
-    if (!(await vanta(1500, id))) { return; }
+    // Väntan på november
+    rubrik('Och så november …', false);
+    klass('nov-fraga', 'visas', true);
+    if (!(await vanta(1800, id))) { return; }
 
-    klass('dec-fraga', 'visas', false);
-    klass('s' + SISTA, 'visas', true);                 // bygger upp med överskjutande övergång (CSS)
+    klass('nov-fraga', 'visas', false);
+    klass('s' + NOV, 'visas', true);             // bygger upp med överskjutande övergång (CSS)
+    stortalFor(false);
     el('stortal-tal').textContent = '0,00';
     klass('stortal', 'visas', true);
-    var fortsatt = raknaUpp(SE4[SISTA], 1000, id);
+    var fortsatt = raknaUpp(SE4[NOV], 1000, id);
     if (!(await vanta(560, id))) { return; }
-    klass('v' + SISTA, 'visas', true);
+    klass('v' + NOV, 'visas', true);
     klass('flash', 'kor', true);
     klass('scen', 'skakar', true);
     if (!(await fortsatt)) { return; }
+    rubrik('November: ' + fmt(SE4[NOV]) + ' öre/kWh, årets dyraste månad', false);
+    if (!(await vanta(2200, id))) { return; }
+
+    // December hittills
+    rubrik('Och december hittills?', false);
+    klass('stortal', 'visas', false);
+    klass('dec-dagar', 'visas', true);
+    if (!(await vanta(1100, id))) { return; }
+    klass('s' + SISTA, 'visas', true);
+    stortalFor(true);
+    el('stortal-tal').textContent = '0,00';
+    klass('stortal', 'visas', true);
+    if (!(await raknaUpp(SE4[SISTA], 900, id))) { return; }
+    klass('v' + SISTA, 'visas', true);
     rubrik(SLUTRUBRIK, true);
   }
 
