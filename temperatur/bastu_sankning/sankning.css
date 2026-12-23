@@ -1,0 +1,78 @@
+/* Sidan om sänkt bastutemperatur. Grunden kommer från ../temperatur.css; här bara det som är eget. Version 1.0, 2026-12-23. */
+
+/* Förklaring vid hovring, fokus och tryck. */
+abbr.ord {
+  text-decoration: underline dotted;
+  cursor: help;
+  position: relative;
+}
+
+abbr.ord::after {
+  content: attr(data-forklaring);
+  position: absolute;
+  left: 0;
+  top: 125%;
+  width: 270px;
+  max-width: 80vw;
+  background: #1c2833;
+  color: #fff;
+  padding: 9px 12px;
+  border-radius: 6px;
+  font-size: .84rem;
+  line-height: 1.4;
+  font-weight: 400;
+  text-align: left;
+  white-space: normal;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 50;
+  pointer-events: none;
+}
+
+abbr.ord:hover::after,
+abbr.ord:focus::after {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Tabellerna på smal skärm. */
+@media (max-width: 560px) {
+  table {
+    font-size: .8rem;
+  }
+
+  th,
+  td {
+    white-space: normal;
+    padding: 6px 4px;
+  }
+}
+
+/* Värdet vid pekning på en stapel. */
+.arstips {
+  position: fixed;
+  z-index: 20;
+  background: #1c2833;
+  color: #fff;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: .85rem;
+}
+
+.stapel {
+  cursor: help;
+}
+
+.stapel:focus {
+  outline: 2px solid #1c2833;
+}
+
+/* Förklaringsrad under diagram. */
+.diagram .teckenforklaring {
+  font-size: 13px;
+}
+
+/* Tabellrader med utfall nära noll behöver inte färgas. */
+td.liten {
+  color: #566573;
+}

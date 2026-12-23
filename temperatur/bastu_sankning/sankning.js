@@ -1,0 +1,299 @@
+// Syns sänkningen av bastutemperaturen i elen? SKAPAD 2026-12-23, version 1.0.
+// Visar tabeller och diagram ur resultat.js (skapas av analys.py). Inget nätverksanrop, inget sparas hos besökaren.
+(function () {
+  "use strict";
+
+  var R = window.RESULTAT;
+  var VDAG = ["mån", "tis", "ons", "tors", "fre", "lör", "sön"];
+  var MAN = ["jan", "feb", "mar", "apr", "maj", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
+
+  function tal(x, d) {
+    return x.toLocaleString("sv-SE", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
+  }
+
+  function tecken(x, d) {
+    var r = Math.round(Math.abs(x) * Math.pow(10, d || 0)) / Math.pow(10, d || 0);
+    return (r === 0 ? "" : (x < 0 ? "−" : "+")) + tal(Math.abs(x), d || 0);
+  }
+
+  function runda5(x) { return Math.round(x / 5) * 5; }
+
+  function satt(id, text) {
+    var e = document.getElementById(id);
+    if (e) { e.textContent = text; }
+  }
+
+  function datumtext(iso) {
+    var p = iso.split("-");
+    return (+p[2]) + " " + MAN[+p[1] - 1];
+  }
+
+  function dagnamn(iso) {
+    var p = iso.split("-");
+    return VDAG[(new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay() + 6) % 7];
+  }
+
+  function svg(vb, etikett, inre) {
+    return '<svg viewBox="0 0 ' + vb + '" role="img" aria-label="' + etikett + '">' + inre + "</svg>";
+  }
+
+  // ---------------------------------------------------------------- sammanfattning och text
+  var STEG17 = R.steg.filter(function (s) { return s.matt === "hela" && s.start === R.andring; })[0];
+  var SYN = R.synlighet;
+  var M = R.modell;
+
+  function texter() {
+    satt("s-efter", String(STEG17.efter));
+    satt("n-efter", String(STEG17.efter));
+    satt("s-minsta", tal(runda5(STEG17.minsta)));
+    satt("n-minsta", "≈ " + tal(runda5(STEG17.minsta)));
+    satt("u-dygn", String(R.antal_dygn));
+    satt("y-helg", tal(runda5((M.b[4] + M.b[5]) / 2)));
+    satt("m-n", String(M.n));
+    satt("m-rest", tal(runda5(M.rest)));
+    satt("l-minsta", tal(runda5(STEG17.minsta)));
+    satt("l-grad", tal(-M.b[1]));
+    satt("r-n", String(M.n));
+    satt("k-jan", tal(runda5(SYN.nivaer[2].minsta)));
+  }
+
+  // ---------------------------------------------------------------- Tabell 1
+  function tabell1() {
+    var rader = [
+      ["Utgångsnivå: måndag–tisdag, 0 °C ute", M.b[0], M.se[0], 0, false],
+      ["Onsdag–torsdag, jämfört med måndag–tisdag", M.b[2], M.se[2], 0, true],
+      ["Fredag", M.b[3], M.se[3], 0, true],
+      ["Lördag", M.b[4], M.se[4], 0, true],
+      ["Söndag", M.b[5], M.se[5], 0, true],
+      ["1 °C kallare ute", -M.b[1], M.se[1], 1, true],
+      ["Abonnerad kväll (två dygn)", M.b[6], M.se[6], 0, true],
+      ["Efter 17 december (steget)", M.b[7], M.se[7], 0, true]
+    ];
+    document.getElementById("modellrader").innerHTML = rader.map(function (r) {
+      return '<tr><th scope="row">' + r[0] + "</th><td>" + (r[4] ? tecken(r[1], r[3]) : tal(r[1], r[3])) +
+        "</td><td>" + tal(r[2], r[3]) + "</td></tr>";
+    }).join("");
+  }
+
+  // ---------------------------------------------------------------- Tabell 2
+  function tabell2() {
+    var senaste = "";
+    document.getElementById("stegrader").innerHTML = R.steg.map(function (s) {
+      var forst = s.namn !== senaste;
+      senaste = s.namn;
+      return "<tr><th scope=\"row\">" + (forst ? s.namn : "") + "</th><td>" + datumtext(s.start) + "</td><td>" +
+        tecken(s.steg) + "</td><td>" + tal(s.se) + "</td><td>" + tal(s.minsta) + "</td><td>" + s.efter + "</td></tr>";
+    }).join("");
+    var h = R.steg.filter(function (s) { return s.matt === "hela" && s.start === R.andring; })[0];
+    var d = R.steg.filter(function (s) { return s.matt === "dagtid" && s.start === R.andring; })[0];
+    var u = R.steg.filter(function (s) { return s.matt === "uppvarmning" && s.start === R.andring; })[0];
+    document.getElementById("steg-text").innerHTML =
+      "Räknat från 17 december är skillnaden " + tecken(h.steg) + " ± " + tal(h.se) + " kWh per dygn för hela dygnet, " +
+      tecken(d.steg) + " ± " + tal(d.se) + " för dagtid och " + tecken(u.steg) + " ± " + tal(u.se) +
+      " för uppvärmningen kl. 07–09. Alla ligger inom osäkerheten, alltså inom vanlig variation mellan dygn. " +
+      "Inget av måtten visar en minskning som går att skilja från bruset, och inget startdatum ändrar den bilden.";
+  }
+
+  // ---------------------------------------------------------------- Tabell 3
+  function tabell3() {
+    var n = SYN.nivaer;
+    document.getElementById("synhuvud").innerHTML = "<tr><th scope=\"col\">Sänkning, °C</th>" +
+      "<th scope=\"col\">Väntad minskning, kWh per dygn</th>" +
+      n.map(function (x) {
+        return "<th scope=\"col\">" + x.namn + " (" + x.efter + " dygn efter, gräns ≈ " + tal(runda5(x.minsta)) +
+          " kWh per dygn)</th>";
+      }).join("") + "</tr>";
+    document.getElementById("synrader").innerHTML = SYN.tabell.map(function (r) {
+      return "<tr><td>" + r.grad + "</td><td>" + tal(r.lag) + "–" + tal(r.hog) + "</td>" +
+        n.map(function (x) { return "<td>" + r[x.namn] + "</td>"; }).join("") + "</tr>";
+    }).join("");
+    satt("syn-text", "Gränsen för fler dygn är en uppskattning. Den räknar med att osäkerheten följer antalet dygn " +
+      "efter ändringen och att dygnens spridning är oförändrad.");
+  }
+
+  // ---------------------------------------------------------------- diagram
+  function diagram1() {
+    var B = 720, v0 = 52, hog = 10, topp = 28, botten = 262, max = 1400;
+    var dagar = R.dagar, n = dagar.length, steg = (B - v0 - hog) / n, bw = steg * 0.76;
+    var y = function (v) { return botten - v / max * (botten - topp); };
+    var s = "";
+    [0, 400, 800, 1200].forEach(function (v) {
+      s += '<line x1="' + v0 + '" x2="' + (B - hog) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#d5dde5"/>' +
+        '<text x="' + (v0 - 6) + '" y="' + (y(v) + 5) + '" text-anchor="end">' + tal(v) + "</text>";
+    });
+    s += '<text x="4" y="14">kWh per dygn</text>';
+    var andringsindex = 0;
+    dagar.forEach(function (d, i) {
+      var abon = R.abonnerad.indexOf(d.datum) >= 0;
+      var farg = abon ? "#1f8a70" : (d.vdag < 2 ? "#8db4d6" : "#14568c");
+      var x = v0 + i * steg + (steg - bw) / 2;
+      var text = dagnamn(d.datum) + " " + datumtext(d.datum) + ": " + tal(d.kwh) + " kWh, ute " + tal(d.ute, 1) + " °C" +
+        (abon ? ", restaurangen abonnerad" : "");
+      s += '<rect class="stapel" tabindex="0" data-tips="' + text + '" x="' + x + '" y="' + y(d.kwh) +
+        '" width="' + bw + '" height="' + (botten - y(d.kwh)) + '" fill="' + farg + '"><title>' + text + "</title></rect>";
+      if (d.datum === R.andring) { andringsindex = i; }
+      if (d.vdag === 6) {
+        s += '<text x="' + (x + bw / 2) + '" y="' + (botten + 16) + '" text-anchor="middle" font-size="12">' + datumtext(d.datum) + "</text>";
+      }
+    });
+    var xl = v0 + andringsindex * steg;
+    s += '<line x1="' + xl + '" x2="' + xl + '" y1="' + (topp - 6) + '" y2="' + botten + '" stroke="#1c2833" stroke-width="1.5" stroke-dasharray="5 4"/>' +
+      '<text x="' + (xl - 5) + '" y="' + (topp - 10) + '" text-anchor="end" font-size="13">17 december</text>';
+    s += '<g class="teckenforklaring" font-size="13">' +
+      '<rect x="52" y="290" width="12" height="12" fill="#8db4d6"/><text x="70" y="300">Restaurangen stängd</text>' +
+      '<rect x="230" y="290" width="12" height="12" fill="#14568c"/><text x="248" y="300">Restaurangen öppen</text>' +
+      '<rect x="408" y="290" width="12" height="12" fill="#1f8a70"/><text x="426" y="300">Abonnerad kväll</text></g>';
+    document.getElementById("diagram1").innerHTML = svg("720 312",
+      "Stapeldiagram över elen per dygn från 1 november till 22 december 2026, med ett streck vid 17 december.", s);
+  }
+
+  function diagram2() {
+    var mt = R.mantis, p = mt.punkter;
+    var x = function (t) { return 60 + (t + 6) / 16 * 640; };
+    var y = function (v) { return 280 - (v - 400) / 800 * 250; };
+    var s = "";
+    for (var v = 400; v <= 1200; v += 200) {
+      s += '<line x1="60" x2="700" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#d5dde5"/>' +
+        '<text x="52" y="' + (y(v) + 5) + '" text-anchor="end">' + tal(v) + "</text>";
+    }
+    for (var t = -6; t <= 10; t += 2) {
+      s += '<text x="' + x(t) + '" y="302" text-anchor="middle">' + t + "</text>";
+    }
+    s += '<text x="380" y="326" text-anchor="middle">Dygnets medeltemperatur ute, °C</text><text x="4" y="14">kWh per dygn</text>' +
+      '<line x1="' + x(-5) + '" y1="' + y(mt.skarning + mt.lutning * -5) + '" x2="' + x(10) + '" y2="' + y(mt.skarning + mt.lutning * 10) +
+      '" stroke="#14568c" stroke-width="2" stroke-dasharray="6 4"/>';
+    p.forEach(function (q) {
+      var text = dagnamn(q.datum) + " " + datumtext(q.datum) + ": " + tal(q.kwh) + " kWh, ute " + tal(q.ute, 1) + " °C";
+      s += '<circle class="stapel" tabindex="0" data-tips="' + text + '" cx="' + x(q.ute) + '" cy="' + y(q.kwh) + '" r="6" fill="' +
+        (q.efter ? "#fff" : "#14568c") + '" stroke="' + (q.efter ? "#d0661f" : "#14568c") + '" stroke-width="' + (q.efter ? 3 : 1) +
+        '"><title>' + text + "</title></circle>";
+    });
+    s += '<g class="teckenforklaring" font-size="13"><circle cx="70" cy="346" r="6" fill="#14568c"/><text x="82" y="351">Före 17 december</text>' +
+      '<circle cx="250" cy="346" r="6" fill="#fff" stroke="#d0661f" stroke-width="3"/><text x="262" y="351">Från 17 december</text>' +
+      '<line x1="430" x2="460" y1="346" y2="346" stroke="#14568c" stroke-width="2" stroke-dasharray="6 4"/><text x="468" y="351">Anpassad linje</text></g>';
+    document.getElementById("diagram2").innerHTML = svg("720 362",
+      "Punktdiagram: elen per dygn mot utetemperatur för måndagar och tisdagar. Kallare dygn har mer el.", s);
+    var efter = p.filter(function (q) { return q.efter; });
+    document.getElementById("text-diagram2").innerHTML =
+      "Måndag och tisdag är den renaste jämförelsen: restaurangen är stängd, så elen kommer från badet och varmvattnet. " +
+      "Linjen är anpassad på de " + mt.n_fore + " dygnen före den 16 december och visar ungefär " + tal(-mt.lutning) +
+      " kWh per dygn mer för varje grad kallare. De " + efter.length + " dygnen efter ändringen (" +
+      efter.map(function (q) { return datumtext(q.datum); }).join(" och ") + ") ligger nära linjen. Så få punkter räcker inte för att dra någon slutsats.";
+  }
+
+  function diagram3() {
+    var P = R.prognos, rad = P.rader, band = 2 * P.rest;
+    var x = function (i) { return 90 + i * 85; };
+    var y = function (v) { return 270 - (v - 500) / 700 * 240; };
+    var s = "";
+    for (var v = 500; v <= 1200; v += 100) {
+      s += '<line x1="60" x2="700" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#d5dde5"/>' +
+        '<text x="52" y="' + (y(v) + 5) + '" text-anchor="end">' + tal(v) + "</text>";
+    }
+    s += '<text x="4" y="14">kWh per dygn</text>';
+    rad.forEach(function (r, i) {
+      var text = dagnamn(r.datum) + " " + datumtext(r.datum) + ": faktiskt " + tal(r.faktisk) + " kWh, väntat " + tal(r.vantat) +
+        " kWh (" + tecken(r.diff) + ")";
+      s += '<rect x="' + (x(i) - 26) + '" y="' + y(r.vantat + band) + '" width="52" height="' + (y(r.vantat - band) - y(r.vantat + band)) +
+        '" fill="#e3ebf3"/><line x1="' + (x(i) - 26) + '" x2="' + (x(i) + 26) + '" y1="' + y(r.vantat) + '" y2="' + y(r.vantat) +
+        '" stroke="#566573" stroke-width="2"/><circle class="stapel" tabindex="0" data-tips="' + text + '" cx="' + x(i) + '" cy="' + y(r.faktisk) +
+        '" r="7" fill="' + (r.efter ? "#d0661f" : "#14568c") + '"><title>' + text + "</title></circle>" +
+        '<text x="' + x(i) + '" y="296" text-anchor="middle" font-size="13">' + dagnamn(r.datum) + " " + datumtext(r.datum) + "</text>";
+    });
+    var delare = (x(0) + x(1)) / 2;
+    s += '<line x1="' + delare + '" x2="' + delare + '" y1="24" y2="276" stroke="#1c2833" stroke-dasharray="5 4"/>' +
+      '<text x="' + (delare + 6) + '" y="38" font-size="13">Från 17 december</text>';
+    s += '<g class="teckenforklaring" font-size="13"><rect x="60" y="316" width="24" height="12" fill="#e3ebf3"/><text x="90" y="326">Väntat ± 2 × restspridning</text>' +
+      '<line x1="290" x2="314" y1="322" y2="322" stroke="#566573" stroke-width="2"/><text x="320" y="326">Väntat</text>' +
+      '<circle cx="410" cy="322" r="6" fill="#14568c"/><text x="422" y="326">Faktiskt före</text>' +
+      '<circle cx="540" cy="322" r="6" fill="#d0661f"/><text x="552" y="326">Faktiskt efter</text></g>';
+    document.getElementById("diagram3").innerHTML = svg("720 340",
+      "Elen per dygn 16 till 22 december mot vad modellen väntade, med ett band för vanlig variation.", s);
+    var efter = rad.filter(function (r) { return r.efter; });
+    var medel = efter.reduce(function (a, r) { return a + r.diff; }, 0) / efter.length;
+    document.getElementById("text-diagram3").innerHTML =
+      "Modellen är här anpassad på tiden före den 16 december (" + P.n_fore + " dygn). Bandet är ±2 gånger restspridningen (±" +
+      tal(runda5(band)) + " kWh per dygn), där de flesta vanliga dygn hamnar. Under 17–22 december ligger elen i genomsnitt " +
+      tal(Math.abs(medel)) + " kWh per dygn " + (medel < 0 ? "under" : "över") + " det väntade, mitt i bandet. Den 16 december, före brevet, låg elen " +
+      tal(rad[0].diff) + " kWh över väntat, också inom bandet.";
+  }
+
+  // ---------------------------------------------------------------- värde vid pekning, direktlänkar, teknik
+  function startaTips() {
+    var tips = document.getElementById("stapeltips");
+    function visa(e) {
+      var t = e.target.getAttribute && e.target.getAttribute("data-tips");
+      if (!t) { return; }
+      tips.textContent = t;
+      tips.hidden = false;
+      var r = e.target.getBoundingClientRect();
+      tips.style.left = Math.max(8, Math.min(window.innerWidth - tips.offsetWidth - 8, r.left + r.width / 2 - tips.offsetWidth / 2)) + "px";
+      tips.style.top = Math.max(8, r.top - tips.offsetHeight - 8) + "px";
+    }
+    function dolj() { tips.hidden = true; }
+    ["diagram1", "diagram2", "diagram3"].forEach(function (id) {
+      var d = document.getElementById(id);
+      d.addEventListener("pointerover", visa);
+      d.addEventListener("pointerout", dolj);
+      d.addEventListener("focusin", visa);
+      d.addEventListener("focusout", dolj);
+      d.addEventListener("pointerdown", visa);
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { dolj(); } });
+  }
+
+  function meddela(text) {
+    var ruta = document.getElementById("meddelande");
+    ruta.textContent = text;
+    ruta.hidden = false;
+    clearTimeout(meddela.timer);
+    meddela.timer = setTimeout(function () { ruta.hidden = true; }, 3500);
+  }
+
+  // Klick på en rubrik eller ett tabell- eller diagramnamn kopierar direktlänken.
+  function startaAnkare() {
+    document.querySelectorAll("h1[id], h2[id], caption[id], figcaption[id]").forEach(function (el) {
+      var a = document.createElement("a");
+      a.href = "#" + el.id;
+      a.className = "ankarlank";
+      a.textContent = "#";
+      a.setAttribute("aria-label", "Direktlänk till avsnittet");
+      el.classList.add("harankare");
+      el.appendChild(a);
+      el.addEventListener("click", function (e) {
+        e.preventDefault();
+        var url = location.href.split("#")[0] + "#" + el.id;
+        history.replaceState(null, "", url);
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(url).then(
+            function () { meddela("Direktlänk kopierad: " + url); },
+            function () { meddela("Direktlänken står i adressfältet."); });
+        } else {
+          meddela("Direktlänken står i adressfältet.");
+        }
+      });
+    });
+  }
+
+  function startaTeknik() {
+    var overlay = document.getElementById("techOverlay");
+    document.getElementById("techBtn").addEventListener("click", function () { overlay.classList.add("show"); });
+    document.getElementById("techClose").addEventListener("click", function () { overlay.classList.remove("show"); });
+    overlay.addEventListener("click", function (e) {
+      if (e.target === overlay) { overlay.classList.remove("show"); }
+    });
+  }
+
+  texter();
+  tabell1();
+  tabell2();
+  tabell3();
+  diagram1();
+  diagram2();
+  diagram3();
+  startaTips();
+  startaAnkare();
+  startaTeknik();
+  var mal = location.hash && document.getElementById(location.hash.slice(1));
+  if (mal) { mal.scrollIntoView(); }
+})();
