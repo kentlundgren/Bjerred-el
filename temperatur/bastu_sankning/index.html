@@ -3,6 +3,7 @@
 <!-- Syns sänkningen av bastutemperaturen i elen? Ny sida 2026-12-23, version 1.0.
      UPPDATERING 2026-12-26: timvärden till 25 december, julen och bastumätarna (Tabell 4). Version 1.1.
      UPPDATERING 2026-12-26: Diagram 3, staplarna ligger inte över y-axelns siffror. Version 1.2.
+     UPPDATERING 2026-12-26: jämförelse av utetemperaturen med Open-Meteo och med tidigare decembermånader. Version 1.3.
      Siffrorna kommer ur resultat.js, som analys.py räknar fram ur Kraftringens timvärden. -->
 <head>
   <meta charset="utf-8">
@@ -72,6 +73,13 @@
     att läsa av förrän dagen efter. Julhelgen räknas så här: julafton och juldagen som dygn med stängd restaurang.
     Lämnas 23–25 december utanför blir steget från 17 december <span id="u-jul">–</span> kWh per dygn, alltså i
     praktiken detsamma.</p>
+  <p>Utetemperaturen i filen går att jämföra med
+    <a href="#ref-openmeteo">Open-Meteo (u.å.)</a>, en modellberäkning för Bjärred. För de 600 timmarna 1–25 december
+    ligger filens värden i genomsnitt 0,3 °C lägre, och dygnsmedlen skiljer som mest 1,5 °C. Medeltemperaturen
+    1–25 december 2026 är 3,1 °C i filen och 3,4 °C enligt Open-Meteo. Samma period var 2,4 °C i genomsnitt åren
+    1996–2025 (spridning mellan åren ± 2,6 °C) och 3,5 °C åren 2016–2025. December 2026 är alltså inte särskilt kall
+    eller varm. Perioden 1–16 december var kallare (2,1 °C) än 17–25 december (4,8 °C), vilket ingår i uträkningarna
+    nedan.</p>
 
   <h2 id="styr">Vad som styr dygnets el</h2>
   <p>Restaurangen är stängd måndag och tisdag
@@ -262,9 +270,12 @@
     <li id="ref-kraftringen">Kraftringen (2026) <em>Elförbrukning och utomhustemperatur per timme, Parkallén 15, Bjärred, 1 november–25 december 2026</em> [Excelfil]. Tillgänglig:
       <a href="https://github.com/kentlundgren/Bjerred-el/blob/main/Kraftringen/Forbrukning/El%20-%20Parkall%C3%A9n%2015%2C%20Bj%C3%A4rred_Nov_26_Dec_2026_med_utomhustemp.xlsx" target="_blank" rel="noopener">filen på GitHub</a>.
       <em>(Underlag för alla siffror om elen och utetemperaturen.)</em></li>
+    <li id="ref-openmeteo">Open-Meteo (u.å.) <em>Historical Weather API</em> [webbtjänst]. Tillgänglig:
+      <a href="https://open-meteo.com/en/docs/historical-weather-api" target="_blank" rel="noopener">https://open-meteo.com/en/docs/historical-weather-api</a>
+      (hämtad 2026-12-26). <em>(Jämförelse av utetemperaturen: timvärden för Bjärred 1996–2026.)</em></li>
   </ul>
 
-  <footer><p>Version 1.2 · 2026-12-26 · Kent Lundgren</p></footer>
+  <footer><p>Version 1.3 · 2026-12-26 · Kent Lundgren</p></footer>
 </main>
 
 <div id="meddelande" class="meddelande" role="status" hidden></div>

@@ -1,6 +1,7 @@
 // Syns sänkningen av bastutemperaturen i elen? SKAPAD 2026-12-23, version 1.0.
 // UPPDATERING 2026-12-26: timvärden till 25 december, julen, bastumätarna (Tabell 4). Version 1.1.
 // UPPDATERING 2026-12-26: Diagram 3, staplarna ligger inte över y-axelns siffror. Version 1.2.
+// UPPDATERING 2026-12-26: temperaturjämförelsen ligger i texten i index.html. Version 1.3.
 // Visar tabeller och diagram ur resultat.js (skapas av analys.py). Inget nätverksanrop, inget sparas hos besökaren.
 (function () {
   "use strict";
