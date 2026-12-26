@@ -23,16 +23,27 @@ abbr.ord::after {
   font-weight: 400;
   text-align: left;
   white-space: normal;
-  opacity: 0;
-  visibility: hidden;
+  display: none;
   z-index: 50;
   pointer-events: none;
 }
 
 abbr.ord:hover::after,
 abbr.ord:focus::after {
-  opacity: 1;
-  visibility: visible;
+  display: block;
+}
+
+/* Val ovanför Diagram 4. */
+fieldset.valrad {
+  border: 1px solid #d5dde5;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin: 12px 0 0;
+}
+
+fieldset.valrad label {
+  display: block;
+  padding: 3px 0;
 }
 
 /* Tabellerna på smal skärm. */

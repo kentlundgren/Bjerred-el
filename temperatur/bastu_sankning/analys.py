@@ -26,6 +26,9 @@ HAR = pathlib.Path(__file__).resolve().parent
 XLSX = (HAR.parent.parent / "Kraftringen" / "Forbrukning"
         / "El - Parkallén 15, Bjärred_Nov_26_Dec_2026_med_utomhustemp.xlsx")
 
+XVARTAR = (HAR.parent.parent / "Kraftringen" / "Forbrukning"
+           / "El - Parkallén 15, Bjärred_Nov_26_Dec_2026_kvartar_med_utomhustemp.xlsx")
+
 SISTA_DAG = dt.date(2026, 12, 25)          # filen har nollrader för 26 december (dagen avläses inte)
 JULSTANGT = [dt.date(2026, 12, 24), dt.date(2026, 12, 25)]   # restaurangen stängd, räknas som måndag-tisdag
 ANDRING = dt.date(2026, 12, 17)            # nyhetsbrevet om sänkt värme skickades denna dag
@@ -75,6 +78,32 @@ def las_timdata(sokvag=XLSX):
     for datum, d in dagar.items():
         if None in d["kwh"] or None in d["ute"]:
             raise ValueError("Saknade timvärden för " + datum.isoformat())
+    return dagar
+
+
+def las_kvartsdata(sokvag=XVARTAR):
+    """Returnerar {datum: [96 kvartsvärden i kWh]} för 1 november till SISTA_DAG. kWh per kvart gånger 4 är kW."""
+    z = zipfile.ZipFile(sokvag)
+    texter = [re.sub(r"<[^>]+>", "", t)
+              for t in re.findall(r"<si>(.*?)</si>", z.read("xl/sharedStrings.xml").decode(), re.S)]
+    blad = z.read("xl/worksheets/sheet1.xml").decode()
+    dagar = {}
+    for rad in re.findall(r"<row [^>]*>(.*?)</row>", blad, re.S):
+        v = {}
+        for kol, attr, inre in re.findall(r'<c r="([A-Z]+)\d+"([^>]*?)(?:/>|>(.*?)</c>)', rad, re.S):
+            m = re.search(r"<v>(.*?)</v>", inre or "")
+            if m:
+                v[kol] = texter[int(m.group(1))] if 't="s"' in attr else m.group(1)
+        if not re.match(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}", v.get("A", "")):
+            continue
+        tid = dt.datetime.strptime(v["A"][:16], "%Y-%m-%d %H:%M")
+        if tid.date() > SISTA_DAG:
+            continue
+        d = dagar.setdefault(tid.date(), [None] * 96)
+        d[tid.hour * 4 + tid.minute // 15] = float(v["B"].replace(",", "."))
+    for datum, d in dagar.items():
+        if None in d:
+            raise ValueError("Saknade kvartsvärden för " + datum.isoformat())
     return dagar
 
 
@@ -271,6 +300,32 @@ def utan_julen(dagar):
     return {"steg": m["b"][-1], "se": m["se"][-1], "minsta": 2 * m["se"][-1], "efter": m["efter"]}
 
 
+# Perioderna i effektdiagrammet (Diagram 4). Före och efter har lika många dygn och samma veckodagsmix.
+D = dt.date
+EFFEKT_PERIODER = {
+    "fore_nio": ("8–16 december", D(2026, 12, 8), D(2026, 12, 16)),
+    "fore_alla": ("1 november–16 december", D(2026, 11, 1), D(2026, 12, 16)),
+    "efter": ("17–25 december", D(2026, 12, 17), D(2026, 12, 25)),
+    "efter_utan_jul": ("17–22 december", D(2026, 12, 17), D(2026, 12, 22)),
+}
+
+
+def effekt(dagar, kvartar):
+    """Medel- och maxeffekt (kW) per kvart på dygnet för varje period. kW = kWh per kvart x 4."""
+    res = {}
+    for nyckel, (namn, fran, till) in EFFEKT_PERIODER.items():
+        dyg = [d for d in sorted(kvartar) if fran <= d <= till]
+        medel_kw = [sum(kvartar[d][i] for d in dyg) / len(dyg) * 4 for i in range(96)]
+        max_kw = [max(kvartar[d][i] for d in dyg) * 4 for i in range(96)]
+        res[nyckel] = {
+            "namn": namn, "dygn": len(dyg), "medel": medel_kw, "max": max_kw,
+            "ute": sum(medel(dagar[d], 0, 24) for d in dyg) / len(dyg),
+            "dygnsmedel": sum(sum(kvartar[d]) for d in dyg) / len(dyg) / 24 * 1.0,
+            "hogsta": max(max_kw),
+        }
+    return res
+
+
 def bygg_resultat(dagar=None):
     dagar = dagar or las_timdata()
     steg = steg_tabell(dagar)
@@ -292,6 +347,7 @@ def bygg_resultat(dagar=None):
         "prognos": prognos(dagar),
         "synlighet": synlighet(dagar, steg),
         "bastu": bastu(dagar),
+        "effekt": effekt(dagar, las_kvartsdata()),
         "utan_julen": utan_julen(dagar),
         "huvud_dec": sum(summa(d, 0, 24) for k, d in dagar.items() if k >= dt.date(2026, 12, 1)),
     }

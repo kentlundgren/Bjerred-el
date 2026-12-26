@@ -4,6 +4,7 @@
      UPPDATERING 2026-12-26: timvärden till 25 december, julen och bastumätarna (Tabell 4). Version 1.1.
      UPPDATERING 2026-12-26: Diagram 3, staplarna ligger inte över y-axelns siffror. Version 1.2.
      UPPDATERING 2026-12-26: jämförelse av utetemperaturen med Open-Meteo och med tidigare decembermånader. Version 1.3.
+     UPPDATERING 2026-12-26: Diagram 4, effekt per kvart på dygnet före och efter 17 december. Version 1.4.
      Siffrorna kommer ur resultat.js, som analys.py räknar fram ur Kraftringens timvärden. -->
 <head>
   <meta charset="utf-8">
@@ -205,6 +206,28 @@
     bastuerna redan mindre än väntat i början av december. En avläsning av bastumätarna runt 17 december hade avgjort
     det, och nästa avläsningar gör det möjligt framöver.</p>
 
+  <h2 id="dygnet">Så ser ett dygn ut före och efter</h2>
+  <p>Kraftringens kvartsvärden visar effekten genom dygnet. Linjerna är
+    <abbr class="ord" tabindex="0" data-forklaring="Genomsnittet av effekten vid ett visst klockslag över de dygn som jämförs. Effekt räknas i kW: elen per kvart i kWh gånger fyra.">medeleffekt</abbr>
+    (heldragen) och
+    <abbr class="ord" tabindex="0" data-forklaring="Den högsta effekt som uppmättes vid ett visst klockslag under något av de dygn som jämförs, per kvart. Ett enda dygn kan alltså styra kurvan.">maxeffekt</abbr>
+    (streckad), före och efter den 17 december, för varje kvart på dygnet. Före och efter har lika många dygn och samma
+    mix av veckodagar. <a href="#Diagram4">Diagram 4</a> visar råa värden utan justering för vädret.</p>
+  <fieldset class="valrad">
+    <legend>Jämför med</legend>
+    <label><input type="radio" name="fore" value="nio" checked> 9 dygn före (8–16 december)</label>
+    <label><input type="radio" name="fore" value="alla"> alla dygn före (1 november–16 december)</label>
+    <label><input type="checkbox" id="utan-jul"> utan julhelgen (efter: 17–22 december)</label>
+  </fieldset>
+  <figure>
+    <div id="diagram4" class="diagram"></div>
+    <figcaption id="Diagram4">Diagram 4. Effekt per kvart på dygnet, före och efter 17 december, kW</figcaption>
+  </figure>
+  <p id="text-diagram4"></p>
+  <p class="not">Peka på diagrammet för att se de fyra värdena för en kvart. Kvartsvärdena stämmer med timvärdena: summan av
+    fyra kvartar är lika med timmens värde. Före- och efterperioden har olika väder, vilket syns i
+    medeltemperaturen ovan.</p>
+
   <h2 id="utlasa">Vad som går att utläsa, och vad som inte går</h2>
   <p><strong>Det går att säga:</strong></p>
   <ul>
@@ -267,15 +290,16 @@
     <li id="ref-nyhetsbrev">Föreningen Bjerreds Saltsjöbad (2026) <em>Åtgärder mot höga elkostnader</em> [nyhetsbrev, 2026-12-17]. Tillgänglig:
       <a href="https://mailchi.mp/9ca8ac56c3e7/vlkomna-till-rsmte-den-25-mars-8342622" target="_blank" rel="noopener">https://mailchi.mp/9ca8ac56c3e7/vlkomna-till-rsmte-den-25-mars-8342622</a>
       (hämtad 2026-12-23). <em>(Sänkt bastutemperatur och kortare duschar.)</em></li>
-    <li id="ref-kraftringen">Kraftringen (2026) <em>Elförbrukning och utomhustemperatur per timme, Parkallén 15, Bjärred, 1 november–25 december 2026</em> [Excelfil]. Tillgänglig:
-      <a href="https://github.com/kentlundgren/Bjerred-el/blob/main/Kraftringen/Forbrukning/El%20-%20Parkall%C3%A9n%2015%2C%20Bj%C3%A4rred_Nov_26_Dec_2026_med_utomhustemp.xlsx" target="_blank" rel="noopener">filen på GitHub</a>.
+    <li id="ref-kraftringen">Kraftringen (2026) <em>Elförbrukning och utomhustemperatur per timme, Parkallén 15, Bjärred, 1 november–25 december 2026</em> [Excelfiler]. Tillgänglig:
+      <a href="https://github.com/kentlundgren/Bjerred-el/blob/main/Kraftringen/Forbrukning/El%20-%20Parkall%C3%A9n%2015%2C%20Bj%C3%A4rred_Nov_26_Dec_2026_med_utomhustemp.xlsx" target="_blank" rel="noopener">timfilen</a> och
+      <a href="https://github.com/kentlundgren/Bjerred-el/blob/main/Kraftringen/Forbrukning/El%20-%20Parkall%C3%A9n%2015%2C%20Bj%C3%A4rred_Nov_26_Dec_2026_kvartar_med_utomhustemp.xlsx" target="_blank" rel="noopener">kvartsfilen</a> på GitHub.
       <em>(Underlag för alla siffror om elen och utetemperaturen.)</em></li>
     <li id="ref-openmeteo">Open-Meteo (u.å.) <em>Historical Weather API</em> [webbtjänst]. Tillgänglig:
       <a href="https://open-meteo.com/en/docs/historical-weather-api" target="_blank" rel="noopener">https://open-meteo.com/en/docs/historical-weather-api</a>
       (hämtad 2026-12-26). <em>(Jämförelse av utetemperaturen: timvärden för Bjärred 1996–2026.)</em></li>
   </ul>
 
-  <footer><p>Version 1.3 · 2026-12-26 · Kent Lundgren</p></footer>
+  <footer><p>Version 1.4 · 2026-12-26 · Kent Lundgren</p></footer>
 </main>
 
 <div id="meddelande" class="meddelande" role="status" hidden></div>

@@ -74,6 +74,23 @@ class TestResultat(unittest.TestCase):
     def test_julen_lamnas_utanfor_andrar_inte_bilden(self):
         self.assertLess(abs(self.res["utan_julen"]["steg"]), self.res["utan_julen"]["minsta"])
 
+    def test_effektkurvorna(self):
+        e = self.res["effekt"]
+        self.assertEqual(e["fore_nio"]["dygn"], 9)
+        self.assertEqual(e["efter"]["dygn"], 9)
+        self.assertEqual(e["fore_alla"]["dygn"], 46)
+        for k in e.values():
+            self.assertEqual(len(k["medel"]), 96)
+            for m, mx in zip(k["medel"], k["max"]):
+                self.assertLessEqual(m, mx + 1e-9)
+
+    def test_kvartar_summerar_till_timvarden(self):
+        kv = analys.las_kvartsdata()
+        tim = analys.las_timdata()
+        for d in kv:
+            for h in range(24):
+                self.assertAlmostEqual(sum(kv[d][h * 4:h * 4 + 4]), tim[d]["kwh"][h], places=6)
+
     def test_minsta_synliga_ar_tva_standardfel(self):
         for r in self.res["steg"]:
             self.assertAlmostEqual(r["minsta"], 2 * r["se"], places=9)

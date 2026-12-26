@@ -2,6 +2,7 @@
 // UPPDATERING 2026-12-26: timvärden till 25 december, julen, bastumätarna (Tabell 4). Version 1.1.
 // UPPDATERING 2026-12-26: Diagram 3, staplarna ligger inte över y-axelns siffror. Version 1.2.
 // UPPDATERING 2026-12-26: temperaturjämförelsen ligger i texten i index.html. Version 1.3.
+// UPPDATERING 2026-12-26: Diagram 4, effekt per kvart före och efter 17 december. Version 1.4.
 // Visar tabeller och diagram ur resultat.js (skapas av analys.py). Inget nätverksanrop, inget sparas hos besökaren.
 (function () {
   "use strict";
@@ -225,6 +226,73 @@
       tal(rad[0].diff) + " kWh över väntat, också inom bandet.";
   }
 
+  // ---------------------------------------------------------------- Diagram 4: effekt per kvart
+  function diagram4() {
+    var E = R.effekt;
+    var fore = E[document.querySelector('input[name="fore"]:checked').value === "alla" ? "fore_alla" : "fore_nio"];
+    var efter = E[document.getElementById("utan-jul").checked ? "efter_utan_jul" : "efter"];
+    var v0 = 56, bredd = 650, topp = 22, botten = 270, ymax = 120;
+    var x = function (i) { return v0 + i * bredd / 96; };
+    var y = function (v) { return botten - v / ymax * (botten - topp); };
+    function bana(serie) {
+      var d = "";
+      serie.forEach(function (v, i) {
+        d += (i === 0 ? "M" : "L") + x(i).toFixed(1) + " " + y(v).toFixed(1) + " L" + x(i + 1).toFixed(1) + " " + y(v).toFixed(1) + " ";
+      });
+      return d;
+    }
+    var s = "";
+    for (var v = 0; v <= ymax; v += 20) {
+      s += '<line x1="' + v0 + '" x2="' + (v0 + bredd) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#d5dde5"/>' +
+        '<text x="' + (v0 - 6) + '" y="' + (y(v) + 5) + '" text-anchor="end">' + v + "</text>";
+    }
+    for (var t = 0; t <= 24; t += 4) {
+      s += '<text x="' + x(t * 4) + '" y="' + (botten + 18) + '" text-anchor="middle">' + t + "</text>";
+    }
+    s += '<text x="4" y="14">kW</text><text x="' + (v0 + bredd / 2) + '" y="' + (botten + 38) + '" text-anchor="middle">Klockslag</text>';
+    s += '<path d="' + bana(fore.max) + '" fill="none" stroke="#14568c" stroke-width="1.6" stroke-dasharray="6 4"/>' +
+      '<path d="' + bana(efter.max) + '" fill="none" stroke="#d0661f" stroke-width="1.6" stroke-dasharray="6 4"/>' +
+      '<path d="' + bana(fore.medel) + '" fill="none" stroke="#14568c" stroke-width="2.6"/>' +
+      '<path d="' + bana(efter.medel) + '" fill="none" stroke="#d0661f" stroke-width="2.6"/>';
+    function kl(i) {
+      var h = Math.floor(i / 4), m = (i % 4) * 15;
+      return (h < 10 ? "0" : "") + h + "." + (m < 10 ? "0" : "") + m;
+    }
+    for (var i = 0; i < 96; i++) {
+      var text = "Kl. " + kl(i) + ". Före: medel " + tal(fore.medel[i], 1) + " kW, max " + tal(fore.max[i], 1) +
+        " kW. Efter: medel " + tal(efter.medel[i], 1) + " kW, max " + tal(efter.max[i], 1) + " kW";
+      s += '<rect class="stapel" data-tips="' + text + '" x="' + x(i) + '" y="' + topp + '" width="' + (bredd / 96) + '" height="' + (botten - topp) +
+        '" fill="transparent"><title>' + text + "</title></rect>";
+    }
+    var ly = botten + 56;
+    s += '<g class="teckenforklaring" font-size="13">' +
+      '<line x1="56" x2="84" y1="' + ly + '" y2="' + ly + '" stroke="#14568c" stroke-width="2.6"/><text x="90" y="' + (ly + 4) + '">Före, medel</text>' +
+      '<line x1="200" x2="228" y1="' + ly + '" y2="' + ly + '" stroke="#14568c" stroke-width="1.6" stroke-dasharray="6 4"/><text x="234" y="' + (ly + 4) + '">Före, max</text>' +
+      '<line x1="340" x2="368" y1="' + ly + '" y2="' + ly + '" stroke="#d0661f" stroke-width="2.6"/><text x="374" y="' + (ly + 4) + '">Efter, medel</text>' +
+      '<line x1="490" x2="518" y1="' + ly + '" y2="' + ly + '" stroke="#d0661f" stroke-width="1.6" stroke-dasharray="6 4"/><text x="524" y="' + (ly + 4) + '">Efter, max</text></g>';
+    document.getElementById("diagram4").innerHTML = svg("720 " + (ly + 14),
+      "Effekt per kvart på dygnet i kW, före och efter 17 december. Fyra kurvor: medeleffekt och maxeffekt för varje period.", s);
+
+    var dUte = efter.ute - fore.ute;
+    var vader = dUte * R.modell.b[1];              // kWh per dygn, b[1] är kWh per grad (negativ)
+    var skillnad = efter.dygnsmedel - fore.dygnsmedel;
+    document.getElementById("text-diagram4").innerHTML =
+      "<strong>Före</strong> (" + fore.namn + ", " + fore.dygn + " dygn, " + tal(fore.ute, 1) + " °C ute): medeleffekt över dygnet " +
+      tal(fore.dygnsmedel, 1) + " kW, högsta kvartseffekt " + tal(fore.hogsta) + " kW. <strong>Efter</strong> (" + efter.namn + ", " + efter.dygn +
+      " dygn, " + tal(efter.ute, 1) + " °C ute): " + tal(efter.dygnsmedel, 1) + " kW och " + tal(efter.hogsta) + " kW. Medeleffekten är " +
+      tal(Math.abs(skillnad), 1) + " kW " + (skillnad < 0 ? "lägre" : "högre") + " efter, alltså ungefär " + tal(Math.abs(skillnad) * 24) + " kWh per dygn. " +
+      "Perioderna har olika väder: efter är det " + tal(Math.abs(dUte), 1) + " °C " + (dUte >= 0 ? "varmare" : "kallare") +
+      ", och enligt <a href=\"#Tabell1\">Tabell 1</a> förklarar det ungefär " + tal(Math.abs(vader) / 24, 1) + " kW (" + tal(Math.abs(vader)) +
+      " kWh per dygn) " + (vader <= 0 ? "lägre" : "högre") + " effekt. Det mesta av skillnaden går alltså att förklara med vädret, och diagrammet säger inte hur mycket bastuerna bidrar med. " +
+      "Maxeffekten bygger på " + efter.dygn + " dygn, och ett enda dygn kan styra den.";
+  }
+
+  function startaVal() {
+    document.querySelectorAll('input[name="fore"], #utan-jul').forEach(function (e) {
+      e.addEventListener("change", diagram4);
+    });
+  }
+
   // ---------------------------------------------------------------- Tabell 4 och texten om bastumätarna
   function bastu() {
     var B = R.bastu, S = B.sambandet;
@@ -270,7 +338,7 @@
       tips.style.top = Math.max(8, r.top - tips.offsetHeight - 8) + "px";
     }
     function dolj() { tips.hidden = true; }
-    ["diagram1", "diagram2", "diagram3"].forEach(function (id) {
+    ["diagram1", "diagram2", "diagram3", "diagram4"].forEach(function (id) {
       var d = document.getElementById(id);
       d.addEventListener("pointerover", visa);
       d.addEventListener("pointerout", dolj);
@@ -331,6 +399,8 @@
   diagram1();
   diagram2();
   diagram3();
+  diagram4();
+  startaVal();
   startaTips();
   startaAnkare();
   startaTeknik();

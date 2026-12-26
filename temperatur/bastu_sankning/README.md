@@ -2,7 +2,7 @@
 
 - **Live:** [https://kentlundgren.github.io/Bjerred-el/temperatur/bastu_sankning/](https://kentlundgren.github.io/Bjerred-el/temperatur/bastu_sankning/)
 
-Version 1.3, 2026-12-26. En analys av Kraftringens timvärden (1 november–25 december 2026) och bastumätarnas avläsningar: går det att se
+Version 1.4, 2026-12-26. En analys av Kraftringens timvärden (1 november–25 december 2026) och bastumätarnas avläsningar, med effekt per kvart ur kvartsfilen (Diagram 4): går det att se
 någon skillnad i elen efter att bastutemperaturen sänktes omkring den 17 december? Huvudmätaren visar ingen skillnad. Bastumätarna antyder en minskning, men uträkningen är indirekt och stämmer inte med huvudmätaren. Sidan visar varför och vad som skulle göra svaret säkrare.
 
 | Fil | Innehåll |
