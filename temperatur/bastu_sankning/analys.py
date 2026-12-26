@@ -13,7 +13,7 @@ Modellen: dygnets kWh = konstant + kWh per grad x medeltemperatur ute + dygnstyp
 stängd måndag-tisdag, öppen övriga dagar) + abonnerade kvällar + steg efter ändringen. Steget är
 skillnaden efter ändringen som modellen inte förklarar med de andra variablerna.
 
-SKAPAD 2026-12-23, version 1.0.
+SKAPAD 2026-12-23, version 1.0. UPPDATERING 2026-12-26: timfilen till 25 december, julen, bastumätarna. Version 1.1.
 """
 import datetime as dt
 import json
@@ -24,9 +24,10 @@ import zipfile
 
 HAR = pathlib.Path(__file__).resolve().parent
 XLSX = (HAR.parent.parent / "Kraftringen" / "Forbrukning"
-        / "El - Parkallén 15, Bjärred_Nov_23_Dec_2026_med_utomhustemp.xlsx")
+        / "El - Parkallén 15, Bjärred_Nov_26_Dec_2026_med_utomhustemp.xlsx")
 
-SISTA_DAG = dt.date(2026, 12, 22)          # filen har tomma rader för 23 december
+SISTA_DAG = dt.date(2026, 12, 25)          # filen har nollrader för 26 december (dagen avläses inte)
+JULSTANGT = [dt.date(2026, 12, 24), dt.date(2026, 12, 25)]   # restaurangen stängd, räknas som måndag-tisdag
 ANDRING = dt.date(2026, 12, 17)            # nyhetsbrevet om sänkt värme skickades denna dag
 STARTDATUM = [dt.date(2026, 12, 16), dt.date(2026, 12, 17), dt.date(2026, 12, 18)]
 ABONNERAD = [dt.date(2026, 11, 27), dt.date(2026, 12, 5)]    # restaurangen abonnerad kl. 16-22
@@ -63,6 +64,8 @@ def las_timdata(sokvag=XLSX):
             m = re.search(r"<v>(.*?)</v>", inre or "")
             if m:
                 v[kol] = texter[int(m.group(1))] if 't="s"' in attr else m.group(1)
+        if not re.match(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}", v.get("A", "")):
+            continue                      # rubrikrader och anteckningar under tabellen
         tid = dt.datetime.strptime(v["A"][:16], "%Y-%m-%d %H:%M")
         if tid.date() > SISTA_DAG:
             continue
@@ -118,8 +121,9 @@ def ols(x, y):
 # Modell
 # ---------------------------------------------------------------------------
 def rad_x(datum, d, fran, till, start=None, med_steg=True):
+    grupp = 0 if datum in JULSTANGT else GRUPP[datum.weekday()]
     x = [1.0, medel(d, fran, till)]
-    x += [1.0 if GRUPP[datum.weekday()] == g else 0.0 for g in (1, 2, 3, 4)]
+    x += [1.0 if grupp == g else 0.0 for g in (1, 2, 3, 4)]
     x.append(1.0 if datum in ABONNERAD else 0.0)
     if med_steg:
         x.append(1.0 if datum >= start else 0.0)
@@ -156,7 +160,7 @@ def modelltabell(dagar):
 
 def mantis(dagar):
     """Måndag-tisdag (restaurangen stängd): kWh per dygn mot utetemperatur, anpassat före ändringen."""
-    punkter = [(d, dagar[d]) for d in sorted(dagar) if d.weekday() < 2]
+    punkter = [(d, dagar[d]) for d in sorted(dagar) if d.weekday() < 2 or d in JULSTANGT]
     fore = [(d, v) for d, v in punkter if d < STARTDATUM[0]]
     x = [[1.0, medel(v, 0, 24)] for _, v in fore]
     y = [summa(v, 0, 24) for _, v in fore]
@@ -208,11 +212,70 @@ def synlighet(dagar, steg):
     return {"nivaer": [{"namn": n, "efter": e, "minsta": minsta(e)} for n, e in nivaer], "tabell": tabell}
 
 
+# Avläsningar av bastuaggregatens och varmvattnets mätare (kWh), gjorda för hand.
+START = dt.datetime(2026, 12, 1, 0, 0)
+AVLASNING = dt.datetime(2026, 12, 26, 18, 0)        # klockslaget är en uppskattning
+BASTU_START = {"dam": 77444.0, "herr": 88482.0, "varmvatten": 699526.0}
+BASTU_SLUT = {"dam": 82207.79, "herr": 93081.40, "varmvatten": 702772.0}
+# Bastuaggregatens el per dygn mot månadens medeltemperatur ute, januari-november 2026 (bastu_data.js).
+BASTU_MANADER = [(31, 14729, -0.9), (28, 11839, -1.0), (31, 12760, 4.8), (30, 11225, 6.9), (31, 9024, 11.8),
+                 (30, 7431, 17.0), (31, 8771, 18.0), (31, 8807, 17.5), (30, 10101, 15.4), (31, 10716, 11.4),
+                 (30, 12590, 4.2)]
+
+
+def medeltemp(dagar, fran, till):
+    v = [medel(dagar[d], 0, 24) for d in sorted(dagar) if fran <= d <= till]
+    return sum(v) / len(v)
+
+
+def bastu(dagar):
+    """Bastuaggregatens el före och efter 17 december, uppskattad indirekt: före ändringen antas
+    aggregaten dra som sambandet mellan el och utetemperatur under januari-november säger."""
+    dygn = (AVLASNING - START).total_seconds() / 86400
+    fore_dygn = (dt.datetime.combine(ANDRING, dt.time()) - START).total_seconds() / 86400
+    efter_dygn = dygn - fore_dygn
+    kwh = {k: BASTU_SLUT[k] - BASTU_START[k] for k in BASTU_SLUT}
+    tot = kwh["dam"] + kwh["herr"]
+    x = [[1.0, u] for _, _, u in BASTU_MANADER]
+    y = [k / n for n, k, _ in BASTU_MANADER]
+    b, se, rest = ols(x, y)
+    xm = sum(r[1] for r in x) / len(x)
+    sxx = sum((r[1] - xm) ** 2 for r in x)
+    u_fore = medeltemp(dagar, dt.date(2026, 12, 1), ANDRING - dt.timedelta(days=1))
+    u_efter = medeltemp(dagar, ANDRING, max(dagar))
+    sd = rest * math.sqrt(1 + 1 / len(x) + (u_fore - xm) ** 2 / sxx)
+    vantat_fore = b[0] + b[1] * u_fore
+    vantat_efter = b[0] + b[1] * u_efter
+    efter = (tot - vantat_fore * fore_dygn) / efter_dygn
+    osaker = 2 * sd * fore_dygn / efter_dygn
+    hela = next(r for r in steg_tabell(dagar) if r["matt"] == "hela" and r["start"] == ANDRING.isoformat())
+    skillnad = efter - vantat_efter
+    return {
+        "dygn": dygn, "fore_dygn": fore_dygn, "efter_dygn": efter_dygn,
+        "dam": kwh["dam"], "herr": kwh["herr"], "tot": tot, "per_dygn": tot / dygn,
+        "varmvatten": kwh["varmvatten"], "varmvatten_per_dygn": kwh["varmvatten"] / dygn,
+        "november_per_dygn": 12590 / 30,
+        "sambandet": {"konstant": b[0], "per_grad": b[1], "rest": rest},
+        "ute_fore": u_fore, "ute_efter": u_efter,
+        "vantat_fore": vantat_fore, "vantat_efter": vantat_efter, "sd": sd,
+        "efter_per_dygn": efter, "skillnad": skillnad, "osaker": osaker,
+        "huvud_steg": hela["steg"], "huvud_se": hela["se"],
+        "avstand_sigma": abs(skillnad - hela["steg"]) / math.sqrt((osaker / 2) ** 2 + hela["se"] ** 2),
+    }
+
+
+def utan_julen(dagar):
+    """Steget från 17 december för hela dygnet när 23-25 december lämnas utanför."""
+    rest = {d: v for d, v in dagar.items() if d not in (dt.date(2026, 12, 23), *JULSTANGT)}
+    m = anpassa(rest, 0, 24, ANDRING)
+    return {"steg": m["b"][-1], "se": m["se"][-1], "minsta": 2 * m["se"][-1], "efter": m["efter"]}
+
+
 def bygg_resultat(dagar=None):
     dagar = dagar or las_timdata()
     steg = steg_tabell(dagar)
     return {
-        "version": "1.0",
+        "version": "1.1",
         "andring": ANDRING.isoformat(),
         "forsta": min(dagar).isoformat(),
         "sista": max(dagar).isoformat(),
@@ -220,13 +283,17 @@ def bygg_resultat(dagar=None):
         "per_grad_lag": PER_GRAD_LAG,
         "per_grad_hog": PER_GRAD_HOG,
         "abonnerad": [d.isoformat() for d in ABONNERAD],
-        "dagar": [{"datum": d.isoformat(), "vdag": d.weekday(), "kwh": summa(dagar[d], 0, 24),
+        "dagar": [{"datum": d.isoformat(), "vdag": d.weekday(), "stangd": d.weekday() < 2 or d in JULSTANGT,
+                   "kwh": summa(dagar[d], 0, 24),
                    "ute": medel(dagar[d], 0, 24)} for d in sorted(dagar)],
         "modell": modelltabell(dagar),
         "steg": steg,
         "mantis": mantis(dagar),
         "prognos": prognos(dagar),
         "synlighet": synlighet(dagar, steg),
+        "bastu": bastu(dagar),
+        "utan_julen": utan_julen(dagar),
+        "huvud_dec": sum(summa(d, 0, 24) for k, d in dagar.items() if k >= dt.date(2026, 12, 1)),
     }
 
 

@@ -1,4 +1,5 @@
 // Syns sänkningen av bastutemperaturen i elen? SKAPAD 2026-12-23, version 1.0.
+// UPPDATERING 2026-12-26: timvärden till 25 december, julen, bastumätarna (Tabell 4). Version 1.1.
 // Visar tabeller och diagram ur resultat.js (skapas av analys.py). Inget nätverksanrop, inget sparas hos besökaren.
 (function () {
   "use strict";
@@ -55,6 +56,10 @@
     satt("l-grad", tal(-M.b[1]));
     satt("r-n", String(M.n));
     satt("k-jan", tal(runda5(SYN.nivaer[2].minsta)));
+    satt("l-efter", tal(STEG17.efter));
+    satt("u-sista", datumtext(R.sista));
+    satt("u-huvud", tal(R.huvud_dec));
+    satt("u-jul", tecken(R.utan_julen.steg));
   }
 
   // ---------------------------------------------------------------- Tabell 1
@@ -125,7 +130,7 @@
     var andringsindex = 0;
     dagar.forEach(function (d, i) {
       var abon = R.abonnerad.indexOf(d.datum) >= 0;
-      var farg = abon ? "#1f8a70" : (d.vdag < 2 ? "#8db4d6" : "#14568c");
+      var farg = abon ? "#1f8a70" : (d.stangd ? "#8db4d6" : "#14568c");
       var x = v0 + i * steg + (steg - bw) / 2;
       var text = dagnamn(d.datum) + " " + datumtext(d.datum) + ": " + tal(d.kwh) + " kWh, ute " + tal(d.ute, 1) + " °C" +
         (abon ? ", restaurangen abonnerad" : "");
@@ -144,7 +149,7 @@
       '<rect x="230" y="290" width="12" height="12" fill="#14568c"/><text x="248" y="300">Restaurangen öppen</text>' +
       '<rect x="408" y="290" width="12" height="12" fill="#1f8a70"/><text x="426" y="300">Abonnerad kväll</text></g>';
     document.getElementById("diagram1").innerHTML = svg("720 312",
-      "Stapeldiagram över elen per dygn från 1 november till 22 december 2026, med ett streck vid 17 december.", s);
+      "Stapeldiagram över elen per dygn från 1 november till 25 december 2026, med ett streck vid 17 december.", s);
   }
 
   function diagram2() {
@@ -175,7 +180,7 @@
       "Punktdiagram: elen per dygn mot utetemperatur för måndagar och tisdagar. Kallare dygn har mer el.", s);
     var efter = p.filter(function (q) { return q.efter; });
     document.getElementById("text-diagram2").innerHTML =
-      "Måndag och tisdag är den renaste jämförelsen: restaurangen är stängd, så elen kommer från badet och varmvattnet. " +
+      "Dygn med stängd restaurang (måndag, tisdag, julafton och juldagen) är den renaste jämförelsen: elen kommer från badet och varmvattnet. " +
       "Linjen är anpassad på de " + mt.n_fore + " dygnen före den 16 december och visar ungefär " + tal(-mt.lutning) +
       " kWh per dygn mer för varje grad kallare. De " + efter.length + " dygnen efter ändringen (" +
       efter.map(function (q) { return datumtext(q.datum); }).join(" och ") + ") ligger nära linjen. Så få punkter räcker inte för att dra någon slutsats.";
@@ -183,7 +188,7 @@
 
   function diagram3() {
     var P = R.prognos, rad = P.rader, band = 2 * P.rest;
-    var x = function (i) { return 90 + i * 85; };
+    var x = function (i) { return 62 + i * 64; };
     var y = function (v) { return 270 - (v - 500) / 700 * 240; };
     var s = "";
     for (var v = 500; v <= 1200; v += 100) {
@@ -194,28 +199,60 @@
     rad.forEach(function (r, i) {
       var text = dagnamn(r.datum) + " " + datumtext(r.datum) + ": faktiskt " + tal(r.faktisk) + " kWh, väntat " + tal(r.vantat) +
         " kWh (" + tecken(r.diff) + ")";
-      s += '<rect x="' + (x(i) - 26) + '" y="' + y(r.vantat + band) + '" width="52" height="' + (y(r.vantat - band) - y(r.vantat + band)) +
-        '" fill="#e3ebf3"/><line x1="' + (x(i) - 26) + '" x2="' + (x(i) + 26) + '" y1="' + y(r.vantat) + '" y2="' + y(r.vantat) +
+      s += '<rect x="' + (x(i) - 24) + '" y="' + y(r.vantat + band) + '" width="48" height="' + (y(r.vantat - band) - y(r.vantat + band)) +
+        '" fill="#e3ebf3"/><line x1="' + (x(i) - 24) + '" x2="' + (x(i) + 24) + '" y1="' + y(r.vantat) + '" y2="' + y(r.vantat) +
         '" stroke="#566573" stroke-width="2"/><circle class="stapel" tabindex="0" data-tips="' + text + '" cx="' + x(i) + '" cy="' + y(r.faktisk) +
         '" r="7" fill="' + (r.efter ? "#d0661f" : "#14568c") + '"><title>' + text + "</title></circle>" +
-        '<text x="' + x(i) + '" y="296" text-anchor="middle" font-size="13">' + dagnamn(r.datum) + " " + datumtext(r.datum) + "</text>";
+        '<text x="' + x(i) + '" y="294" text-anchor="middle" font-size="11">' + dagnamn(r.datum) + '</text><text x="' + x(i) + '" y="308" text-anchor="middle" font-size="11">' + datumtext(r.datum) + "</text>";
     });
     var delare = (x(0) + x(1)) / 2;
     s += '<line x1="' + delare + '" x2="' + delare + '" y1="24" y2="276" stroke="#1c2833" stroke-dasharray="5 4"/>' +
       '<text x="' + (delare + 6) + '" y="38" font-size="13">Från 17 december</text>';
-    s += '<g class="teckenforklaring" font-size="13"><rect x="60" y="316" width="24" height="12" fill="#e3ebf3"/><text x="90" y="326">Väntat ± 2 × restspridning</text>' +
-      '<line x1="290" x2="314" y1="322" y2="322" stroke="#566573" stroke-width="2"/><text x="320" y="326">Väntat</text>' +
-      '<circle cx="410" cy="322" r="6" fill="#14568c"/><text x="422" y="326">Faktiskt före</text>' +
-      '<circle cx="540" cy="322" r="6" fill="#d0661f"/><text x="552" y="326">Faktiskt efter</text></g>';
-    document.getElementById("diagram3").innerHTML = svg("720 340",
-      "Elen per dygn 16 till 22 december mot vad modellen väntade, med ett band för vanlig variation.", s);
+    s += '<g class="teckenforklaring" font-size="13"><rect x="60" y="326" width="24" height="12" fill="#e3ebf3"/><text x="90" y="336">Väntat ± 2 × restspridning</text>' +
+      '<line x1="290" x2="314" y1="332" y2="332" stroke="#566573" stroke-width="2"/><text x="320" y="336">Väntat</text>' +
+      '<circle cx="410" cy="332" r="6" fill="#14568c"/><text x="422" y="336">Faktiskt före</text>' +
+      '<circle cx="540" cy="332" r="6" fill="#d0661f"/><text x="552" y="336">Faktiskt efter</text></g>';
+    document.getElementById("diagram3").innerHTML = svg("720 350",
+      "Elen per dygn 16 till 25 december mot vad modellen väntade, med ett band för vanlig variation.", s);
     var efter = rad.filter(function (r) { return r.efter; });
     var medel = efter.reduce(function (a, r) { return a + r.diff; }, 0) / efter.length;
     document.getElementById("text-diagram3").innerHTML =
       "Modellen är här anpassad på tiden före den 16 december (" + P.n_fore + " dygn). Bandet är ±2 gånger restspridningen (±" +
-      tal(runda5(band)) + " kWh per dygn), där de flesta vanliga dygn hamnar. Under 17–22 december ligger elen i genomsnitt " +
+      tal(runda5(band)) + " kWh per dygn), där de flesta vanliga dygn hamnar. Under 17–25 december ligger elen i genomsnitt " +
       tal(Math.abs(medel)) + " kWh per dygn " + (medel < 0 ? "under" : "över") + " det väntade, mitt i bandet. Den 16 december, före brevet, låg elen " +
       tal(rad[0].diff) + " kWh över väntat, också inom bandet.";
+  }
+
+  // ---------------------------------------------------------------- Tabell 4 och texten om bastumätarna
+  function bastu() {
+    var B = R.bastu, S = B.sambandet;
+    function rad(namn, kwh, per, nov) {
+      return "<tr><th scope=\"row\">" + namn + "</th><td>" + tal(kwh) + "</td><td>" + tal(per) + "</td><td>" + nov + "</td></tr>";
+    }
+    document.getElementById("bastu-rader").innerHTML =
+      rad("Dambastun", B.dam, B.dam / B.dygn, "–") +
+      rad("Herrbastun", B.herr, B.herr / B.dygn, "–") +
+      rad("Bastuerna tillsammans", B.tot, B.per_dygn, tal(B.november_per_dygn)) +
+      rad("Varmvattnet", B.varmvatten, B.varmvatten_per_dygn, "–");
+    satt("b-dygn", tal(B.dygn, 1));
+    satt("b-vantat-fore", tal(runda5(B.vantat_fore)));
+    satt("b-ute-fore", tal(B.ute_fore, 1));
+    satt("b-fore-dygn", tal(B.fore_dygn));
+    satt("b-efter-dygn", tal(B.efter_dygn, 2));
+    satt("b-efter", tal(runda5(B.efter_per_dygn)));
+    satt("b-vantat-efter", tal(runda5(B.vantat_efter)));
+    satt("b-ute-efter", tal(B.ute_efter, 1));
+    satt("b-skillnad", tal(-B.skillnad));
+    satt("b-skillnad2", tal(-B.skillnad));
+    satt("b-osaker", tal(runda5(B.osaker)));
+    satt("b-samband-k", tal(S.konstant));
+    satt("b-samband-g", tal(-S.per_grad, 1));
+    satt("b-rest", tal(S.rest));
+    satt("b-huvud", tecken(B.huvud_steg));
+    satt("b-huvud-se", tal(B.huvud_se));
+    satt("b-sigma", tal(B.avstand_sigma, 1));
+    satt("b-nov", tal(B.november_per_dygn));
+    satt("b-per", tal(B.per_dygn));
   }
 
   // ---------------------------------------------------------------- värde vid pekning, direktlänkar, teknik
@@ -285,6 +322,7 @@
   }
 
   texter();
+  bastu();
   tabell1();
   tabell2();
   tabell3();

@@ -2,9 +2,8 @@
 
 - **Live:** [https://kentlundgren.github.io/Bjerred-el/temperatur/bastu_sankning/](https://kentlundgren.github.io/Bjerred-el/temperatur/bastu_sankning/)
 
-Version 1.0, 2026-12-23. En analys av Kraftringens timvärden (1 november–22 december 2026): går det att se
-någon skillnad i elen efter att bastutemperaturen sänktes omkring den 17 december? Svaret just nu är nej, och sidan
-visar varför och vad som skulle göra svaret säkrare.
+Version 1.1, 2026-12-26. En analys av Kraftringens timvärden (1 november–25 december 2026) och bastumätarnas avläsningar: går det att se
+någon skillnad i elen efter att bastutemperaturen sänktes omkring den 17 december? Huvudmätaren visar ingen skillnad. Bastumätarna antyder en minskning, men uträkningen är indirekt och stämmer inte med huvudmätaren. Sidan visar varför och vad som skulle göra svaret säkrare.
 
 | Fil | Innehåll |
 |---|---|
@@ -16,8 +15,8 @@ visar varför och vad som skulle göra svaret säkrare.
 | [`resultat.js`](https://github.com/kentlundgren/Bjerred-el/blob/main/temperatur/bastu_sankning/resultat.js) | Beräknade värden som sidan visar (skapas av `analys.py`) |
 | [`og-bild.jpg`](https://kentlundgren.github.io/Bjerred-el/temperatur/bastu_sankning/og-bild.jpg), [`bygg_og_bild.py`](https://github.com/kentlundgren/Bjerred-el/blob/main/temperatur/bastu_sankning/bygg_og_bild.py) | Delningsbilden och skriptet som ritar den |
 
-Ny uppföljning, till exempel i januari: lägg den nya timfilen i `Kraftringen/Forbrukning/`, ändra `XLSX` och
-`SISTA_DAG` i `analys.py`, kör `python analys.py` och `python -m unittest` (justera dygnsantalet i testet), och höj
+Ny uppföljning, till exempel i januari: lägg den nya timfilen i `Kraftringen/Forbrukning/`, ändra `XLSX`, `SISTA_DAG`, `AVLASNING`
+och `BASTU_SLUT` i `analys.py`, kör `python analys.py` och `python -m unittest` (justera dygnsantalet i testet), och höj
 sidans version.
 
 ## Repo
