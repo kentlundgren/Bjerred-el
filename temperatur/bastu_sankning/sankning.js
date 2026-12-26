@@ -3,6 +3,7 @@
 // UPPDATERING 2026-12-26: Diagram 3, staplarna ligger inte över y-axelns siffror. Version 1.2.
 // UPPDATERING 2026-12-26: temperaturjämförelsen ligger i texten i index.html. Version 1.3.
 // UPPDATERING 2026-12-26: Diagram 4, effekt per kvart före och efter 17 december. Version 1.4.
+// UPPDATERING 2026-12-26: delningsbild med Diagram 4. Version 1.5.
 // Visar tabeller och diagram ur resultat.js (skapas av analys.py). Inget nätverksanrop, inget sparas hos besökaren.
 (function () {
   "use strict";
