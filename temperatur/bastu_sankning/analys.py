@@ -17,6 +17,7 @@ SKAPAD 2026-12-23, version 1.0. UPPDATERING 2026-12-26: timfilen till 25 decembe
 UPPDATERING 2027-01-02: hela december ur kvartsfilen, bastumätarna 31 december, nyårsafton. Version 2.0.
 """
 import datetime as dt
+import functools
 import json
 import math
 import pathlib
@@ -169,6 +170,34 @@ def ols(x, y):
 # ---------------------------------------------------------------------------
 # Modell
 # ---------------------------------------------------------------------------
+# Nyårsafton stängde bastun kl. 17 i stället för kl. 22. Det vet modellen inte av sig själv, så det väntade värdet för
+# 31 december sänks med den uppmätta skillnaden mot vanliga söndagar (då restaurangen också är stängd på kvällen).
+KVALL = range(17, 22)
+
+
+@functools.lru_cache(maxsize=None)
+def bastu_stangning():
+    """kWh mindre per timme kl. 17-22 den 31 december: {timme: kWh}, plus jämförelsen mot måndag-tisdag."""
+    kvartar = las_kvartsdata()
+    vanliga = [d for d in sorted(kvartar) if d < HELGER[0] and d not in ABONNERAD]
+
+    def timme(dagar, h):
+        return sum(sum(kvartar[d][h * 4:h * 4 + 4]) for d in dagar) / len(dagar)
+
+    def mot(veckodagar):
+        ds = [d for d in vanliga if d.weekday() in veckodagar]
+        return {h: timme(ds, h) - timme([dt.date(2026, 12, 31)], h) for h in KVALL}
+
+    return {"timmar": mot((6,)), "kwh": sum(mot((6,)).values()), "kwh_mot_man_tis": sum(mot((0, 1)).values())}
+
+
+def kand_minskning(datum, fran, till):
+    """Känd minskning som läggs till dygnets värde i modellen (samma sak som att sänka det väntade)."""
+    if datum != dt.date(2026, 12, 31):
+        return 0.0
+    return sum(v for h, v in bastu_stangning()["timmar"].items() if fran <= h < till)
+
+
 def rad_x(datum, d, fran, till, start=None, med_steg=True):
     grupp = dygnstyp(datum)
     x = [1.0, medel(d, fran, till)]
@@ -183,7 +212,7 @@ def anpassa(dagar, fran, till, start):
     """Modell med steg från startdatumet. Returnerar koefficienter, standardfel och restspridning."""
     datum = sorted(dagar)
     x = [rad_x(dt_, dagar[dt_], fran, till, start) for dt_ in datum]
-    y = [summa(dagar[dt_], fran, till) for dt_ in datum]
+    y = [summa(dagar[dt_], fran, till) + kand_minskning(dt_, fran, till) for dt_ in datum]
     b, se, rest = ols(x, y)
     return {"b": b, "se": se, "rest": rest, "efter": sum(1 for dt_ in datum if dt_ >= start),
             "n": len(datum)}
@@ -231,7 +260,7 @@ def prognos(dagar):
     for d in sorted(dagar):
         if d < STARTDATUM[0]:
             continue
-        v = sum(bi * xi for bi, xi in zip(b, rad_x(d, dagar[d], 0, 24, med_steg=False)))
+        v = sum(bi * xi for bi, xi in zip(b, rad_x(d, dagar[d], 0, 24, med_steg=False))) - kand_minskning(d, 0, 24)
         fakt = summa(dagar[d], 0, 24)
         rader.append({"datum": d.isoformat(), "vdag": d.weekday(), "ute": medel(dagar[d], 0, 24),
                       "faktisk": fakt, "vantat": v, "diff": fakt - v, "efter": d >= ANDRING})
@@ -418,6 +447,7 @@ def bygg_resultat(dagar=None):
         "bastu": bastu(dagar),
         "effekt": effekt(dagar, kvartar),
         "nyar": nyarsafton(kvartar),
+        "stangning": {"kwh": bastu_stangning()["kwh"], "kwh_mot_man_tis": bastu_stangning()["kwh_mot_man_tis"]},
         "oppet": oppettider(kvartar),
         "mellan": mellan_mataravlasningar(),
         "utan_julen": utan_julen(dagar),

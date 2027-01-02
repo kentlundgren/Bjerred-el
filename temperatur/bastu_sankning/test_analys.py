@@ -51,8 +51,8 @@ class TestResultat(unittest.TestCase):
 
     def test_steg_17_dec_hela_dygnet(self):
         r = self.steg("hela", "2026-12-17")
-        self.assertAlmostEqual(r["steg"], 9.7, delta=0.5)
-        self.assertAlmostEqual(r["se"], 30.7, delta=0.5)
+        self.assertAlmostEqual(r["steg"], 18.1, delta=0.5)
+        self.assertAlmostEqual(r["se"], 29.6, delta=0.5)
         self.assertEqual(r["efter"], 15)
 
     def test_decembersumman_stammer_med_avlasningen_av_huvudmataren(self):

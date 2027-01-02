@@ -23,6 +23,28 @@
      kalla      valfritt: var siffrorna kommer från
 */
 window.MANADENS_FLASH = [
+  // UPPDATERING 2027-01-02: tidig flash för december 2026, före fakturan. Id '2026-12-prel', så att den slutliga
+  // posten ('2026-12') visas som ny när priset är klart. Ersätt då den här posten.
+  {
+    id: '2026-12-prel',
+    manad: 'December 2026 (före fakturan)',
+    publicerad: '2027-01-02',
+    rubrik: 'December: 29 061 kWh. Priset per kWh är inte klart',
+    nyckelrad: '937 kWh per dygn. Kostnaden vet vi omkring den 10 januari.',
+    text: [
+      'Vi vet nu hur mycket el som gick åt i december, men ännu inte vad den kostar. Priset per kWh kommer med fakturan omkring den 10 januari.',
+      'Förbrukningen blev 29 061 kWh, eller 937 kWh per dygn. November hade 884 kWh per dygn. Jämfört med december 2025 ' +
+        '(30 015 kWh) är det 954 kWh mindre.',
+      'Öppettiderna märks tydligt. Före julveckan gick det åt 777 kWh en vanlig måndag eller tisdag, när restaurangen är stängd, ' +
+        'och 1 038 kWh en lördag. Vädret märks också: en grad kallare ute har betytt ungefär 25 kWh mer per dygn.',
+      'Temperaturen i bastun sänktes i mitten av december. Någon tydlig minskning syns ännu inte i elmätaren, som mäter hela ' +
+        'anläggningen. En liten minskning kan gömma sig i den vanliga variationen mellan dygnen.',
+      'På nyårsafton stängde bastun kl. 17 i stället för kl. 22. Den kvällen gick det åt ungefär 165 kWh mindre än en vanlig söndagskväll.'
+    ],
+    lar: 'kWh (kilowattimme) är mängden el, det som vi betalar för. En apparat på 1 kW som är på i en timme använder 1 kWh.',
+    lank: { text: 'Syns sänkningen av bastutemperaturen i elen?', href: 'temperatur/bastu_sankning/index.html' },
+    kalla: 'Elnätets kvartsvärden och avläsningen av huvudmätaren, december 2026.'
+  },
   // UPPDATERING 2026-12-10: november 2026 (faktura 3228066506).
   {
     id: '2026-11',

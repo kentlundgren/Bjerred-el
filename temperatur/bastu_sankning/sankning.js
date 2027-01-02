@@ -7,6 +7,7 @@
 // UPPDATERING 2027-01-02: hela december, Diagram 3 för 17 dygn, nyårsafton. Version 2.0.
 // UPPDATERING 2027-01-02: julveckans öppettider, jämförelsen 28–29 december. Version 2.1.
 // UPPDATERING 2027-01-02: Diagram 5 och Tabell 5–6, effekten per timme efter öppettid. Version 2.2.
+// UPPDATERING 2027-01-02: väntat värde 31 december sänkt för bastuns stängning kl. 17. Version 2.4.
 // Visar tabeller och diagram ur resultat.js (skapas av analys.py). Inget nätverksanrop, inget sparas hos besökaren.
 (function () {
   "use strict";
@@ -68,6 +69,10 @@
     satt("u-jul-se", tal(R.utan_julen.se));
     satt("u-steg", tecken(STEG17.steg));
     var N = R.nyar;
+    var SP = R.stangning;
+    satt("st-son", tal(runda5(SP.kwh)));
+    satt("st-son2", tal(runda5(SP.kwh)));
+    satt("st-mantis", tal(runda5(SP.kwh_mot_man_tis)));
     var O = R.oppet, typ = O.typer;
     satt("op-lunch", tal(typ[typ.length - 1].kwh));
     satt("op-stangd", tal(typ[0].kwh));
@@ -240,8 +245,8 @@
       "Modellen är här anpassad på tiden före den 15 december (" + P.n_fore + " dygn). Bandet är ±2 gånger restspridningen (±" +
       tal(runda5(band)) + " kWh per dygn), där de flesta vanliga dygn hamnar. Under 17–31 december ligger elen i genomsnitt " +
       tal(Math.abs(medel)) + " kWh per dygn " + (medel < 0 ? "under" : "över") + " det väntade. Fram till den 24 december följer " +
-      "den modellen väl utom den 23, då restaurangen hade lunchöppet i stället för kvällsöppet. Den 25–27 ligger elen högre " +
-      "och på nyårsafton lägre. Siffrorna under prickarna är datum i december.";
+      "den modellen väl utom den 23, då restaurangen hade lunchöppet i stället för kvällsöppet. Den 25–27 ligger elen högre" +
+      ". För nyårsafton är det väntade sänkt med " + tal(runda5(R.stangning.kwh)) + " kWh, eftersom bastun stängde kl. 17. Siffrorna under prickarna är datum i december.";
   }
 
   // ---------------------------------------------------------------- Diagram 4: effekt per kvart

@@ -524,7 +524,8 @@ och hanteras i `kraftringen.json` (Spotpris) och `STANDARD` (intern debitering).
 
 - **Steg 1:** kWh för december i de fyra datafilerna (29 061 kWh, bad 15 711, restaurang 13 350, kostnad `null`).
 - Uppskattningen 27 882 kWh (omkring 26 december) loggad i `prognoser.md` och `prognoser.js`.
-- `temperatur/bastu_sankning/` räknad om på hela december, version 2.0.
+- `temperatur/bastu_sankning/` räknad om på hela december (version 2.4).
+- **Steg 2k:** tidig flash före fakturan (`id: '2026-12-prel'`). Ersätt den med `'2026-12'` när fakturan är inlagd.
 - **Kvar (cirka 10 januari):** fakturan och steg 2a–2o, Del B, Wondr-passeringar för december i inpasseringsdatan, och känslighetsanalyserna (2h) efter december.
 
 ## Ännu inte gjort / öppna beslut
