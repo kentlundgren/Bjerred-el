@@ -13,6 +13,7 @@
      UPPDATERING 2027-01-02: det väntade värdet för 31 december sänkt för bastuns tidiga stängning. Version 2.4.
      UPPDATERING 2027-01-02: nyårsaftons tidiga stängning sammanfattad i inledningen, per kväll och per timme. Version 2.5.
      UPPDATERING 2027-01-02: omkring 35 kWh och cirka 120 kr per timme för bastun och varmvattnet. Version 2.6.
+     UPPDATERING 2027-01-02: teoretisk vinst av 70 i stället för 75 grader, per timme och dygn. Version 2.7.
      Siffrorna kommer ur resultat.js, som analys.py räknar fram ur Kraftringens tim- och kvartsvärden. -->
 <head>
   <meta charset="utf-8">
@@ -63,6 +64,13 @@
     bastun nästa morgon är inte med. En överslagsräkning ur bastuns och varmvattnets egna mätare ger ungefär samma
     sak. <strong>Räkna med omkring 35 kWh per timme</strong>, vilket är <strong>cirka 120 kr exkl. moms</strong> med
     novembers rörliga elpriser. <a href="#nyar">Så är det räknat</a>.</p>
+
+  <p class="sammanfattning" id="fem-grader"><strong>Fem grader lägre, i teorin.</strong> Sänks båda bastuarna från 75
+    till 70 °C bör det spara ungefär <strong>30–50 kWh per dygn</strong> för de två tillsammans, alltså
+    <strong>2–3 kWh per öppettimme</strong> (15 timmar). Med novembers rörliga priser är det
+    <strong>cirka 100–180 kr per dygn</strong>, eller 7–12 kr per timme, exkl. moms. Det motsvarar ungefär en timmes
+    kortare öppettid per dag. Talen är beräknade, inte uppmätta: 30 är räkningen och 50 ett tak
+    (<a href="../bastu/index.html">så räknas en grad</a>).</p>
 
   <div class="nyckeltal">
     <div><span class="stort" id="n-efter">–</span>dygn efter 17 december</div>
@@ -385,7 +393,7 @@
       (hämtad 2026-12-26). <em>(Jämförelse av utetemperaturen: timvärden för Bjärred 1996–2026.)</em></li>
   </ul>
 
-  <footer><p>Version 2.6 · 2027-01-02 · Kent Lundgren</p></footer>
+  <footer><p>Version 2.7 · 2027-01-02 · Kent Lundgren</p></footer>
 </main>
 
 <div id="meddelande" class="meddelande" role="status" hidden></div>
