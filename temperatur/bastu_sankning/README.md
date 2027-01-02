@@ -2,7 +2,7 @@
 
 - **Live:** [https://kentlundgren.github.io/Bjerred-el/temperatur/bastu_sankning/](https://kentlundgren.github.io/Bjerred-el/temperatur/bastu_sankning/)
 
-Version 2.2, 2027-01-02. En analys av Kraftringens värden (1 november–31 december 2026) och bastumätarnas avläsningar, med effekt per kvart ur kvartsfilen (Diagram 4): går det att se
+Version 2.3, 2027-01-02. En analys av Kraftringens värden (1 november–31 december 2026) och bastumätarnas avläsningar, med effekt per kvart ur kvartsfilen (Diagram 4): går det att se
 någon skillnad i elen efter att bastutemperaturen sänktes omkring den 17 december? Huvudmätaren visar ingen tydlig minskning. Restaurangens öppettider syns tydligt i elen, och nyårsafton, då bastun stängde
 kl. 17, syns däremot direkt i elen.
 
@@ -14,7 +14,7 @@ kl. 17, syns däremot direkt i elen.
 | [`analys.py`](https://github.com/kentlundgren/Bjerred-el/blob/main/temperatur/bastu_sankning/analys.py) | Läser timfilen i `Kraftringen/Forbrukning/`, räknar modellen och skriver `resultat.js` |
 | [`test_analys.py`](https://github.com/kentlundgren/Bjerred-el/blob/main/temperatur/bastu_sankning/test_analys.py) | Tester: `python -m unittest` |
 | [`resultat.js`](https://github.com/kentlundgren/Bjerred-el/blob/main/temperatur/bastu_sankning/resultat.js) | Beräknade värden som sidan visar (skapas av `analys.py`) |
-| [`og-dygnet.jpg`](https://kentlundgren.github.io/Bjerred-el/temperatur/bastu_sankning/og-dygnet.jpg) (delningsbilden som sidan använder nu, Diagram 4 ur en skärmbild), [`og-bild.jpg`](https://kentlundgren.github.io/Bjerred-el/temperatur/bastu_sankning/og-bild.jpg), [`bygg_og_bild.py`](https://github.com/kentlundgren/Bjerred-el/blob/main/temperatur/bastu_sankning/bygg_og_bild.py) | Delningsbilden och skriptet som ritar den |
+| [`og-oppettider.jpg`](https://kentlundgren.github.io/Bjerred-el/temperatur/bastu_sankning/og-oppettider.jpg) (delningsbilden som sidan använder, Diagram 5), [`bygg_og_bild.py`](https://github.com/kentlundgren/Bjerred-el/blob/main/temperatur/bastu_sankning/bygg_og_bild.py), [`og-dygnet.jpg`](https://kentlundgren.github.io/Bjerred-el/temperatur/bastu_sankning/og-dygnet.jpg) och [`og-bild.jpg`](https://kentlundgren.github.io/Bjerred-el/temperatur/bastu_sankning/og-bild.jpg) (tidigare delningsbilder) | Delningsbilden och skriptet som ritar den |
 
 Temperaturjämförelsen i avsnittet Underlaget är räknad mot Open-Meteos arkiv-API (`latitude=55.72&longitude=13.03`, timvärden, 1996–2026) och står som text i `index.html`.
 

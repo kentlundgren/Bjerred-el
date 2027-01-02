@@ -1,7 +1,8 @@
-"""Ritar delningsbilden og-bild.jpg (1200 x 630) till sidan om sänkt bastutemperatur.
+"""Ritar delningsbilden og-oppettider.jpg (1200 x 630) till sidan om sänkt bastutemperatur: Diagram 5.
 
 Kör i mappen temperatur/bastu_sankning/:  python bygg_og_bild.py
-Kräver Pillow och typsnitten Segoe UI. Staplarna kommer ur resultat.js (skapas av analys.py).
+Kräver Pillow och typsnitten Segoe UI. Värdena kommer ur resultat.js (skapas av analys.py), så bilden
+följer sidan. UPPDATERING 2027-01-02: bilden visar Diagram 5, effekten per timme efter öppettid.
 """
 import json
 import pathlib
@@ -11,11 +12,15 @@ from PIL import Image, ImageDraw, ImageFont
 HAR = pathlib.Path(__file__).resolve().parent
 TEXT = (28, 40, 51)
 DAMPAD = (86, 101, 115)
-BLA = (20, 86, 140)
-LJUSBLA = (141, 180, 214)
-GRON = (31, 138, 112)
-RUTA = (234, 243, 251)
-ORANGE = (208, 102, 31)
+RUTNAT = (213, 221, 229)
+
+# Samma dygnstyper, färger och förval som i Diagram 5 (sankning.js). (nyckel, färg, streckad, etikett)
+SERIER = [
+    ("mantis", "#257de0", False, "Mån–tis, stängt"),
+    ("onstors", "#f47230", False, "Ons–tors, 17–22"),
+    ("lor", "#f2a600", False, "Lördag, 11–22"),
+    ("lunch", "#257de0", True, "28–29 dec, 11–15"),
+]
 
 
 def font(storlek, fet=False):
@@ -28,36 +33,58 @@ def las_resultat():
     return json.loads(text[text.index("{"):text.rindex("}") + 1])
 
 
+def linje(d, punkter, farg, streckad, bredd=6):
+    """Rak eller streckad linje genom punkterna. Strecken löper vidare runt hörnen."""
+    if not streckad:
+        d.line(punkter, fill=farg, width=bredd, joint="curve")
+        return
+    streck, lucka, lage = 18, 11, 0.0
+    for (ax, ay), (bx, by) in zip(punkter, punkter[1:]):
+        langd = ((bx - ax) ** 2 + (by - ay) ** 2) ** 0.5
+        gatt = 0.0
+        while gatt < langd:
+            i_streck = lage < streck
+            kvar = (streck if i_streck else streck + lucka) - lage
+            steg = min(kvar, langd - gatt)
+            if i_streck:
+                t0, t1 = gatt / langd, (gatt + steg) / langd
+                d.line([(ax + (bx - ax) * t0, ay + (by - ay) * t0), (ax + (bx - ax) * t1, ay + (by - ay) * t1)],
+                       fill=farg, width=bredd)
+            gatt += steg
+            lage = (lage + steg) % (streck + lucka)
+
+
 def main():
-    res = las_resultat()
+    typer = {t["nyckel"]: t for t in las_resultat()["oppet"]["typer"]}
     bild = Image.new("RGB", (1200, 630), "white")
     d = ImageDraw.Draw(bild)
-    d.text((600, 60), "Syns sänkt bastutemperatur i elen?", font=font(52, True), fill=TEXT, anchor="mm")
-    d.text((600, 122), "Nio dygn efter: ingen tydlig skillnad ännu", font=font(34), fill=ORANGE, anchor="mm")
+    d.text((600, 48), "Öppettiderna syns i elen", font=font(52, True), fill=TEXT, anchor="mm")
+    d.text((600, 104), "Medeleffekt per timme, kW, 1 november–22 december samt 28–29 december 2026", font=font(28), fill=DAMPAD, anchor="mm")
 
-    dagar = res["dagar"]
-    x0, x1, botten, topp, maxv = 70, 1130, 480, 190, 1400
-    steg = (x1 - x0) / len(dagar)
-    bredd = steg * 0.76
-    andring_x = None
-    for i, dag in enumerate(dagar):
-        farg = GRON if dag["datum"] in res["abonnerad"] else (LJUSBLA if dag["stangd"] else BLA)
-        x = x0 + i * steg + (steg - bredd) / 2
-        y = botten - dag["kwh"] / maxv * (botten - topp)
-        d.rectangle([x, y, x + bredd, botten], fill=farg)
-        if dag["datum"] == res["andring"]:
-            andring_x = x0 + i * steg
-    d.line([x0, botten, x1, botten], fill=DAMPAD, width=2)
-    d.line([andring_x, topp - 20, andring_x, botten], fill=TEXT, width=3)
-    d.text((andring_x - 10, topp - 30), "17 december", font=font(28, True), fill=TEXT, anchor="rm")
-    d.text((x0, botten + 28), "1 november", font=font(26), fill=DAMPAD, anchor="lm")
-    d.text((x1, botten + 28), "25 december", font=font(26), fill=DAMPAD, anchor="rm")
-    d.text((600, 570), "Elen per dygn, kWh per dygn · minsta synliga skillnad ≈ "
-           + str(round(res["synlighet"]["nivaer"][0]["minsta"] / 5) * 5) + " kWh per dygn",
-           font=font(28), fill=TEXT, anchor="mm")
-    d.text((600, 606), "Ljusblå: restaurangen stängd · Mörkblå: öppen · Grön: abonnerad kväll · Bastumätarna antyder en minskning",
+    x0, x1, topp, botten, ymax = 90, 1150, 150, 490, 90
+    x = lambda h: x0 + h * (x1 - x0) / 24
+    y = lambda v: botten - v / ymax * (botten - topp)
+    for v in range(0, ymax + 1, 30):
+        d.line([x0, y(v), x1, y(v)], fill=RUTNAT, width=2)
+        d.text((x0 - 12, y(v)), str(v), font=font(26), fill=TEXT, anchor="rm")
+    d.text((x0 - 12, topp - 20), "kW", font=font(24), fill=DAMPAD, anchor="rm")
+    for h in range(0, 25, 4):
+        d.text((x(h), botten + 24), "kl. " + str(h), font=font(24), fill=DAMPAD, anchor="mm")
+
+    for nyckel, farg, streckad, _ in SERIER:
+        punkter = []
+        for h, v in enumerate(typer[nyckel]["kw"]):
+            punkter += [(x(h), y(v)), (x(h + 1), y(v))]
+        linje(d, punkter, farg, streckad)
+
+    for i, (_, farg, streckad, etikett) in enumerate(SERIER):
+        vx = 60 + i * 285
+        linje(d, [(vx, 565), (vx + 47, 565)], farg, streckad)
+        d.text((vx + 58, 565), etikett, font=font(24), fill=TEXT, anchor="lm")
+    d.text((600, 606), "Restaurangens öppettider. Effekten gäller hela anläggningen, även badet.",
            font=font(22), fill=DAMPAD, anchor="mm")
-    ut = HAR / "og-bild.jpg"
+
+    ut = HAR / "og-oppettider.jpg"
     bild.save(ut, "JPEG", quality=90, optimize=True)
     print(ut.name, ut.stat().st_size, "byte")
 
