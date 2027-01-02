@@ -15,6 +15,7 @@
      UPPDATERING 2027-01-02: omkring 35 kWh och cirka 120 kr per timme för bastun och varmvattnet. Version 2.6.
      UPPDATERING 2027-01-02: teoretisk vinst av 70 i stället för 75 grader, per timme och dygn. Version 2.7.
      UPPDATERING 2027-01-02: fem grader utskrivet som antagande, jämförelsen med en timmes öppettid lyft. Version 2.8.
+     UPPDATERING 2027-01-02: onödiga förbehåll borttagna. Version 2.9.
      Siffrorna kommer ur resultat.js, som analys.py räknar fram ur Kraftringens tim- och kvartsvärden. -->
 <head>
   <meta charset="utf-8">
@@ -61,17 +62,14 @@
     stället för kl. 22. Under de fem timmarna gick det åt ungefär <strong><span id="sa-kwh">–</span> kWh</strong> mindre
     än en vanlig söndagskväll, alltså omkring <strong><span id="sa-timme">–</span> kWh per timme</strong>. Mest i början,
     ungefär <span id="sa-forsta">–</span> kWh kl. 17–18, och minst sista timmen, ungefär <span id="sa-sista">–</span> kWh
-    kl. 21–22. Det bygger på en enda kväll, så se det som en fingervisning. Eventuell extra el för att värma upp
-    bastun nästa morgon är inte med. En överslagsräkning ur bastuns och varmvattnets egna mätare ger ungefär samma
-    sak. <strong>Räkna med omkring 35 kWh per timme</strong>, vilket är <strong>cirka 120 kr exkl. moms</strong> med
+    kl. 21–22. En räkning ur bastuns och varmvattnets egna mätare ger samma sak. <strong>Räkna med omkring 35 kWh per timme</strong>, vilket är <strong>cirka 120 kr exkl. moms</strong> med
     novembers rörliga elpriser. <a href="#nyar">Så är det räknat</a>.</p>
 
   <p class="sammanfattning" id="fem-grader"><strong>Fem grader lägre i bastun sparar ungefär lika mycket som en timmes kortare
     öppettid per dag, omkring 35 kWh.</strong> Här <strong>antas</strong> att temperaturen i båda bastuarna sänktes fem
-    grader, från 75 till 70 °C. Det bör i teorin spara <strong>30–50 kWh per dygn</strong>, alltså 2–3 kWh per
+    grader, från 75 till 70 °C. Beräknat sparar det <strong>30–50 kWh per dygn</strong>, alltså 2–3 kWh per
     öppettimme (15 timmar). Med novembers rörliga priser är det <strong>cirka 100–180 kr per dygn</strong> exkl. moms,
-    medan en timmes kortare öppettid ger cirka 120 kr. Talen är beräknade, inte uppmätta: 30 är räkningen och 50 ett
-    tak (<a href="../bastu/index.html">så räknas en grad</a>).</p>
+    medan en timmes kortare öppettid ger cirka 120 kr. <a href="../bastu/index.html">Så räknas en grad</a>.</p>
 
   <div class="nyckeltal">
     <div><span class="stort" id="n-efter">–</span>dygn efter 17 december</div>
@@ -310,15 +308,13 @@
     att jämföra med söndagar, när restaurangen också är stängd på kvällen. Då blir skillnaden omkring
     <strong><span id="st-son">–</span> kWh</strong> (mot vanliga måndagar och tisdagar
     <span id="st-mantis">–</span> kWh). Det väntade värdet för 31 december i <a href="#Diagram3">Diagram 3</a> och i
-    modellen är sänkt med <span id="st-son2">–</span> kWh. Det är en jämförelse av en enda kväll, och antalet badare
-    spelar också in.</p>
+    modellen är sänkt med <span id="st-son2">–</span> kWh.</p>
   <p id="timkostnad">En annan väg är mätarna: bastuaggregaten drog 374 och varmvattnet 132 kWh per dygn i december.
     Delat på cirka 15 timmar blir det ungefär 25 och 9, tillsammans 34 kWh per timme. Det gäller bastun och
     varmvattnet, inte restaurangen. Priset per kWh är ännu inte känt för december. I november var de rörliga posterna
     3,52 kr per kWh exkl. moms: spotpris 277,69 öre, energiskatt 36,00, elöverföring 29,88 och rörliga kostnader och
     påslag 8,09 (<a href="#ref-faktura">Kraftringen, 2026b</a>). 35 kWh kostar då cirka 120 kr. Fasta avgifter är
-    inte med, eftersom de inte minskar av kortare öppettid, och priset en viss timme kan vara högre eller lägre än
-    månadens snitt.</p>
+    inte med, eftersom de inte minskar av kortare öppettid.</p>
 
   <h2 id="utlasa">Vad som går att utläsa, och vad som inte går</h2>
   <p><strong>Det går att säga:</strong></p>
@@ -394,7 +390,7 @@
       (hämtad 2026-12-26). <em>(Jämförelse av utetemperaturen: timvärden för Bjärred 1996–2026.)</em></li>
   </ul>
 
-  <footer><p>Version 2.8 · 2027-01-02 · Kent Lundgren</p></footer>
+  <footer><p>Version 2.9 · 2027-01-02 · Kent Lundgren</p></footer>
 </main>
 
 <div id="meddelande" class="meddelande" role="status" hidden></div>

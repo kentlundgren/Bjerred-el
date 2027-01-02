@@ -2,7 +2,7 @@
 
 - **Live:** [https://kentlundgren.github.io/Bjerred-el/temperatur/bastu_sankning/](https://kentlundgren.github.io/Bjerred-el/temperatur/bastu_sankning/)
 
-Version 2.8, 2027-01-02. En analys av Kraftringens värden (1 november–31 december 2026) och bastumätarnas avläsningar, med effekt per kvart ur kvartsfilen (Diagram 4): går det att se
+Version 2.9, 2027-01-02. En analys av Kraftringens värden (1 november–31 december 2026) och bastumätarnas avläsningar, med effekt per kvart ur kvartsfilen (Diagram 4): går det att se
 någon skillnad i elen efter att bastutemperaturen sänktes omkring den 17 december? Huvudmätaren visar ingen tydlig minskning. Restaurangens öppettider syns tydligt i elen, och nyårsafton, då bastun stängde
 kl. 17, syns däremot direkt i elen.
 

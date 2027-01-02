@@ -38,15 +38,14 @@ window.MANADENS_FLASH = [
       'Öppettiderna märks tydligt. Före julveckan gick det åt 777 kWh en vanlig måndag eller tisdag, när restaurangen är stängd, ' +
         'och 1 038 kWh en lördag. Vädret märks också: en grad kallare ute har betytt ungefär 25 kWh mer per dygn.',
       'Temperaturen i bastun sänktes i mitten av december. Någon tydlig minskning syns ännu inte i elmätaren, som mäter hela ' +
-        'anläggningen. En liten minskning kan gömma sig i den vanliga variationen mellan dygnen.',
+        'anläggningen.',
       'Fem grader lägre i bastun sparar ungefär lika mycket som en timmes kortare öppettid per dag, omkring 35 kWh. ' +
-        'Vi antar då att temperaturen sänktes från 75 till 70 °C i båda bastuarna. I teorin ger det 30–50 kWh per dygn, ' +
-        'med novembers rörliga elpriser cirka 100–180 kr per dygn exkl. moms. Det är beräknat, inte uppmätt.',
+        'Vi antar då att temperaturen sänktes från 75 till 70 °C i båda bastuarna. Beräknat ger det 30–50 kWh per dygn, ' +
+        'med novembers rörliga elpriser cirka 100–180 kr per dygn exkl. moms.',
       'Kortare öppettid märks. På nyårsafton stängde bastun kl. 17 i stället för kl. 22. Under de fem timmarna gick det åt ' +
-        'ungefär 165 kWh mindre än en vanlig söndagskväll, alltså omkring 33 kWh per timme. Det bygger på en enda kväll, ' +
-        'så se det som en fingervisning. Eventuell extra el för att värma upp bastun nästa morgon är inte med.',
+        'ungefär 165 kWh mindre än en vanlig söndagskväll, alltså omkring 33 kWh per timme.',
       'Tumregel: räkna med att bastun och varmvattnet drar omkring 35 kWh per timme. Med novembers rörliga elpriser är det ' +
-        'cirka 120 kr per timme, exkl. moms. Decembers pris är inte klart än.'
+        'cirka 120 kr per timme, exkl. moms.'
     ],
     lar: 'kWh (kilowattimme) är mängden el, det som vi betalar för. En apparat på 1 kW som är på i en timme använder 1 kWh.',
     lank: { text: 'Syns sänkningen av bastutemperaturen i elen?', href: 'temperatur/bastu_sankning/index.html' },
