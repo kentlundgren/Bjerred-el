@@ -39,8 +39,9 @@ window.MANADENS_FLASH = [
         'och 1 038 kWh en lördag. Vädret märks också: en grad kallare ute har betytt ungefär 25 kWh mer per dygn.',
       'Temperaturen i bastun sänktes i mitten av december. Någon tydlig minskning syns ännu inte i elmätaren, som mäter hela ' +
         'anläggningen. En liten minskning kan gömma sig i den vanliga variationen mellan dygnen.',
-      'I teorin ska fem grader lägre (75 till 70 °C i båda bastuarna) spara ungefär 30–50 kWh per dygn, eller 2–3 kWh per ' +
-        'öppettimme. Med novembers rörliga elpriser är det cirka 100–180 kr per dygn, exkl. moms. Det är beräknat, inte uppmätt.',
+      'Fem grader lägre i bastun sparar ungefär lika mycket som en timmes kortare öppettid per dag, omkring 35 kWh. ' +
+        'Vi antar då att temperaturen sänktes från 75 till 70 °C i båda bastuarna. I teorin ger det 30–50 kWh per dygn, ' +
+        'med novembers rörliga elpriser cirka 100–180 kr per dygn exkl. moms. Det är beräknat, inte uppmätt.',
       'Kortare öppettid märks. På nyårsafton stängde bastun kl. 17 i stället för kl. 22. Under de fem timmarna gick det åt ' +
         'ungefär 165 kWh mindre än en vanlig söndagskväll, alltså omkring 33 kWh per timme. Det bygger på en enda kväll, ' +
         'så se det som en fingervisning. Eventuell extra el för att värma upp bastun nästa morgon är inte med.',
