@@ -8,6 +8,7 @@
 // UPPDATERING 2027-01-02: julveckans öppettider, jämförelsen 28–29 december. Version 2.1.
 // UPPDATERING 2027-01-02: Diagram 5 och Tabell 5–6, effekten per timme efter öppettid. Version 2.2.
 // UPPDATERING 2027-01-02: väntat värde 31 december sänkt för bastuns stängning kl. 17. Version 2.4.
+// UPPDATERING 2027-01-02: sammanfattningen av nyårsafton i inledningen. Version 2.5.
 // Visar tabeller och diagram ur resultat.js (skapas av analys.py). Inget nätverksanrop, inget sparas hos besökaren.
 (function () {
   "use strict";
@@ -70,6 +71,10 @@
     satt("u-steg", tecken(STEG17.steg));
     var N = R.nyar;
     var SP = R.stangning;
+    satt("sa-kwh", tal(runda5(SP.kwh)));
+    satt("sa-timme", tal(SP.kwh / SP.timmar.length));
+    satt("sa-forsta", tal(runda5(SP.timmar[0])));
+    satt("sa-sista", tal(runda5(SP.timmar[SP.timmar.length - 1])));
     satt("st-son", tal(runda5(SP.kwh)));
     satt("st-son2", tal(runda5(SP.kwh)));
     satt("st-mantis", tal(runda5(SP.kwh_mot_man_tis)));

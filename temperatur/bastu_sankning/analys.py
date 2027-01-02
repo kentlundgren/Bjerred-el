@@ -447,7 +447,7 @@ def bygg_resultat(dagar=None):
         "bastu": bastu(dagar),
         "effekt": effekt(dagar, kvartar),
         "nyar": nyarsafton(kvartar),
-        "stangning": {"kwh": bastu_stangning()["kwh"], "kwh_mot_man_tis": bastu_stangning()["kwh_mot_man_tis"]},
+        "stangning": {"timmar": [bastu_stangning()["timmar"][h] for h in KVALL], "kwh": bastu_stangning()["kwh"], "kwh_mot_man_tis": bastu_stangning()["kwh_mot_man_tis"]},
         "oppet": oppettider(kvartar),
         "mellan": mellan_mataravlasningar(),
         "utan_julen": utan_julen(dagar),
