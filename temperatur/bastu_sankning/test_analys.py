@@ -91,6 +91,13 @@ class TestResultat(unittest.TestCase):
             for h in range(24):
                 self.assertAlmostEqual(sum(kv[d][h * 4:h * 4 + 4]), tim[d]["kwh"][h], places=6)
 
+    def test_oppettiderna_per_dygnstyp(self):
+        typer = self.res["oppet"]["typer"]
+        self.assertEqual([t["dygn"] for t in typer], [16, 14, 6, 6, 8, 2])
+        for t in typer:
+            self.assertEqual(len(t["kw"]), 24)
+            self.assertAlmostEqual(sum(t["kw"]), t["kwh"], places=6)
+
     def test_minsta_synliga_ar_tva_standardfel(self):
         for r in self.res["steg"]:
             self.assertAlmostEqual(r["minsta"], 2 * r["se"], places=9)

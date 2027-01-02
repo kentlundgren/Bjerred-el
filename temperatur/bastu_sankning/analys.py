@@ -379,15 +379,19 @@ def mellan_mataravlasningar():
 
 
 def oppettider(kvartar):
-    """28-29 december (måndag-tisdag med lunchöppet 11-15) mot vanliga måndagar och tisdagar (stängt)."""
-    stangda = [d for d in sorted(kvartar) if d.weekday() < 2 and d < HELGER[0]]
-    lunch = [D(2026, 12, 28), D(2026, 12, 29)]
-
-    def kwh(ds, fran, till):
-        return sum(sum(kvartar[d][fran * 4:till * 4]) for d in ds) / len(ds)
-
-    return {"antal_stangda": len(stangda), "stangda_dygn": kwh(stangda, 0, 24), "lunch_dygn": kwh(lunch, 0, 24),
-            "skillnad_8_17": kwh(lunch, 8, 17) - kwh(stangda, 8, 17)}
+    """Effekten per timme för varje dygnstyp före julveckan (abonnemangsdagarna inte med) och för 28-29 december,
+    måndag och tisdag med lunchöppet kl. 11-15. kWh under en timme är samma tal som medeleffekten i kW."""
+    vanliga = [d for d in sorted(kvartar) if d < HELGER[0] and d not in ABONNERAD]
+    typer = [("mantis", "Måndag–tisdag", "stängt", (0, 1)), ("onstors", "Onsdag–torsdag", "kl. 17–22", (2, 3)),
+             ("fre", "Fredag", "kl. 16–22", (4,)), ("lor", "Lördag", "kl. 11–22", (5,)), ("son", "Söndag", "kl. 11–17", (6,))]
+    grupper = [(n, namn, tid, [d for d in vanliga if d.weekday() in v]) for n, namn, tid, v in typer]
+    grupper.append(("lunch", "28–29 december (mån–tis)", "kl. 11–15", [D(2026, 12, 28), D(2026, 12, 29)]))
+    res = []
+    for nyckel, namn, tid, dyg in grupper:
+        kw = [sum(sum(kvartar[d][h * 4:h * 4 + 4]) for d in dyg) / len(dyg) for h in range(24)]
+        res.append({"nyckel": nyckel, "namn": namn, "oppet": tid, "dygn": len(dyg), "kw": kw, "kwh": sum(kw)})
+    stangd, lunch = res[0], res[-1]
+    return {"typer": res, "skillnad_8_17": sum(lunch["kw"][8:17]) - sum(stangd["kw"][8:17])}
 
 
 def bygg_resultat(dagar=None):

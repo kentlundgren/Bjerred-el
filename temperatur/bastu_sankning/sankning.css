@@ -46,6 +46,24 @@ fieldset.valrad label {
   padding: 3px 0;
 }
 
+/* Valen till Diagram 5: varje rad har linjens färg och stil. */
+fieldset.serier .streck {
+  display: inline-block;
+  width: 24px;
+  margin: 0 8px 0 6px;
+  border-top: 3px solid;
+  vertical-align: middle;
+}
+
+fieldset.serier .streck.streckad {
+  border-top-style: dashed;
+}
+
+#timvarden summary {
+  cursor: pointer;
+  padding: 6px 0;
+}
+
 /* Tabellerna på smal skärm. */
 @media (max-width: 560px) {
   table {

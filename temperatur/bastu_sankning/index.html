@@ -8,6 +8,7 @@
      UPPDATERING 2026-12-26: delningsbild med Diagram 4 (og-dygnet.jpg). Version 1.5.
      UPPDATERING 2027-01-02: hela december, bastumätarna 31 december och nyårsafton. Version 2.0.
      UPPDATERING 2027-01-02: julveckans öppettider i modellen och ett stycke om öppettiderna. Version 2.1.
+     UPPDATERING 2027-01-02: avsnitt om öppettiderna med Diagram 5, Tabell 5 och Tabell 6. Version 2.2.
      Siffrorna kommer ur resultat.js, som analys.py räknar fram ur Kraftringens tim- och kvartsvärden. -->
 <head>
   <meta charset="utf-8">
@@ -89,12 +90,7 @@
     (<a href="#ref-restaurangen">Bjerreds Saltsjöbad, 2026a</a>), och då är elen som lägst. Lördag och söndag
     ligger ungefär <span id="y-helg">–</span> kWh per dygn högre. Det är mer än allt en sänkt bastutemperatur
     väntas ge. Kallare väder ger också mer el.</p>
-  <h3 id="oppettider">Öppettiderna syns i elen</h3>
-  <p>Måndagen och tisdagen 28–29 december hade restaurangen lunchöppet kl. 11–15, fast den annars är stängd de
-    dagarna. Då gick det åt <span id="op-lunch">–</span> kWh per dygn, mot <span id="op-stangd">–</span> kWh en vanlig
-    måndag eller tisdag (genomsnitt av <span id="op-n">–</span> dygn före julveckan). Ungefär
-    <span id="op-dag">–</span> kWh av skillnaden kom kl. 08–17, alltså före, under och strax efter öppettiden. Det
-    bygger på två dygn, och antalet badare kan också ha varit större i julveckan.</p>
+  <p>Restaurangens öppettider syns tydligt i elen, se <a href="#oppettider">öppettiderna och elen</a>.</p>
   <div class="tabellram">
     <table>
       <caption id="Tabell1">Tabell 1. Vad som skiljer ett dygn från ett annat, kWh per dygn</caption>
@@ -237,6 +233,51 @@
     fyra kvartar är lika med timmens värde. Före- och efterperioden har olika väder, vilket syns i
     medeltemperaturen ovan.</p>
 
+  <h2 id="oppettider">Öppettiderna och elen</h2>
+  <p><a href="#Diagram5">Diagram 5</a> visar medeleffekten timme för timme för varje dygnstyp, 1 november–22 december,
+    utan de två abonnemangsdagarna. Öppettiderna är restaurangens
+    (<a href="#ref-restaurangen">Bjerreds Saltsjöbad, 2026a</a>). Alla dagar går effekten upp kl. 07, även när
+    restaurangen är stängd, vilket troligen är bastun som värms. Effekten innehåller också badet, så skillnaden
+    mellan dagarna beror inte bara på restaurangen.</p>
+  <fieldset class="valrad serier" id="serieval">
+    <legend>Visa i diagrammet</legend>
+  </fieldset>
+  <figure>
+    <div id="diagram5" class="diagram"></div>
+    <figcaption id="Diagram5">Diagram 5. Medeleffekt per timme för olika dygnstyper, kW</figcaption>
+  </figure>
+  <p class="not">Peka på diagrammet för att se värdena en viss timme. Alla värden finns i
+    <a href="#Tabell6">Tabell 6</a>.</p>
+  <div class="tabellram">
+    <table>
+      <caption id="Tabell5">Tabell 5. Elen per dygn efter restaurangens öppettid, kWh per dygn</caption>
+      <thead>
+        <tr>
+          <th scope="col">Dag</th>
+          <th scope="col">Restaurangen öppen</th>
+          <th scope="col">kWh per dygn</th>
+          <th scope="col">Antal dygn</th>
+        </tr>
+      </thead>
+      <tbody id="oppetrader"></tbody>
+    </table>
+  </div>
+  <p>Den renaste jämförelsen är måndagen och tisdagen 28–29 december, då restaurangen hade lunchöppet fast den
+    annars är stängd. Då gick det åt <span id="op-lunch">–</span> kWh per dygn, mot <span id="op-stangd">–</span> kWh en
+    vanlig måndag eller tisdag. Ungefär <span id="op-dag">–</span> kWh av skillnaden kom kl. 08–17, alltså före,
+    under och strax efter öppettiden. Det bygger på två dygn, och antalet badare kan också ha varit större i
+    julveckan.</p>
+  <details id="timvarden">
+    <summary>Visa effekten per timme som tabell</summary>
+    <div class="tabellram">
+      <table>
+        <caption id="Tabell6">Tabell 6. Medeleffekt per timme för olika dygnstyper, kW</caption>
+        <thead id="timhuvud"></thead>
+        <tbody id="timrader"></tbody>
+      </table>
+    </div>
+  </details>
+
   <h2 id="nyar">Nyårsafton: kortare tid syns direkt</h2>
   <p>Den 31 december stängde restaurangen kl. 15 och bastun kl. 17. Det syns tydligt i kvartsvärdena. Effekten låg
     på omkring <span id="ny-fore">–</span> kW kl. 14–16.30 och omkring <span id="ny-efter">–</span> kW i
@@ -315,7 +356,7 @@
       (hämtad 2026-12-26). <em>(Jämförelse av utetemperaturen: timvärden för Bjärred 1996–2026.)</em></li>
   </ul>
 
-  <footer><p>Version 2.1 · 2027-01-02 · Kent Lundgren</p></footer>
+  <footer><p>Version 2.2 · 2027-01-02 · Kent Lundgren</p></footer>
 </main>
 
 <div id="meddelande" class="meddelande" role="status" hidden></div>

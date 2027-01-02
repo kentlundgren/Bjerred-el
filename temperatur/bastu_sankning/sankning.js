@@ -6,6 +6,7 @@
 // UPPDATERING 2026-12-26: delningsbild med Diagram 4. Version 1.5.
 // UPPDATERING 2027-01-02: hela december, Diagram 3 för 17 dygn, nyårsafton. Version 2.0.
 // UPPDATERING 2027-01-02: julveckans öppettider, jämförelsen 28–29 december. Version 2.1.
+// UPPDATERING 2027-01-02: Diagram 5 och Tabell 5–6, effekten per timme efter öppettid. Version 2.2.
 // Visar tabeller och diagram ur resultat.js (skapas av analys.py). Inget nätverksanrop, inget sparas hos besökaren.
 (function () {
   "use strict";
@@ -67,10 +68,9 @@
     satt("u-jul-se", tal(R.utan_julen.se));
     satt("u-steg", tecken(STEG17.steg));
     var N = R.nyar;
-    var O = R.oppet;
-    satt("op-lunch", tal(O.lunch_dygn));
-    satt("op-stangd", tal(O.stangda_dygn));
-    satt("op-n", String(O.antal_stangda));
+    var O = R.oppet, typ = O.typer;
+    satt("op-lunch", tal(typ[typ.length - 1].kwh));
+    satt("op-stangd", tal(typ[0].kwh));
     satt("op-dag", tal(runda5(O.skillnad_8_17)));
     satt("ny-fore", tal(N.kw_fore));
     satt("ny-efter", tal(N.kw_efter));
@@ -305,6 +305,77 @@
       "Maxeffekten bygger på " + efter.dygn + " dygn, och ett enda dygn kan styra den.";
   }
 
+  // ---------------------------------------------------------------- Diagram 5 och Tabell 5-6: öppettiderna
+  // Färgen följer dygnstypen. Lunchdygnen är måndag-tisdag och har därför samma blå, men streckad linje.
+  var SERIEFARG = { mantis: "#257de0", onstors: "#f47230", fre: "#00b894", lor: "#f2a600", son: "#ee7fac", lunch: "#257de0" };
+  var FRAN_START = ["mantis", "onstors", "lor", "lunch"];
+
+  function kl2(h) { return (h < 10 ? "0" : "") + h; }
+
+  function diagram5() {
+    var valda = R.oppet.typer.filter(function (t) { return document.getElementById("serie-" + t.nyckel).checked; });
+    var v0 = 56, bredd = 650, topp = 22, botten = 270, ymax = 90;
+    var x = function (h) { return v0 + h * bredd / 24; };
+    var y = function (v) { return botten - v / ymax * (botten - topp); };
+    var s = "";
+    for (var v = 0; v <= ymax; v += 30) {
+      s += '<line x1="' + v0 + '" x2="' + (v0 + bredd) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#d5dde5"/>' +
+        '<text x="' + (v0 - 6) + '" y="' + (y(v) + 5) + '" text-anchor="end">' + v + "</text>";
+    }
+    for (var t = 0; t <= 24; t += 4) {
+      s += '<text x="' + x(t) + '" y="' + (botten + 20) + '" text-anchor="middle">' + t + "</text>";
+    }
+    s += '<text x="4" y="14">kW</text><text x="' + (v0 + bredd / 2) + '" y="' + (botten + 44) + '" text-anchor="middle">Klockslag</text>';
+    valda.forEach(function (serie) {
+      var d = serie.kw.map(function (v, h) {
+        return (h === 0 ? "M" : "L") + x(h).toFixed(1) + " " + y(v).toFixed(1) + " L" + x(h + 1).toFixed(1) + " " + y(v).toFixed(1);
+      }).join(" ");
+      s += '<path d="' + d + '" fill="none" stroke="' + SERIEFARG[serie.nyckel] + '" stroke-width="2.4" stroke-linejoin="round"' +
+        (serie.nyckel === "lunch" ? ' stroke-dasharray="7 4"' : "") + "/>";
+    });
+    for (var h = 0; h < 24; h++) {
+      var text = "Kl. " + kl2(h) + "–" + kl2(h + 1) + ". " + (valda.length ? valda.map(function (serie) {
+        return serie.namn + ": " + tal(serie.kw[h]) + " kW";
+      }).join(". ") : "Ingen dygnstyp är vald");
+      s += '<rect class="stapel" data-tips="' + text + '" x="' + x(h) + '" y="' + topp + '" width="' + (bredd / 24) + '" height="' +
+        (botten - topp) + '" fill="transparent"><title>' + text + "</title></rect>";
+    }
+    document.getElementById("diagram5").innerHTML = svg("720 " + (botten + 52),
+      "Linjediagram över medeleffekten i kW timme för timme för de valda dygnstyperna. Värdena finns i Tabell 6.", s);
+  }
+
+  function oppettider() {
+    var typer = R.oppet.typer;
+    document.getElementById("serieval").insertAdjacentHTML("beforeend", typer.map(function (t) {
+      return '<label><input type="checkbox" id="serie-' + t.nyckel + '"' + (FRAN_START.indexOf(t.nyckel) >= 0 ? " checked" : "") + ">" +
+        '<span class="streck' + (t.nyckel === "lunch" ? " streckad" : "") + '" style="border-color:' + SERIEFARG[t.nyckel] + '"></span>' +
+        t.namn + ", " + (t.oppet === "stängt" ? "stängt" : "öppet " + t.oppet) + "</label>";
+    }).join(""));
+    document.getElementById("oppetrader").innerHTML = typer.map(function (t) {
+      return '<tr><th scope="row">' + t.namn + "</th><td>" + t.oppet + "</td><td>" + tal(t.kwh) + "</td><td>" + t.dygn + "</td></tr>";
+    }).join("");
+    document.getElementById("timhuvud").innerHTML = '<tr><th scope="col">Timme</th>' + typer.map(function (t) {
+      return '<th scope="col">' + t.namn + ", kW</th>";
+    }).join("") + "</tr>";
+    var rader = "";
+    for (var h = 0; h < 24; h++) {
+      rader += '<tr><th scope="row">' + kl2(h) + "–" + kl2(h + 1) + "</th>" + typer.map(function (t) {
+        return "<td>" + tal(t.kw[h]) + "</td>";
+      }).join("") + "</tr>";
+    }
+    document.getElementById("timrader").innerHTML = rader;
+    document.getElementById("serieval").addEventListener("change", diagram5);
+    diagram5();
+  }
+
+  // En länk till Tabell 6 öppnar den hopfällda tabellen.
+  function oppnaTimvarden() {
+    if (location.hash === "#Tabell6") {
+      document.getElementById("timvarden").open = true;
+      document.getElementById("Tabell6").scrollIntoView();
+    }
+  }
+
   function startaVal() {
     document.querySelectorAll('input[name="fore"], #utan-jul').forEach(function (e) {
       e.addEventListener("change", diagram4);
@@ -356,7 +427,7 @@
       tips.style.top = Math.max(8, r.top - tips.offsetHeight - 8) + "px";
     }
     function dolj() { tips.hidden = true; }
-    ["diagram1", "diagram2", "diagram3", "diagram4"].forEach(function (id) {
+    ["diagram1", "diagram2", "diagram3", "diagram4", "diagram5"].forEach(function (id) {
       var d = document.getElementById(id);
       d.addEventListener("pointerover", visa);
       d.addEventListener("pointerout", dolj);
@@ -418,10 +489,13 @@
   diagram2();
   diagram3();
   diagram4();
+  oppettider();
+  window.addEventListener("hashchange", oppnaTimvarden);
   startaVal();
   startaTips();
   startaAnkare();
   startaTeknik();
   var mal = location.hash && document.getElementById(location.hash.slice(1));
   if (mal) { mal.scrollIntoView(); }
+  oppnaTimvarden();
 })();
