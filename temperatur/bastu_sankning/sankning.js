@@ -4,6 +4,8 @@
 // UPPDATERING 2026-12-26: temperaturjämförelsen ligger i texten i index.html. Version 1.3.
 // UPPDATERING 2026-12-26: Diagram 4, effekt per kvart före och efter 17 december. Version 1.4.
 // UPPDATERING 2026-12-26: delningsbild med Diagram 4. Version 1.5.
+// UPPDATERING 2027-01-02: hela december, Diagram 3 för 17 dygn, nyårsafton. Version 2.0.
+// UPPDATERING 2027-01-02: julveckans öppettider, jämförelsen 28–29 december. Version 2.1.
 // Visar tabeller och diagram ur resultat.js (skapas av analys.py). Inget nätverksanrop, inget sparas hos besökaren.
 (function () {
   "use strict";
@@ -56,14 +58,26 @@
     satt("y-helg", tal(runda5((M.b[4] + M.b[5]) / 2)));
     satt("m-n", String(M.n));
     satt("m-rest", tal(runda5(M.rest)));
-    satt("l-minsta", tal(runda5(STEG17.minsta)));
     satt("l-grad", tal(-M.b[1]));
     satt("r-n", String(M.n));
     satt("k-jan", tal(runda5(SYN.nivaer[2].minsta)));
-    satt("l-efter", tal(STEG17.efter));
     satt("u-sista", datumtext(R.sista));
     satt("u-huvud", tal(R.huvud_dec));
     satt("u-jul", tecken(R.utan_julen.steg));
+    satt("u-jul-se", tal(R.utan_julen.se));
+    satt("u-steg", tecken(STEG17.steg));
+    var N = R.nyar;
+    var O = R.oppet;
+    satt("op-lunch", tal(O.lunch_dygn));
+    satt("op-stangd", tal(O.stangda_dygn));
+    satt("op-n", String(O.antal_stangda));
+    satt("op-dag", tal(runda5(O.skillnad_8_17)));
+    satt("ny-fore", tal(N.kw_fore));
+    satt("ny-efter", tal(N.kw_efter));
+    satt("ny-vanlig", tal(N.vanlig_kw_efter));
+    satt("ny-kwh", tal(runda5(N.minskning_kwh)));
+    satt("b-mellan1", tal(runda5(R.mellan[0].per_dygn)));
+    satt("b-mellan2", tal(runda5(R.mellan[1].per_dygn)));
   }
 
   // ---------------------------------------------------------------- Tabell 1
@@ -99,8 +113,8 @@
     document.getElementById("steg-text").innerHTML =
       "Räknat från 17 december är skillnaden " + tecken(h.steg) + " ± " + tal(h.se) + " kWh per dygn för hela dygnet, " +
       tecken(d.steg) + " ± " + tal(d.se) + " för dagtid och " + tecken(u.steg) + " ± " + tal(u.se) +
-      " för uppvärmningen kl. 07–09. Alla ligger inom osäkerheten, alltså inom vanlig variation mellan dygn. " +
-      "Inget av måtten visar en minskning som går att skilja från bruset, och inget startdatum ändrar den bilden.";
+      " för uppvärmningen kl. 07–09. Plustecken betyder mer el än väntat. Alla tre " +
+      "ligger inom två gånger osäkerheten, alltså inom vanlig variation mellan dygn.";
   }
 
   // ---------------------------------------------------------------- Tabell 3
@@ -153,7 +167,7 @@
       '<rect x="230" y="290" width="12" height="12" fill="#14568c"/><text x="248" y="300">Restaurangen öppen</text>' +
       '<rect x="408" y="290" width="12" height="12" fill="#1f8a70"/><text x="426" y="300">Abonnerad kväll</text></g>';
     document.getElementById("diagram1").innerHTML = svg("720 312",
-      "Stapeldiagram över elen per dygn från 1 november till 25 december 2026, med ett streck vid 17 december.", s);
+      "Stapeldiagram över elen per dygn från 1 november till 31 december 2026, med ett streck vid 17 december.", s);
   }
 
   function diagram2() {
@@ -185,14 +199,16 @@
     var efter = p.filter(function (q) { return q.efter; });
     document.getElementById("text-diagram2").innerHTML =
       "Dygn med stängd restaurang (måndag, tisdag, julafton och juldagen) är den renaste jämförelsen: elen kommer från badet och varmvattnet. " +
-      "Linjen är anpassad på de " + mt.n_fore + " dygnen före den 16 december och visar ungefär " + tal(-mt.lutning) +
-      " kWh per dygn mer för varje grad kallare. De " + efter.length + " dygnen efter ändringen (" +
-      efter.map(function (q) { return datumtext(q.datum); }).join(" och ") + ") ligger nära linjen. Så få punkter räcker inte för att dra någon slutsats.";
+      "Linjen är anpassad på de " + mt.n_fore + " dygnen före den 15 december och visar ungefär " + tal(-mt.lutning) +
+      " kWh per dygn mer för varje grad kallare. Av de " + efter.length + " dygnen efter ändringen (" +
+      efter.map(function (q) { return datumtext(q.datum); }).join(", ") + ") ligger de flesta nära linjen. " +
+      "Så få punkter räcker inte för en slutsats.";
   }
 
   function diagram3() {
     var P = R.prognos, rad = P.rader, band = 2 * P.rest;
-    var x = function (i) { return 110 + i * 62; };
+    var lucka = 620 / rad.length, halv = lucka * 0.38;
+    var x = function (i) { return 66 + lucka * (i + 0.5); };
     var y = function (v) { return 270 - (v - 500) / 700 * 240; };
     var s = "";
     for (var v = 500; v <= 1200; v += 100) {
@@ -203,13 +219,13 @@
     rad.forEach(function (r, i) {
       var text = dagnamn(r.datum) + " " + datumtext(r.datum) + ": faktiskt " + tal(r.faktisk) + " kWh, väntat " + tal(r.vantat) +
         " kWh (" + tecken(r.diff) + ")";
-      s += '<rect x="' + (x(i) - 24) + '" y="' + y(r.vantat + band) + '" width="48" height="' + (y(r.vantat - band) - y(r.vantat + band)) +
-        '" fill="#e3ebf3"/><line x1="' + (x(i) - 24) + '" x2="' + (x(i) + 24) + '" y1="' + y(r.vantat) + '" y2="' + y(r.vantat) +
+      s += '<rect x="' + (x(i) - halv) + '" y="' + y(r.vantat + band) + '" width="' + (2 * halv) + '" height="' + (y(r.vantat - band) - y(r.vantat + band)) +
+        '" fill="#e3ebf3"/><line x1="' + (x(i) - halv) + '" x2="' + (x(i) + halv) + '" y1="' + y(r.vantat) + '" y2="' + y(r.vantat) +
         '" stroke="#566573" stroke-width="2"/><circle class="stapel" tabindex="0" data-tips="' + text + '" cx="' + x(i) + '" cy="' + y(r.faktisk) +
-        '" r="7" fill="' + (r.efter ? "#d0661f" : "#14568c") + '"><title>' + text + "</title></circle>" +
-        '<text x="' + x(i) + '" y="294" text-anchor="middle" font-size="11">' + dagnamn(r.datum) + '</text><text x="' + x(i) + '" y="308" text-anchor="middle" font-size="11">' + datumtext(r.datum) + "</text>";
+        '" r="6" fill="' + (r.efter ? "#d0661f" : "#14568c") + '"><title>' + text + "</title></circle>" +
+        '<text x="' + x(i) + '" y="294" text-anchor="middle" font-size="11">' + dagnamn(r.datum) + '</text><text x="' + x(i) + '" y="308" text-anchor="middle" font-size="11">' + (+r.datum.slice(8)) + "</text>";
     });
-    var delare = (x(0) + x(1)) / 2;
+    var delare = (x(1) + x(2)) / 2;
     s += '<line x1="' + delare + '" x2="' + delare + '" y1="24" y2="276" stroke="#1c2833" stroke-dasharray="5 4"/>' +
       '<text x="' + (delare + 6) + '" y="38" font-size="13">Från 17 december</text>';
     s += '<g class="teckenforklaring" font-size="13"><rect x="60" y="326" width="24" height="12" fill="#e3ebf3"/><text x="90" y="336">Väntat ± 2 × restspridning</text>' +
@@ -217,20 +233,21 @@
       '<circle cx="410" cy="332" r="6" fill="#14568c"/><text x="422" y="336">Faktiskt före</text>' +
       '<circle cx="540" cy="332" r="6" fill="#d0661f"/><text x="552" y="336">Faktiskt efter</text></g>';
     document.getElementById("diagram3").innerHTML = svg("720 350",
-      "Elen per dygn 16 till 25 december mot vad modellen väntade, med ett band för vanlig variation.", s);
+      "Elen per dygn 15 till 31 december mot vad modellen väntade, med ett band för vanlig variation.", s);
     var efter = rad.filter(function (r) { return r.efter; });
     var medel = efter.reduce(function (a, r) { return a + r.diff; }, 0) / efter.length;
     document.getElementById("text-diagram3").innerHTML =
-      "Modellen är här anpassad på tiden före den 16 december (" + P.n_fore + " dygn). Bandet är ±2 gånger restspridningen (±" +
-      tal(runda5(band)) + " kWh per dygn), där de flesta vanliga dygn hamnar. Under 17–25 december ligger elen i genomsnitt " +
-      tal(Math.abs(medel)) + " kWh per dygn " + (medel < 0 ? "under" : "över") + " det väntade, mitt i bandet. Den 16 december, före brevet, låg elen " +
-      tal(rad[0].diff) + " kWh över väntat, också inom bandet.";
+      "Modellen är här anpassad på tiden före den 15 december (" + P.n_fore + " dygn). Bandet är ±2 gånger restspridningen (±" +
+      tal(runda5(band)) + " kWh per dygn), där de flesta vanliga dygn hamnar. Under 17–31 december ligger elen i genomsnitt " +
+      tal(Math.abs(medel)) + " kWh per dygn " + (medel < 0 ? "under" : "över") + " det väntade. Fram till den 24 december följer " +
+      "den modellen väl utom den 23, då restaurangen hade lunchöppet i stället för kvällsöppet. Den 25–27 ligger elen högre " +
+      "och på nyårsafton lägre. Siffrorna under prickarna är datum i december.";
   }
 
   // ---------------------------------------------------------------- Diagram 4: effekt per kvart
   function diagram4() {
     var E = R.effekt;
-    var fore = E[document.querySelector('input[name="fore"]:checked').value === "alla" ? "fore_alla" : "fore_nio"];
+    var fore = E[document.querySelector('input[name="fore"]:checked').value === "alla" ? "fore_alla" : "fore_lika"];
     var efter = E[document.getElementById("utan-jul").checked ? "efter_utan_jul" : "efter"];
     var v0 = 56, bredd = 650, topp = 22, botten = 270, ymax = 120;
     var x = function (i) { return v0 + i * bredd / 96; };
@@ -309,7 +326,7 @@
     satt("b-vantat-fore", tal(runda5(B.vantat_fore)));
     satt("b-ute-fore", tal(B.ute_fore, 1));
     satt("b-fore-dygn", tal(B.fore_dygn));
-    satt("b-efter-dygn", tal(B.efter_dygn, 2));
+    satt("b-efter-dygn", tal(B.efter_dygn));
     satt("b-efter", tal(runda5(B.efter_per_dygn)));
     satt("b-vantat-efter", tal(runda5(B.vantat_efter)));
     satt("b-ute-efter", tal(B.ute_efter, 1));

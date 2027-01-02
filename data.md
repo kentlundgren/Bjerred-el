@@ -3,8 +3,8 @@
 Denna fil är en **backup och referens** för all månadsdata kring elförbrukning och elkostnad.
 Filen ska uppdateras varje gång ny månadsdata läggs till i `index.html`.
 
-Senast uppdaterad: **2026-12-05**  
-Dataperiod: **Augusti 2024 – November 2026** (28 månader)
+Senast uppdaterad: **2027-01-02**  
+Dataperiod: **Augusti 2024 – December 2026** (29 månader)
 
 ---
 
@@ -40,6 +40,7 @@ Dataperiod: **Augusti 2024 – November 2026** (28 månader)
 | Sep 2026 | Bad + restaurang | 11 388 | 10 301 | 21 689 | 723 | 62 294 | 2,87 |
 | Okt 2026 | Bad + restaurang | 12 088 | 9 722 | 21 810 | 704 | 74 150 | 3,40 |
 | Nov 2026 | Bad + restaurang | 15 498 | 11 010 | 26 508 | 884 | 126 556 | 4,77 |
+| Dec 2026 | Bad + restaurang | 15 711 | 13 350 | 29 061 | 937 | – | – |
 
 ---
 
@@ -67,6 +68,7 @@ faktiska kWh-värden när mätarställningen är klar. Full uppföljning i `prog
 - **Sep 2026:** kWh från elmätaren, inlagd 2026-10-04. Kostnad (62 294 kr, 2,87 kr/kWh) tillagd 2026-10-08 ur Kraftringens faktura 3199122106.
 - **Okt 2026:** kWh inlagd 2026-11-06, justerad 2026-11-09 till fakturans värde (huvudmätare 408 737,96 → 430 548,26 = 21 810,3 kWh; bastu 10 716 plus varmvatten 1 372 = bad 12 088, restaurang 21 810 − 12 088 = 9 722). Kostnad (74 150 kr, 3,40 kr/kWh) tillagd 2026-11-09 ur Kraftringens faktura 3219468000. Från oktober gäller elhandelsavtalet "Rörligt kvartspris" tillsvidare utan bindningstid, med fast påslag 2,50 öre/kWh (tidigare 1,70) och månadsavgift 47,20 kr (tidigare 0 kr).
 - **Nov 2026:** kWh inlagd 2026-12-05 ur Kents debiteringsunderlag (huvudmätare 430 548 → 457 056 = 26 508 kWh; bastu 12 590 plus varmvatten 2 908 = bad 15 498; restaurang 26 508 − 15 498 = 11 010). Mätarna lästes av 2026-12-04 och är av Kent justerade till månadsskiftet. Fakturan har 26 508,42 kWh (430 548,26 → 457 056,68), så ingen justering behövs. Kostnad (126 556 kr, 4,77 kr/kWh) tillagd 2026-12-10 ur Kraftringens faktura 3228066506. Avtalet är oförändrat ("Rörligt kvartspris, Tillsvidare", påslag 2,50 öre/kWh, månadsavgift 47,20 kr).
+- **Dec 2026:** kWh inlagd 2027-01-02 ur Kents debiteringsunderlag (huvudmätare 457 056 → 486 117 = 29 061 kWh, samma summa som Kraftringens kvartsvärden 29 061,3; bastu 11 606 plus varmvatten 4 105 = bad 15 711; restaurang 29 061 − 15 711 = 13 350). Bastumätarna lästes av 2026-12-31 kl. 15 (herr 94 238,19, dam 83 227,83) och är av Kent uppräknade till hela december (94 272 och 83 260), liksom varmvattenmätaren. Kostnaden kommer med fakturan omkring 10 januari 2027.
 - **Bad kWh:** Elförbrukning för bastudelen (uppvärmning, ventilation m.m.).
 - **Rest. kWh:** Elförbrukning för restaurangdelen.
 - **Bad + Rest. = Totalt** för månader med bad öppet. Under stängningstiden = enbart restaurang.

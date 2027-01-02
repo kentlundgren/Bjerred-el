@@ -2,8 +2,9 @@
 
 - **Live:** [https://kentlundgren.github.io/Bjerred-el/temperatur/bastu_sankning/](https://kentlundgren.github.io/Bjerred-el/temperatur/bastu_sankning/)
 
-Version 1.5, 2026-12-26. En analys av Kraftringens timvärden (1 november–25 december 2026) och bastumätarnas avläsningar, med effekt per kvart ur kvartsfilen (Diagram 4): går det att se
-någon skillnad i elen efter att bastutemperaturen sänktes omkring den 17 december? Huvudmätaren visar ingen skillnad. Bastumätarna antyder en minskning, men uträkningen är indirekt och stämmer inte med huvudmätaren. Sidan visar varför och vad som skulle göra svaret säkrare.
+Version 2.1, 2027-01-02. En analys av Kraftringens värden (1 november–31 december 2026) och bastumätarnas avläsningar, med effekt per kvart ur kvartsfilen (Diagram 4): går det att se
+någon skillnad i elen efter att bastutemperaturen sänktes omkring den 17 december? Huvudmätaren visar ingen tydlig minskning. Restaurangens öppettider syns tydligt i elen, och nyårsafton, då bastun stängde
+kl. 17, syns däremot direkt i elen.
 
 | Fil | Innehåll |
 |---|---|
@@ -17,7 +18,7 @@ någon skillnad i elen efter att bastutemperaturen sänktes omkring den 17 decem
 
 Temperaturjämförelsen i avsnittet Underlaget är räknad mot Open-Meteos arkiv-API (`latitude=55.72&longitude=13.03`, timvärden, 1996–2026) och står som text i `index.html`.
 
-Ny uppföljning, till exempel i januari: lägg den nya timfilen i `Kraftringen/Forbrukning/`, ändra `XLSX`, `SISTA_DAG`, `AVLASNING`
+Ny uppföljning, till exempel i januari: lägg den nya filen i `Kraftringen/Forbrukning/`, ändra `XLSX` eller `DECEMBER`, `SISTA_DAG`, `AVLASNING`
 och `BASTU_SLUT` i `analys.py`, kör `python analys.py` och `python -m unittest` (justera dygnsantalet i testet), och höj
 sidans version.
 

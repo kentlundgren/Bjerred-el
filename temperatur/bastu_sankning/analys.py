@@ -14,6 +14,7 @@ stängd måndag-tisdag, öppen övriga dagar) + abonnerade kvällar + steg efter
 skillnaden efter ändringen som modellen inte förklarar med de andra variablerna.
 
 SKAPAD 2026-12-23, version 1.0. UPPDATERING 2026-12-26: timfilen till 25 december, julen, bastumätarna. Version 1.1.
+UPPDATERING 2027-01-02: hela december ur kvartsfilen, bastumätarna 31 december, nyårsafton. Version 2.0.
 """
 import datetime as dt
 import json
@@ -29,10 +30,15 @@ XLSX = (HAR.parent.parent / "Kraftringen" / "Forbrukning"
 XVARTAR = (HAR.parent.parent / "Kraftringen" / "Forbrukning"
            / "El - Parkallén 15, Bjärred_Nov_26_Dec_2026_kvartar_med_utomhustemp.xlsx")
 
-SISTA_DAG = dt.date(2026, 12, 25)          # filen har nollrader för 26 december (dagen avläses inte)
+DECEMBER = (HAR.parent.parent / "Kraftringen" / "Forbrukning"
+            / "El - Parkallén 15, Bjärred_hela_Dec_2026_kvartar_med_utomhustemp.xlsx")   # bara kvartsvärden
+
+SISTA_DAG = dt.date(2026, 12, 31)
+NOVEMBER_SLUT = dt.date(2026, 11, 30)      # till och med hit ur de äldre filerna, därefter ur DECEMBER
+HELGER = (dt.date(2026, 12, 23), dt.date(2026, 12, 31))   # jul- och nyårsveckan
 JULSTANGT = [dt.date(2026, 12, 24), dt.date(2026, 12, 25)]   # restaurangen stängd, räknas som måndag-tisdag
-ANDRING = dt.date(2026, 12, 17)            # nyhetsbrevet om sänkt värme skickades denna dag
-STARTDATUM = [dt.date(2026, 12, 16), dt.date(2026, 12, 17), dt.date(2026, 12, 18)]
+ANDRING = dt.date(2026, 12, 17)            # nyhetsbrevet om sänkt värme skickades denna dag (webbsidan är daterad 15 december)
+STARTDATUM = [dt.date(2026, 12, 15), dt.date(2026, 12, 17), dt.date(2026, 12, 19)]
 ABONNERAD = [dt.date(2026, 11, 27), dt.date(2026, 12, 5)]    # restaurangen abonnerad kl. 16-22
 
 # Fönster i klockslag (från och med, till och med inte): hela dygnet, dagtid och uppvärmningen.
@@ -41,6 +47,19 @@ FONSTER = [
     ("dagtid", "Dagtid kl. 07–22", 7, 22),
     ("uppvarmning", "Uppvärmning kl. 07–09", 7, 9),
 ]
+
+# Julveckan 2026 hade egna öppettider (bjerredskallbadhus.se/restaurangen-ny, läst 2027-01-02): 23, 26 och 27 december
+# kl. 11-16, 28-31 december kl. 11-15. Dygnen räknas som söndag (öppet kl. 11-17), den närmaste vanliga dygnstypen.
+LUNCHOPPET = [dt.date(2026, 12, d) for d in (23, 26, 27, 28, 29, 30, 31)]
+SONDAG = 4
+
+
+def dygnstyp(datum):
+    """Dygnstyp efter restaurangens öppettider: veckodagen, utom under julveckan."""
+    if datum in JULSTANGT:
+        return 0
+    return SONDAG if datum in LUNCHOPPET else GRUPP[datum.weekday()]
+
 
 # Dygnstyp efter veckodag (0 = måndag). Restaurangen är stängd måndag och tisdag.
 GRUPP = {0: 0, 1: 0, 2: 1, 3: 1, 4: 2, 5: 3, 6: 4}
@@ -54,53 +73,54 @@ PER_GRAD_HOG = 10.0
 # ---------------------------------------------------------------------------
 # Inläsning
 # ---------------------------------------------------------------------------
-def las_timdata(sokvag=XLSX):
-    """Returnerar {datum: {'kwh': [24 värden], 'ute': [24 värden]}} för 1 november till SISTA_DAG."""
+def las_rader(sokvag):
+    """Ger (tidpunkt, kWh, utetemperatur) för varje värderad i en av Kraftringens filer."""
     z = zipfile.ZipFile(sokvag)
-    texter = [re.sub(r"<[^>]+>", "", s)
-              for s in re.findall(r"<si>(.*?)</si>", z.read("xl/sharedStrings.xml").decode(), re.S)]
+    texter = [re.sub(r"<[^>]+>", "", s)      # kvartsfilen för hela december har texterna direkt i cellerna
+              for s in (re.findall(r"<si>(.*?)</si>", z.read("xl/sharedStrings.xml").decode(), re.S)
+                        if "xl/sharedStrings.xml" in z.namelist() else [])]
     blad = z.read("xl/worksheets/sheet1.xml").decode()
-    dagar = {}
-    for rad in re.findall(r"<row [^>]*>(.*?)</row>", blad, re.S)[4:]:
+    for rad in re.findall(r"<row [^>]*>(.*?)</row>", blad, re.S):
         v = {}
         for kol, attr, inre in re.findall(r'<c r="([A-Z]+)\d+"([^>]*?)(?:/>|>(.*?)</c>)', rad, re.S):
-            m = re.search(r"<v>(.*?)</v>", inre or "")
+            m = re.search(r"<(?:v|t)>(.*?)</(?:v|t)>", inre or "")
             if m:
                 v[kol] = texter[int(m.group(1))] if 't="s"' in attr else m.group(1)
         if not re.match(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}", v.get("A", "")):
             continue                      # rubrikrader och anteckningar under tabellen
         tid = dt.datetime.strptime(v["A"][:16], "%Y-%m-%d %H:%M")
-        if tid.date() > SISTA_DAG:
-            continue
-        d = dagar.setdefault(tid.date(), {"kwh": [None] * 24, "ute": [None] * 24})
-        d["kwh"][tid.hour] = float(v["B"].replace(",", "."))
-        d["ute"][tid.hour] = float(v["C"].replace(",", "."))
+        yield tid, float(v["B"].replace(",", ".")), float(v["C"].replace(",", "."))
+
+
+def las_timdata():
+    """Returnerar {datum: {'kwh': [24 värden], 'ute': [24 värden]}} för 1 november till SISTA_DAG.
+    November ur timfilen, december summerad ur kvartsfilen för hela månaden."""
+    dagar = {}
+
+    def dag(datum):
+        return dagar.setdefault(datum, {"kwh": [None] * 24, "ute": [None] * 24})
+
+    for tid, kwh, ute in las_rader(XLSX):
+        if tid.date() <= NOVEMBER_SLUT:
+            dag(tid.date())["kwh"][tid.hour] = kwh
+            dag(tid.date())["ute"][tid.hour] = ute
+    for tid, kwh, ute in las_rader(DECEMBER):
+        d = dag(tid.date())
+        d["kwh"][tid.hour] = (d["kwh"][tid.hour] or 0) + kwh
+        d["ute"][tid.hour] = ute
     for datum, d in dagar.items():
         if None in d["kwh"] or None in d["ute"]:
             raise ValueError("Saknade timvärden för " + datum.isoformat())
     return dagar
 
 
-def las_kvartsdata(sokvag=XVARTAR):
+def las_kvartsdata():
     """Returnerar {datum: [96 kvartsvärden i kWh]} för 1 november till SISTA_DAG. kWh per kvart gånger 4 är kW."""
-    z = zipfile.ZipFile(sokvag)
-    texter = [re.sub(r"<[^>]+>", "", t)
-              for t in re.findall(r"<si>(.*?)</si>", z.read("xl/sharedStrings.xml").decode(), re.S)]
-    blad = z.read("xl/worksheets/sheet1.xml").decode()
     dagar = {}
-    for rad in re.findall(r"<row [^>]*>(.*?)</row>", blad, re.S):
-        v = {}
-        for kol, attr, inre in re.findall(r'<c r="([A-Z]+)\d+"([^>]*?)(?:/>|>(.*?)</c>)', rad, re.S):
-            m = re.search(r"<v>(.*?)</v>", inre or "")
-            if m:
-                v[kol] = texter[int(m.group(1))] if 't="s"' in attr else m.group(1)
-        if not re.match(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}", v.get("A", "")):
-            continue
-        tid = dt.datetime.strptime(v["A"][:16], "%Y-%m-%d %H:%M")
-        if tid.date() > SISTA_DAG:
-            continue
-        d = dagar.setdefault(tid.date(), [None] * 96)
-        d[tid.hour * 4 + tid.minute // 15] = float(v["B"].replace(",", "."))
+    for sokvag, med in ((XVARTAR, lambda d: d <= NOVEMBER_SLUT), (DECEMBER, lambda d: d <= SISTA_DAG)):
+        for tid, kwh, _ in las_rader(sokvag):
+            if med(tid.date()):
+                dagar.setdefault(tid.date(), [None] * 96)[tid.hour * 4 + tid.minute // 15] = kwh
     for datum, d in dagar.items():
         if None in d:
             raise ValueError("Saknade kvartsvärden för " + datum.isoformat())
@@ -150,7 +170,7 @@ def ols(x, y):
 # Modell
 # ---------------------------------------------------------------------------
 def rad_x(datum, d, fran, till, start=None, med_steg=True):
-    grupp = 0 if datum in JULSTANGT else GRUPP[datum.weekday()]
+    grupp = dygnstyp(datum)
     x = [1.0, medel(d, fran, till)]
     x += [1.0 if grupp == g else 0.0 for g in (1, 2, 3, 4)]
     x.append(1.0 if datum in ABONNERAD else 0.0)
@@ -189,7 +209,7 @@ def modelltabell(dagar):
 
 def mantis(dagar):
     """Måndag-tisdag (restaurangen stängd): kWh per dygn mot utetemperatur, anpassat före ändringen."""
-    punkter = [(d, dagar[d]) for d in sorted(dagar) if d.weekday() < 2 or d in JULSTANGT]
+    punkter = [(d, dagar[d]) for d in sorted(dagar) if dygnstyp(d) == 0]
     fore = [(d, v) for d, v in punkter if d < STARTDATUM[0]]
     x = [[1.0, medel(v, 0, 24)] for _, v in fore]
     y = [summa(v, 0, 24) for _, v in fore]
@@ -202,7 +222,7 @@ def mantis(dagar):
 
 
 def prognos(dagar):
-    """Modell anpassad på dagarna före 16 december (utan steg), jämförd med 16-22 december."""
+    """Modell anpassad på dagarna före 15 december (utan steg), jämförd med 15-31 december."""
     fore = [d for d in sorted(dagar) if d < STARTDATUM[0]]
     x = [rad_x(d, dagar[d], 0, 24, med_steg=False) for d in fore]
     y = [summa(dagar[d], 0, 24) for d in fore]
@@ -243,9 +263,14 @@ def synlighet(dagar, steg):
 
 # Avläsningar av bastuaggregatens och varmvattnets mätare (kWh), gjorda för hand.
 START = dt.datetime(2026, 12, 1, 0, 0)
-AVLASNING = dt.datetime(2026, 12, 26, 18, 0)        # klockslaget är en uppskattning
+AVLASNING = dt.datetime(2027, 1, 1, 0, 0)           # värdena nedan gäller hela december
 BASTU_START = {"dam": 77444.0, "herr": 88482.0, "varmvatten": 699526.0}
-BASTU_SLUT = {"dam": 82207.79, "herr": 93081.40, "varmvatten": 702772.0}
+# Bastumätarna lästes av 31 december kl. 15 (herr 94 238,19, dam 83 227,83) och är uppräknade till
+# månadsskiftet, liksom varmvattenmätaren.
+BASTU_SLUT = {"dam": 83260.0, "herr": 94272.0, "varmvatten": 703631.0}
+# Avläsningarna under vägen, utan uppräkning: (tidpunkt, dam, herr).
+MELLAN = [(dt.datetime(2026, 12, 26, 18, 0), 82207.79, 93081.40),      # klockslaget är en uppskattning
+          (dt.datetime(2026, 12, 31, 15, 0), 83227.83, 94238.19)]
 # Bastuaggregatens el per dygn mot månadens medeltemperatur ute, januari-november 2026 (bastu_data.js).
 BASTU_MANADER = [(31, 14729, -0.9), (28, 11839, -1.0), (31, 12760, 4.8), (30, 11225, 6.9), (31, 9024, 11.8),
                  (30, 7431, 17.0), (31, 8771, 18.0), (31, 8807, 17.5), (30, 10101, 15.4), (31, 10716, 11.4),
@@ -294,8 +319,8 @@ def bastu(dagar):
 
 
 def utan_julen(dagar):
-    """Steget från 17 december för hela dygnet när 23-25 december lämnas utanför."""
-    rest = {d: v for d, v in dagar.items() if d not in (dt.date(2026, 12, 23), *JULSTANGT)}
+    """Steget från 17 december för hela dygnet när jul- och nyårsveckan (23-31 december) lämnas utanför."""
+    rest = {d: v for d, v in dagar.items() if not HELGER[0] <= d <= HELGER[1]}
     m = anpassa(rest, 0, 24, ANDRING)
     return {"steg": m["b"][-1], "se": m["se"][-1], "minsta": 2 * m["se"][-1], "efter": m["efter"]}
 
@@ -303,9 +328,9 @@ def utan_julen(dagar):
 # Perioderna i effektdiagrammet (Diagram 4). Före och efter har lika många dygn och samma veckodagsmix.
 D = dt.date
 EFFEKT_PERIODER = {
-    "fore_nio": ("8–16 december", D(2026, 12, 8), D(2026, 12, 16)),
+    "fore_lika": ("2–16 december", D(2026, 12, 2), D(2026, 12, 16)),
     "fore_alla": ("1 november–16 december", D(2026, 11, 1), D(2026, 12, 16)),
-    "efter": ("17–25 december", D(2026, 12, 17), D(2026, 12, 25)),
+    "efter": ("17–31 december", D(2026, 12, 17), D(2026, 12, 31)),
     "efter_utan_jul": ("17–22 december", D(2026, 12, 17), D(2026, 12, 22)),
 }
 
@@ -326,11 +351,51 @@ def effekt(dagar, kvartar):
     return res
 
 
+def nyarsafton(kvartar):
+    """31 december (restaurangen stängde kl. 15, bastun kl. 17) mot de tre torsdagarna före jul."""
+    torsdagar = [D(2026, 12, 3), D(2026, 12, 10), D(2026, 12, 17)]
+    dag = kvartar[D(2026, 12, 31)]
+
+    def kwh(serie, fran, till):
+        return sum(serie[fran * 4:till * 4])
+
+    vanlig = [sum(kvartar[d][i] for d in torsdagar) / len(torsdagar) for i in range(96)]
+    return {
+        "kw_fore": sum(dag[14 * 4:16 * 4 + 2]) / 10 * 4,           # kl. 14.00-16.30
+        "kw_efter": kwh(dag, 17, 22) / 5,                          # kl. 17-22
+        "vanlig_kw_efter": kwh(vanlig, 17, 22) / 5,
+        "minskning_kwh": kwh(vanlig, 17, 22) - kwh(dag, 17, 22),
+    }
+
+
+def mellan_mataravlasningar():
+    """Bastuaggregatens kWh per dygn mellan avläsningarna 1, 26 och 31 december."""
+    punkter = [(START, BASTU_START["dam"], BASTU_START["herr"]), *MELLAN]
+    res = []
+    for (t0, d0, h0), (t1, d1, h1) in zip(punkter, punkter[1:]):
+        dygn = (t1 - t0).total_seconds() / 86400
+        res.append({"fran": t0.date().isoformat(), "till": t1.date().isoformat(), "per_dygn": (d1 - d0 + h1 - h0) / dygn})
+    return res
+
+
+def oppettider(kvartar):
+    """28-29 december (måndag-tisdag med lunchöppet 11-15) mot vanliga måndagar och tisdagar (stängt)."""
+    stangda = [d for d in sorted(kvartar) if d.weekday() < 2 and d < HELGER[0]]
+    lunch = [D(2026, 12, 28), D(2026, 12, 29)]
+
+    def kwh(ds, fran, till):
+        return sum(sum(kvartar[d][fran * 4:till * 4]) for d in ds) / len(ds)
+
+    return {"antal_stangda": len(stangda), "stangda_dygn": kwh(stangda, 0, 24), "lunch_dygn": kwh(lunch, 0, 24),
+            "skillnad_8_17": kwh(lunch, 8, 17) - kwh(stangda, 8, 17)}
+
+
 def bygg_resultat(dagar=None):
     dagar = dagar or las_timdata()
     steg = steg_tabell(dagar)
+    kvartar = las_kvartsdata()
     return {
-        "version": "1.1",
+        "version": "2.0",
         "andring": ANDRING.isoformat(),
         "forsta": min(dagar).isoformat(),
         "sista": max(dagar).isoformat(),
@@ -338,7 +403,7 @@ def bygg_resultat(dagar=None):
         "per_grad_lag": PER_GRAD_LAG,
         "per_grad_hog": PER_GRAD_HOG,
         "abonnerad": [d.isoformat() for d in ABONNERAD],
-        "dagar": [{"datum": d.isoformat(), "vdag": d.weekday(), "stangd": d.weekday() < 2 or d in JULSTANGT,
+        "dagar": [{"datum": d.isoformat(), "vdag": d.weekday(), "stangd": dygnstyp(d) == 0,
                    "kwh": summa(dagar[d], 0, 24),
                    "ute": medel(dagar[d], 0, 24)} for d in sorted(dagar)],
         "modell": modelltabell(dagar),
@@ -347,7 +412,10 @@ def bygg_resultat(dagar=None):
         "prognos": prognos(dagar),
         "synlighet": synlighet(dagar, steg),
         "bastu": bastu(dagar),
-        "effekt": effekt(dagar, las_kvartsdata()),
+        "effekt": effekt(dagar, kvartar),
+        "nyar": nyarsafton(kvartar),
+        "oppet": oppettider(kvartar),
+        "mellan": mellan_mataravlasningar(),
         "utan_julen": utan_julen(dagar),
         "huvud_dec": sum(summa(d, 0, 24) for k, d in dagar.items() if k >= dt.date(2026, 12, 1)),
     }

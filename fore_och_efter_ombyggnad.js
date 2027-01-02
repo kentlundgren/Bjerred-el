@@ -110,7 +110,8 @@ const efterData = [
     // UPPDATERING 2026-12-05: November 2026 kWh tillagd (badKwh 15498, totalKwh 26508). Mätarna avlästa 2026-12-04 och justerade av Kent till månadsskiftet. Kostnad kommer ~10 dec.
     // UPPDATERING 2026-12-10: November 2026 kostnad tillagd (126556 kr). kWh oförändrad (fakturan 26 508,42).
     { manad:'Nov', manIdx:10, ar:2026, badKwh:15498, totalKwh:26508, kostnad:126556, dagar:30 },
-    { manad:'Dec', manIdx:11, ar:2026, badKwh:null, totalKwh:null, kostnad:null, dagar:31 },
+    // UPPDATERING 2027-01-02: December 2026 kWh tillagd (badKwh 15711, totalKwh 29061). Kostnad kommer ~10 jan.
+    { manad:'Dec', manIdx:11, ar:2026, badKwh:15711, totalKwh:29061, kostnad:null, dagar:31 },
 ];
 
 /* De 6 månadspar som kan jämföras direkt (samma kalendermånad, ett år isär) */

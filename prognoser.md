@@ -11,7 +11,7 @@ kan alltså stämmas av innan kostnaden är känd.
 Den lättlästa webbversionen finns i `prognoser.html`
 (live: https://kentlundgren.github.io/Bjerred-el/prognoser.html).
 
-Senast uppdaterad: **2026-09-01**
+Senast uppdaterad: **2027-01-02**
 
 - **Avvikelse (kWh)** = prognos − utfall. Positivt tal = prognosen låg **för högt**.
 - **Avvikelse (%)** = (prognos.totalt − utfall.totalt) / utfall.totalt × 100
@@ -33,6 +33,7 @@ Senast uppdaterad: **2026-09-01**
 | Månad | Prognos totalt kWh | Utfall totalt kWh | Avvikelse kWh | Avvikelse % | Avvikelse bad % | Avvikelse rest. % | Kommentar |
 |-------|-------------------:|------------------:|--------------:|------------:|----------------:|------------------:|-----------|
 | Augusti 2026 | 21 795 | 21 836 | −41 | −0,2 % | +2,3 % | −2,5 % | Totalt träff. Bad för högt, restaurang för lågt (tar ut varandra). Kostnad ~10 sep. |
+| December 2026 | 27 882 | 29 061 | −1 179 | −4,1 % | −4,2 % | −3,9 % | Uppskattning omkring 26 dec. Alla delar för lågt. Kostnad ~10 jan. |
 
 ---
 
@@ -40,15 +41,17 @@ Senast uppdaterad: **2026-09-01**
 
 | Mått | Värde | Tolkning |
 |------|-------|----------|
-| Antal avräknade prognoser | 1 | Första facit (augusti 2026) |
-| MAPE (totalt kWh) | 0,2 % | Mycket låg avvikelse totalt |
-| Bias (totalt kWh) | −0,2 % | Svag underskattning – bara en månad, inget mönster än |
-| Största missen | Augusti 2026 (−0,2 %) | Inom träffgränsen ±3 % |
+| Antal avräknade prognoser | 2 | Augusti och december 2026 |
+| MAPE (totalt kWh) | 2,1 % | Inom träffgränsen ±3 % i snitt |
+| Bias (totalt kWh) | −2,1 % | Båda har legat för lågt |
+| Största missen | December 2026 (−4,1 %) | Utanför träffgränsen ±3 % |
 
 ---
 
 ## Noteringar
 
+- **December 2026:** Uppskattningen i debiteringsunderlaget (omkring 26 december, datumet ungefärligt) var 27 882 kWh.
+  Utfallet blev 29 061 kWh. Bastu 11 178 mot 11 606, varmvatten 3 879 mot 4 105, restaurang 12 825 mot 13 350.
 - **Augusti 2026:** Första registrerade prognosen (avläst 28 aug, linjär framskrivning).
   kWh-facit 2026-09-01: totalt 21 836 (bad 10 526, restaurang 11 310). Prognosen låg
   41 kWh för lågt (−0,2 %). Kostnaden var inte känd vid vare sig prognos eller

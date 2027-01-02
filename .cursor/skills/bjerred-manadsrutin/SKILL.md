@@ -520,6 +520,13 @@ och hanteras i `kraftringen.json` (Spotpris) och `STANDARD` (intern debitering).
   oktober och november; Spotpris v2.7. Bilden är tittad på. Sidorna är **inte** testade i webbläsare (lokal server kunde inte startas i sessionen); `node --check` på alla ändrade JS-filer gick igenom.
 - **Kvar för november:** 2j mail till ekonomiansvarig (lokal skill), 2k flash (utkast visat för Kent), 2m medlemstexter, och webbläsartest.
 
+### Det som gjordes den 2027-01-02 (december 2026, före fakturan)
+
+- **Steg 1:** kWh för december i de fyra datafilerna (29 061 kWh, bad 15 711, restaurang 13 350, kostnad `null`).
+- Uppskattningen 27 882 kWh (omkring 26 december) loggad i `prognoser.md` och `prognoser.js`.
+- `temperatur/bastu_sankning/` räknad om på hela december, version 2.0.
+- **Kvar (cirka 10 januari):** fakturan och steg 2a–2o, Del B, Wondr-passeringar för december i inpasseringsdatan, och känslighetsanalyserna (2h) efter december.
+
 ## Ännu inte gjort / öppna beslut
 
 Här samlas sådant som Kent har sagt ska göras men som inte är gjort, eller som inte är avgjort.

@@ -33,6 +33,17 @@ const prognosData = [
         dagar: 31,
         prognos: { bad: 10768, restaurang: 11027, totalt: 21795, kostnad: null },
         utfall:  { bad: 10526, restaurang: 11310, totalt: 21836, kostnad: null }
+    },
+    // UPPDATERING 2027-01-02: December 2026. Uppskattningen i debiteringsunderlaget (omkring 26 dec),
+    //   bad = bastu 11178 + varmvatten 3879 = 15057, restaurang 12825. Avvikelse −4,1 %.
+    //   Facit ur debiteringsunderlaget och Kraftringens kvartsvärden. Kostnad kommer kring 10 jan.
+    {
+        manad: 'Dec', ar: 2026, fullMonth: 'December 2026',
+        prognosDatum: '2026-12-26',
+        underlag: 'Uppskattning i det interna debiteringsunderlaget, omkring 26 dec (datumet ungefärligt)',
+        dagar: 31,
+        prognos: { bad: 15057, restaurang: 12825, totalt: 27882, kostnad: null },
+        utfall:  { bad: 15711, restaurang: 13350, totalt: 29061, kostnad: null }
     }
 ];
 

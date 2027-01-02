@@ -11,9 +11,9 @@ class TestInlasning(unittest.TestCase):
         cls.dagar = analys.las_timdata()
 
     def test_antal_dygn_och_period(self):
-        self.assertEqual(len(self.dagar), 55)
+        self.assertEqual(len(self.dagar), 61)
         self.assertEqual(min(self.dagar), dt.date(2026, 11, 1))
-        self.assertEqual(max(self.dagar), dt.date(2026, 12, 25))
+        self.assertEqual(max(self.dagar), dt.date(2026, 12, 31))
 
     def test_dygnssummor_stammer_med_kraftringens_dygnsfil(self):
         # Dygnsvärden ur skärmbilden av den separata dygnsfilen (kWh), november 2026.
@@ -51,19 +51,19 @@ class TestResultat(unittest.TestCase):
 
     def test_steg_17_dec_hela_dygnet(self):
         r = self.steg("hela", "2026-12-17")
-        self.assertAlmostEqual(r["steg"], 5.5, delta=0.5)
-        self.assertAlmostEqual(r["se"], 31.8, delta=0.5)
-        self.assertEqual(r["efter"], 9)
+        self.assertAlmostEqual(r["steg"], 9.7, delta=0.5)
+        self.assertAlmostEqual(r["se"], 30.7, delta=0.5)
+        self.assertEqual(r["efter"], 15)
 
     def test_decembersumman_stammer_med_avlasningen_av_huvudmataren(self):
-        # Kent läste av 23 097 kWh för 1-25 december.
-        self.assertAlmostEqual(self.res["huvud_dec"], 23097, delta=1)
+        # Huvudmätaren 457 056 -> 486 117 = 29 061 kWh för hela december.
+        self.assertAlmostEqual(self.res["huvud_dec"], 29061, delta=1)
 
     def test_bastu_avlasningar(self):
         b = self.res["bastu"]
-        self.assertAlmostEqual(b["dam"], 4763.79, places=2)
-        self.assertAlmostEqual(b["herr"], 4599.40, places=2)
-        self.assertAlmostEqual(b["varmvatten"], 3246.0, places=2)
+        self.assertAlmostEqual(b["dam"], 5816.0, places=2)
+        self.assertAlmostEqual(b["herr"], 5790.0, places=2)
+        self.assertAlmostEqual(b["varmvatten"], 4105.0, places=2)
         self.assertAlmostEqual(b["fore_dygn"] + b["efter_dygn"], b["dygn"], places=9)
 
     def test_bastu_uppskattningen_summerar_till_avlasningen(self):
@@ -76,8 +76,8 @@ class TestResultat(unittest.TestCase):
 
     def test_effektkurvorna(self):
         e = self.res["effekt"]
-        self.assertEqual(e["fore_nio"]["dygn"], 9)
-        self.assertEqual(e["efter"]["dygn"], 9)
+        self.assertEqual(e["fore_lika"]["dygn"], 15)
+        self.assertEqual(e["efter"]["dygn"], 15)
         self.assertEqual(e["fore_alla"]["dygn"], 46)
         for k in e.values():
             self.assertEqual(len(k["medel"]), 96)
@@ -99,8 +99,8 @@ class TestResultat(unittest.TestCase):
         self.assertLess(self.res["modell"]["b"][1], -20)
         self.assertGreater(self.res["modell"]["b"][1], -35)
 
-    def test_prognos_ar_tio_dygn(self):
-        self.assertEqual(len(self.res["prognos"]["rader"]), 10)
+    def test_prognos_ar_sjutton_dygn(self):
+        self.assertEqual(len(self.res["prognos"]["rader"]), 17)
 
     def test_synlighet_blir_battre_med_fler_dygn(self):
         n = self.res["synlighet"]["nivaer"]

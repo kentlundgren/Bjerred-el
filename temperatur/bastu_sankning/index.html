@@ -6,25 +6,27 @@
      UPPDATERING 2026-12-26: jämförelse av utetemperaturen med Open-Meteo och med tidigare decembermånader. Version 1.3.
      UPPDATERING 2026-12-26: Diagram 4, effekt per kvart på dygnet före och efter 17 december. Version 1.4.
      UPPDATERING 2026-12-26: delningsbild med Diagram 4 (og-dygnet.jpg). Version 1.5.
-     Siffrorna kommer ur resultat.js, som analys.py räknar fram ur Kraftringens timvärden. -->
+     UPPDATERING 2027-01-02: hela december, bastumätarna 31 december och nyårsafton. Version 2.0.
+     UPPDATERING 2027-01-02: julveckans öppettider i modellen och ett stycke om öppettiderna. Version 2.1.
+     Siffrorna kommer ur resultat.js, som analys.py räknar fram ur Kraftringens tim- och kvartsvärden. -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Syns sänkt bastutemperatur i elen?</title>
-  <meta name="description" content="Nio dygn efter att bastutemperaturen sänktes syns ingen skillnad i anläggningens el. Bastuernas egna mätare antyder en minskning, men den är osäker och stämmer inte med huvudmätaren.">
+  <meta name="description" content="Med hela decembers elförbrukning syns ingen tydlig minskning efter att bastutemperaturen sänktes. Vädret och restaurangens öppettider påverkar elen mer.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="sv_SE">
   <meta property="og:site_name" content="Bjerreds Saltsjöbad">
-  <meta property="og:title" content="Syns sänkt bastutemperatur i elen? Inte tydligt än">
-  <meta property="og:description" content="Nio dygn efter sänkningen syns ingen skillnad i anläggningens el. Bastuernas egna mätare antyder en minskning, men den är osäker.">
+  <meta property="og:title" content="Syns sänkt bastutemperatur i elen? Inte tydligt">
+  <meta property="og:description" content="Med hela decembers elförbrukning syns ingen tydlig minskning efter att bastutemperaturen sänktes. Vädret och restaurangens öppettider påverkar elen mer.">
   <meta property="og:url" content="https://kentlundgren.github.io/Bjerred-el/temperatur/bastu_sankning/">
   <meta property="og:image" content="https://kentlundgren.github.io/Bjerred-el/temperatur/bastu_sankning/og-dygnet.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Linjediagram över effekt per kvart på dygnet i kW. Fyra kurvor: medeleffekt (heldragen) och maxeffekt (streckad), före och efter 17 december 2026.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Syns sänkt bastutemperatur i elen? Inte tydligt än">
-  <meta name="twitter:description" content="Nio dygn efter sänkningen syns ingen skillnad i anläggningens el. Bastuernas egna mätare antyder en minskning, men den är osäker.">
+  <meta name="twitter:title" content="Syns sänkt bastutemperatur i elen? Inte tydligt">
+  <meta name="twitter:description" content="Med hela decembers elförbrukning syns ingen tydlig minskning efter att bastutemperaturen sänktes. Vädret och restaurangens öppettider påverkar elen mer.">
   <meta name="twitter:image" content="https://kentlundgren.github.io/Bjerred-el/temperatur/bastu_sankning/og-dygnet.jpg">
   <link rel="stylesheet" href="../temperatur.css">
   <link rel="stylesheet" href="sankning.css">
@@ -42,52 +44,57 @@
 <main>
   <h1 id="topp">Syns sänkningen av bastutemperaturen i elen?</h1>
 
-  <p class="sammanfattning"><strong>Inte tydligt än.</strong> Sänkningen av bastutemperaturen och uppmaningen om
-    kortare duschar kom omkring den 17 december, och sedan dess finns <span id="s-efter">–</span> dygn med
-    timvärden. Huvudmätaren gäller hela anläggningen, och där syns ingen skillnad: veckodag, restaurangens öppettider
-    och utetemperaturen styr dygnets el betydligt mer än några grader i bastun. En minskning på över ungefär
-    <span id="s-minsta">–</span> kWh per dygn hade varit synlig. Bastuernas egna mätare, som lästes av den
-    26 december, antyder däremot att aggregaten drar mindre än väntat. Den uträkningen är indirekt och osäker, och den
-    stämmer inte med huvudmätaren. Mer data behövs för att veta.</p>
+  <p class="sammanfattning"><strong>Ingen tydlig minskning syns.</strong> Nu finns hela december, med
+    <span id="s-efter">–</span> dygn från den 17:e. Elen per dygn var lägre efter än före (908 mot 965 kWh),
+    men det var också 3,3 °C mildare, och det räcker för att förklara skillnaden. Huvudmätaren gäller hela
+    anläggningen, så en minskning på mindre än ungefär <span id="s-minsta">–</span> kWh per dygn går inte att
+    se.</p>
 
   <div class="nyckeltal">
-    <div><span class="stort" id="n-efter">–</span>dygn efter ändringen</div>
+    <div><span class="stort" id="n-efter">–</span>dygn efter 17 december</div>
     <div><span class="stort" id="n-minsta">–</span>kWh per dygn: minsta synliga skillnad</div>
     <div><span class="stort">30–50</span>kWh per dygn: väntad minskning vid 5 °C lägre</div>
   </div>
 
   <h2 id="bakgrund">Vad som hände</h2>
-  <p>Föreningens nyhetsbrev den 17 december meddelade att temperaturen i bastun sänks för att dämpa
-    elkostnaderna, och att badgäster ombeds ta kortare duschar eftersom varmvattnet värms med el
-    (<a href="#ref-nyhetsbrev">Föreningen Bjerreds Saltsjöbad, 2026</a>). Vilken temperatur bastun har nu och
-    exakt vilken dag den sänktes framgår inte. Här räknas den 17 december som start, och
-    <a href="#Tabell2">Tabell 2</a> prövar även den 16 och 18 december. De två åtgärderna kom samtidigt, så
-    deras effekter går inte att skilja åt.</p>
+  <p>Föreningen meddelade på sin webbsida den 15 december
+    (<a href="#ref-webbsidan">Föreningen Bjerreds Saltsjöbad, 2026b</a>) och i nyhetsbrevet den 17 december
+    (<a href="#ref-nyhetsbrev">Föreningen Bjerreds Saltsjöbad, 2026a</a>) att temperaturen i bastun sänks för att
+    dämpa elkostnaderna, och att badgästerna ombeds ta kortare duschar. Hur många grader, och exakt vilken dag
+    sänkningen gjordes, framgår inte. Här räknas den 17 december som start, och <a href="#Tabell2">Tabell 2</a>
+    prövar även den 15 och 19 december. De två åtgärderna kom samtidigt, så deras effekter går inte att skilja åt.</p>
 
   <h2 id="underlag">Underlaget</h2>
-  <p>Underlaget är Kraftringens timvärden för anläggningens huvudmätare, med utetemperatur per timme, från 1
-    november till <span id="u-sista">–</span> 2026: <span id="u-dygn">–</span> hela dygn
-    (<a href="#ref-kraftringen">Kraftringen, 2026</a>). Mätaren omfattar badet, restaurangen och varmvattnet
-    tillsammans. Bastuaggregaten har egna mätare, men de läses av för hand en gång i månaden, så det går inte
-    att se hur mycket just bastuerna drar. Dygnssummorna stämmer med dygnssummorna i en separat dygnsfil för
-    elva dygn i november. Timsummorna för 1–25 december blir <span id="u-huvud">–</span> kWh, vilket stämmer med
-    avläsningen av huvudmätaren för samma period, 23 097 kWh. Den 26 december saknas eftersom dygnets värden inte går
-    att läsa av förrän dagen efter. Julhelgen räknas så här: julafton och juldagen som dygn med stängd restaurang.
-    Lämnas 23–25 december utanför blir steget från 17 december <span id="u-jul">–</span> kWh per dygn, alltså i
-    praktiken detsamma.</p>
+  <p>Underlaget är Kraftringens värden för anläggningens huvudmätare, med utetemperatur, från 1 november till
+    <span id="u-sista">–</span> 2026: <span id="u-dygn">–</span> hela dygn
+    (<a href="#ref-kraftringen">Kraftringen, 2026</a>). November kommer ur timvärden och december ur kvartsvärden.
+    Mätaren omfattar badet, restaurangen och varmvattnet tillsammans. Decembers värden blir
+    <span id="u-huvud">–</span> kWh, vilket stämmer med avläsningen av huvudmätaren, 29 061 kWh. Restaurangen hade
+    egna öppettider under julveckan (<a href="#ref-restaurangen">Bjerreds Saltsjöbad, 2026a</a>): stängt 24–25
+    december, och kl. 11–16 eller 11–15 de övriga dagarna 23–31 december. De dagarna räknas som söndagar, den
+    närmaste vanliga dygnstypen. Nyårsafton stängde dessutom bastun kl. 17
+    (<a href="#nyar">se nyårsafton</a>). Lämnas hela veckan 23–31 december utanför blir steget från 17 december
+    <span id="u-jul">–</span> ± <span id="u-jul-se">–</span> kWh per dygn, mot <span id="u-steg">–</span> med
+    veckan medräknad. Båda ligger inom vanlig variation.</p>
   <p>Utetemperaturen i filen går att jämföra med
     <a href="#ref-openmeteo">Open-Meteo (u.å.)</a>, en modellberäkning för Bjärred. För de 600 timmarna 1–25 december
     ligger filens värden i genomsnitt 0,3 °C lägre, och dygnsmedlen skiljer som mest 1,5 °C. Medeltemperaturen
     1–25 december 2026 är 3,1 °C i filen och 3,4 °C enligt Open-Meteo. Samma period var 2,4 °C i genomsnitt åren
     1996–2025 (spridning mellan åren ± 2,6 °C) och 3,5 °C åren 2016–2025. December 2026 är alltså inte särskilt kall
-    eller varm. Perioden 1–16 december var kallare (2,1 °C) än 17–25 december (4,8 °C), vilket ingår i uträkningarna
-    nedan.</p>
+    eller varm. Jämförelsen med Open-Meteo gäller 1–25 december. I filen var 1–16 december kallare (2,1 °C) än
+    17–31 december (5,4 °C), vilket ingår i uträkningarna nedan.</p>
 
   <h2 id="styr">Vad som styr dygnets el</h2>
   <p>Restaurangen är stängd måndag och tisdag
     (<a href="#ref-restaurangen">Bjerreds Saltsjöbad, 2026a</a>), och då är elen som lägst. Lördag och söndag
     ligger ungefär <span id="y-helg">–</span> kWh per dygn högre. Det är mer än allt en sänkt bastutemperatur
     väntas ge. Kallare väder ger också mer el.</p>
+  <h3 id="oppettider">Öppettiderna syns i elen</h3>
+  <p>Måndagen och tisdagen 28–29 december hade restaurangen lunchöppet kl. 11–15, fast den annars är stängd de
+    dagarna. Då gick det åt <span id="op-lunch">–</span> kWh per dygn, mot <span id="op-stangd">–</span> kWh en vanlig
+    måndag eller tisdag (genomsnitt av <span id="op-n">–</span> dygn före julveckan). Ungefär
+    <span id="op-dag">–</span> kWh av skillnaden kom kl. 08–17, alltså före, under och strax efter öppettiden. Det
+    bygger på två dygn, och antalet badare kan också ha varit större i julveckan.</p>
   <div class="tabellram">
     <table>
       <caption id="Tabell1">Tabell 1. Vad som skiljer ett dygn från ett annat, kWh per dygn</caption>
@@ -110,9 +117,9 @@
 
   <figure>
     <div id="diagram1" class="diagram"></div>
-    <figcaption id="Diagram1">Diagram 1. Elen per dygn, 1 november–25 december 2026, kWh per dygn</figcaption>
+    <figcaption id="Diagram1">Diagram 1. Elen per dygn, 1 november–31 december 2026, kWh per dygn</figcaption>
   </figure>
-  <p class="not">Ljusblå staplar: restaurangen stängd (måndag–tisdag, julafton och juldagen). Mörkblå: restaurangen öppen. Grön: abonnerad
+  <p class="not">Ljusblå staplar: restaurangen stängd (måndag–tisdag före julveckan, julafton och juldagen). Mörkblå: restaurangen öppen. Grön: abonnerad
     kväll. Den streckade linjen visar 17 december. Peka på en stapel för att se dygnets värde.</p>
 
   <figure>
@@ -146,7 +153,7 @@
 
   <figure>
     <div id="diagram3" class="diagram"></div>
-    <figcaption id="Diagram3">Diagram 3. Elen 16–25 december mot vad modellen väntade, kWh per dygn</figcaption>
+    <figcaption id="Diagram3">Diagram 3. Elen 15–31 december mot vad modellen väntade, kWh per dygn</figcaption>
   </figure>
   <p id="text-diagram3" class="not"></p>
 
@@ -167,15 +174,16 @@
 
   <h2 id="bastumatare">Bastuernas egna mätare</h2>
   <p>Bastuaggregaten och varmvattnet har egna mätare, som läses av för hand. De lästes av den 1 december och den
-    26 december (klockslaget omkring kl. 18 är uppskattat; <a href="#ref-avlasning">Bjerreds Saltsjöbad, 2026c</a>), vilket ger <span id="b-dygn">–</span> dygn.
-    <a href="#Tabell4">Tabell 4</a> visar förbrukningen sedan 1 december.</p>
+    31 december kl. 15, två timmar innan bastun stängde
+    (<a href="#ref-avlasning">Bjerreds Saltsjöbad, 2026c</a>). Värdena är sedan uppräknade till att gälla hela
+    månaden.</p>
   <div class="tabellram">
     <table>
-      <caption id="Tabell4">Tabell 4. Bastuaggregaten och varmvattnet, 1–26 december 2026</caption>
+      <caption id="Tabell4">Tabell 4. Bastuaggregaten och varmvattnet, 1–31 december 2026</caption>
       <thead>
         <tr>
           <th scope="col">Mätare</th>
-          <th scope="col">kWh, 1–26 december</th>
+          <th scope="col">kWh, 1–31 december</th>
           <th scope="col">kWh per dygn</th>
           <th scope="col">kWh per dygn i november</th>
         </tr>
@@ -183,9 +191,11 @@
       <tbody id="bastu-rader"></tbody>
     </table>
   </div>
-  <p>Bastuerna drar i genomsnitt <span id="b-per">–</span> kWh per dygn i december, mot <span id="b-nov">–</span>
-    kWh per dygn i november. Det går inte att säga att skillnaden beror på sänkningen: utetemperaturen var en annan än
-    i november, och mätarna har bara avlästs två gånger. Går man ändå vidare får man en uppskattning i tre steg:</p>
+  <p>Bastuerna drog i genomsnitt <span id="b-per">–</span> kWh per dygn i december, mot <span id="b-nov">–</span>
+    kWh per dygn i november. En avläsning den 26 december visar att det gick ojämnt: omkring
+    <span id="b-mellan1">–</span> kWh per dygn 1–26 december och omkring <span id="b-mellan2">–</span> kWh per
+    dygn 26–31 december. Eftersom ingen avläsning gjordes kring den 17:e går det bara att uppskatta vad som
+    hände före och efter:</p>
   <ol>
     <li><strong>Före ändringen.</strong> Under januari–november drog bastuerna ungefär
       <span id="b-samband-k">–</span> kWh per dygn minus <span id="b-samband-g">–</span> kWh per dygn för varje grad
@@ -193,32 +203,30 @@
       <span id="b-ute-fore">–</span> °C ute, vilket väntas ge omkring <span id="b-vantat-fore">–</span> kWh per
       dygn under <span id="b-fore-dygn">–</span> dygn.</li>
     <li><strong>Efter ändringen.</strong> Det som är kvar av de avlästa kWh:arna fördelas på de
-      <span id="b-efter-dygn">–</span> dygnen från 17 december till avläsningen: omkring
-      <span id="b-efter">–</span> kWh per dygn.</li>
+      <span id="b-efter-dygn">–</span> dygnen från 17 december: omkring <span id="b-efter">–</span> kWh per
+      dygn.</li>
     <li><strong>Jämförelse.</strong> Vid <span id="b-ute-efter">–</span> °C ute hade bastuerna väntats dra omkring
       <span id="b-vantat-efter">–</span> kWh per dygn. Det är ungefär <span id="b-skillnad">–</span> kWh per dygn
       mindre, med en osäkerhet på ungefär ± <span id="b-osaker">–</span> kWh per dygn.</li>
   </ol>
-  <p>Den uppskattningen vilar på att bastuerna före 17 december drog precis som sambandet för januari–november säger,
+  <p>Uppskattningen vilar på att bastuerna före 17 december drog precis som sambandet för januari–november säger,
     och det går inte att kontrollera. Huvudmätaren ger dessutom en annan bild: om bastuerna hade dragit ungefär
     <span id="b-skillnad2">–</span> kWh per dygn mindre skulle det synas där, men steget från 17 december är
     <span id="b-huvud">–</span> ± <span id="b-huvud-se">–</span> kWh per dygn. Skillnaden mellan de två är
-    omkring <span id="b-sigma">–</span> gånger osäkerheten. Antingen har något annat ökat lika mycket, eller så drog
-    bastuerna redan mindre än väntat i början av december. En avläsning av bastumätarna runt 17 december hade avgjort
-    det, och nästa avläsningar gör det möjligt framöver.</p>
+    omkring <span id="b-sigma">–</span> gånger osäkerheten.</p>
 
   <h2 id="dygnet">Så ser ett dygn ut före och efter</h2>
   <p>Kraftringens kvartsvärden visar effekten genom dygnet. Linjerna är
     <abbr class="ord" tabindex="0" data-forklaring="Genomsnittet av effekten vid ett visst klockslag över de dygn som jämförs. Effekt räknas i kW: elen per kvart i kWh gånger fyra.">medeleffekt</abbr>
     (heldragen) och
     <abbr class="ord" tabindex="0" data-forklaring="Den högsta effekt som uppmättes vid ett visst klockslag under något av de dygn som jämförs, per kvart. Ett enda dygn kan alltså styra kurvan.">maxeffekt</abbr>
-    (streckad), före och efter den 17 december, för varje kvart på dygnet. Före och efter har lika många dygn och samma
-    mix av veckodagar. <a href="#Diagram4">Diagram 4</a> visar råa värden utan justering för vädret.</p>
+    (streckad), före och efter den 17 december, för varje kvart på dygnet. Före och efter har lika många dygn och
+    nästan samma mix av veckodagar. <a href="#Diagram4">Diagram 4</a> visar råa värden utan justering för vädret.</p>
   <fieldset class="valrad">
     <legend>Jämför med</legend>
-    <label><input type="radio" name="fore" value="nio" checked> 9 dygn före (8–16 december)</label>
+    <label><input type="radio" name="fore" value="lika" checked> 15 dygn före (2–16 december)</label>
     <label><input type="radio" name="fore" value="alla"> alla dygn före (1 november–16 december)</label>
-    <label><input type="checkbox" id="utan-jul"> utan julhelgen (efter: 17–22 december)</label>
+    <label><input type="checkbox" id="utan-jul"> utan jul och nyår (efter: 17–22 december)</label>
   </fieldset>
   <figure>
     <div id="diagram4" class="diagram"></div>
@@ -229,49 +237,52 @@
     fyra kvartar är lika med timmens värde. Före- och efterperioden har olika väder, vilket syns i
     medeltemperaturen ovan.</p>
 
+  <h2 id="nyar">Nyårsafton: kortare tid syns direkt</h2>
+  <p>Den 31 december stängde restaurangen kl. 15 och bastun kl. 17. Det syns tydligt i kvartsvärdena. Effekten låg
+    på omkring <span id="ny-fore">–</span> kW kl. 14–16.30 och omkring <span id="ny-efter">–</span> kW i
+    genomsnitt kl. 17–22. De tre torsdagarna 3, 10 och 17 december var genomsnittet för samma timmar
+    <span id="ny-vanlig">–</span> kW. Det motsvarar ungefär <span id="ny-kwh">–</span> kWh mindre under kvällen,
+    för bastun, restaurangen och varmvattnet tillsammans.</p>
+
   <h2 id="utlasa">Vad som går att utläsa, och vad som inte går</h2>
   <p><strong>Det går att säga:</strong></p>
   <ul>
-    <li>Ingen stor förändring syns i anläggningens el. En minskning på över ungefär <span id="l-minsta">–</span> kWh
-      per dygn hade synts i huvudmätaren efter <span id="l-efter">–</span> dygn, och den syns inte.</li>
-    <li>Bastuernas egna mätare drar mindre än väntat, men uppskattningen är indirekt och motsägs av huvudmätaren.</li>
-    <li>Veckodag och restaurangens öppettider styr elen mest, och utetemperaturen ger ungefär
+    <li>Någon stor minskning efter sänkningen syns inte i anläggningens el.</li>
+    <li>Veckodag, öppettider och utetemperatur styr elen mest. Utetemperaturen ger ungefär
       <span id="l-grad">–</span> kWh per dygn för varje grad kallare.</li>
-    <li>Efter den 17 december ligger elen i nivå med vad modellen väntade.</li>
+    <li>Lunchöppet två dagar då restaurangen annars är stängd syntes tydligt i elen.</li>
+    <li>När bastun och restaurangen stängde tidigare på nyårsafton syntes det direkt i elen.</li>
   </ul>
   <p><strong>Det går inte att säga:</strong></p>
   <ul>
-    <li>Om sänkningen har gett en minskning. Huvudmätaren visar ingen, bastumätarna antyder en, och de två går inte ihop.</li>
+    <li>Om sänkningen har gett en liten minskning. Den kan drunkna i variationen mellan dygn.</li>
     <li>Hur mycket som kommer av bastutemperaturen och hur mycket av kortare duschar. Båda kom samtidigt.</li>
-    <li>Hur mycket bastuaggregaten drog före respektive efter 17 december. Bastumätarna har bara avlästs 1 och 26 december.</li>
-    <li>Om uppvärmningen på morgonen har ändrats. Måttet kl. 07–09 är känsligast, men hur stor del av en sänkning som
-      hamnar där är okänt.</li>
+    <li>Hur mycket bastuaggregaten drog före respektive efter 17 december. Deras mätare lästes inte av då.</li>
+    <li>Hur stor del av julveckans el som beror på öppettiderna och hur mycket på antalet badare, som inte är
+      medräknat.</li>
   </ul>
 
   <h2 id="sakert">Vad som skulle göra svaret säkrare</h2>
   <ul>
-    <li><strong>Avläsning av bastumätarna vid månadsskiftet och därefter varje måndag.</strong> Då blir
-      jämförelsen före och efter riktig i stället för uträknad.</li>
-    <li><strong>Timvärden för bastuaggregaten och varmvattnet, på distans.</strong> Då försvinner restaurangens och
-      badgästernas variation ur mätningen, och bastuerna kan jämföras för sig.</li>
-    <li><strong>Fler dygn.</strong> I mitten av januari ligger gränsen runt <span id="k-jan">–</span> kWh per dygn
-      (<a href="#Tabell3">Tabell 3</a>).</li>
-    <li><strong>Datum och temperaturer.</strong> Dagen då temperaturen ändrades och vilken temperatur bastuerna
-      hade före och efter, till exempel ur appen <abbr class="ord" tabindex="0" data-forklaring="MySentio är appen som visar temperaturen i bastuerna just nu. Den sparar ingen historik.">MySentio</abbr>.</li>
-    <li><strong>En ändring i taget.</strong> Ändras bastutemperaturen och duschandet vid olika tillfällen går
-      effekterna att skilja åt.</li>
+    <li><strong>Avläsning av bastumätarna varje måndag.</strong> Då kan bastuerna jämföras för sig, utan
+      restaurangens variation.</li>
+    <li><strong>Timvärden för bastuaggregaten och varmvattnet, på distans.</strong></li>
+    <li><strong>Fler dygn utan helger.</strong> Om fyra veckor ligger gränsen runt <span id="k-jan">–</span> kWh
+      per dygn (<a href="#Tabell3">Tabell 3</a>).</li>
+    <li><strong>Temperaturer.</strong> Vilken temperatur bastuerna hade före och efter, till exempel ur appen
+      <abbr class="ord" tabindex="0" data-forklaring="MySentio är appen som visar temperaturen i bastuerna just nu. Den sparar ingen historik.">MySentio</abbr>.</li>
   </ul>
 
   <h2 id="sa-ar-det-raknat">Så är det räknat</h2>
   <ul>
-    <li>Dygnets el summeras ur timvärdena. Utetemperaturen är dygnets medelvärde ur samma fil. Ursprunget för
+    <li>Dygnets el summeras ur tim- och kvartsvärdena. Utetemperaturen är dygnets medelvärde ur samma fil. Ursprunget för
       temperaturen anges inte i filen.</li>
     <li>Bastumätarnas uppskattning (<a href="#Tabell4">Tabell 4</a>) använder sambandet mellan månadens bastuel och
       utetemperaturen januari–november, och antar att det gällde fram till 17 december.</li>
     <li>Modellen anpassas på alla <span id="r-n">–</span> dygn, med steget som en egen variabel. Samma modell
       körs för tre mått och tre startdagar (<a href="#Tabell2">Tabell 2</a>).</li>
-    <li>I <a href="#Diagram3">Diagram 3</a> anpassas modellen bara på dygnen före den 16 december, och jämförs
-      sedan med 16–25 december.</li>
+    <li>I <a href="#Diagram3">Diagram 3</a> anpassas modellen bara på dygnen före den 15 december, och jämförs
+      sedan med 15–31 december.</li>
     <li>Gränserna i <a href="#Tabell3">Tabell 3</a> för fler dygn är en uppskattning: osäkerheten följer
       antalet dygn efter ändringen.</li>
     <li>Beräkningen ligger i <code>analys.py</code> med tester (<code>test_analys.py</code>), och kan köras om när
@@ -282,25 +293,29 @@
   <ul class="kallor">
     <li id="ref-restaurangen">Bjerreds Saltsjöbad (2026a) <em>Restaurangen</em> [webbsida]. Tillgänglig:
       <a href="https://bjerredskallbadhus.se/restaurangen-ny/" target="_blank" rel="noopener">https://bjerredskallbadhus.se/restaurangen-ny/</a>
-      (hämtad 2026-12-23). <em>(Öppettider, abonnerade kvällar och julmiddag.)</em></li>
+      (hämtad 2027-01-02). <em>(Öppettider, även under julveckan, abonnerade kvällar och julmiddag.)</em></li>
     <li id="ref-bastusidan">Bjerreds Saltsjöbad (2026b) <em>Temperaturen i bastun och elen</em> [webbsida]. Tillgänglig:
       <a href="../bastu/index.html">https://kentlundgren.github.io/Bjerred-el/temperatur/bastu/</a>.
       <em>(Väntad effekt av en grad i bastun: 190–300 kWh per månad.)</em></li>
-    <li id="ref-avlasning">Bjerreds Saltsjöbad (2026c) <em>Avläsningar av bastuaggregatens och varmvattnets mätare, 1 och 26 december 2026</em> [egna avläsningar, dam 77 444 och 82 207,79 kWh, herr 88 482 och 93 081,40 kWh, varmvatten 699 526 och 702 772 kWh].
+    <li id="ref-avlasning">Bjerreds Saltsjöbad (2026c) <em>Avläsningar av bastuaggregatens och varmvattnets mätare, 1–31 december 2026</em> [egna avläsningar; 1 december: dam 77 444, herr 88 482 kWh; 26 december: dam 82 207,79, herr 93 081,40 kWh; 31 december kl. 15: dam 83 227,83, herr 94 238,19 kWh; uppräknat till månadsskiftet: dam 83 260, herr 94 272 kWh; varmvatten 699 526 och uppräknat 703 631 kWh].
       <em>(Underlag för Tabell 4.)</em></li>
-    <li id="ref-nyhetsbrev">Föreningen Bjerreds Saltsjöbad (2026) <em>Åtgärder mot höga elkostnader</em> [nyhetsbrev, 2026-12-17]. Tillgänglig:
+    <li id="ref-nyhetsbrev">Föreningen Bjerreds Saltsjöbad (2026a) <em>Åtgärder mot höga elkostnader</em> [nyhetsbrev, 2026-12-17]. Tillgänglig:
       <a href="https://mailchi.mp/9ca8ac56c3e7/vlkomna-till-rsmte-den-25-mars-8342622" target="_blank" rel="noopener">https://mailchi.mp/9ca8ac56c3e7/vlkomna-till-rsmte-den-25-mars-8342622</a>
       (hämtad 2026-12-23). <em>(Sänkt bastutemperatur och kortare duschar.)</em></li>
-    <li id="ref-kraftringen">Kraftringen (2026) <em>Elförbrukning och utomhustemperatur per timme, Parkallén 15, Bjärred, 1 november–25 december 2026</em> [Excelfiler]. Tillgänglig:
+    <li id="ref-webbsidan">Föreningen Bjerreds Saltsjöbad (2026b) <em>Åtgärder mot höga elpriser</em> [webbsida, 2026-12-15]. Tillgänglig:
+      <a href="https://bjerredskallbadhus.se/atgarder-mot-hoga-elpriser/" target="_blank" rel="noopener">https://bjerredskallbadhus.se/atgarder-mot-hoga-elpriser/</a>
+      (hämtad 2027-01-02). <em>(Sänkt bastutemperatur och kortare duschar.)</em></li>
+    <li id="ref-kraftringen">Kraftringen (2026) <em>Elförbrukning och utomhustemperatur per timme och kvart, Parkallén 15, Bjärred, 1 november–31 december 2026</em> [Excelfiler]. Tillgänglig:
       <a href="https://github.com/kentlundgren/Bjerred-el/blob/main/Kraftringen/Forbrukning/El%20-%20Parkall%C3%A9n%2015%2C%20Bj%C3%A4rred_Nov_26_Dec_2026_med_utomhustemp.xlsx" target="_blank" rel="noopener">timfilen</a> och
-      <a href="https://github.com/kentlundgren/Bjerred-el/blob/main/Kraftringen/Forbrukning/El%20-%20Parkall%C3%A9n%2015%2C%20Bj%C3%A4rred_Nov_26_Dec_2026_kvartar_med_utomhustemp.xlsx" target="_blank" rel="noopener">kvartsfilen</a> på GitHub.
+      <a href="https://github.com/kentlundgren/Bjerred-el/blob/main/Kraftringen/Forbrukning/El%20-%20Parkall%C3%A9n%2015%2C%20Bj%C3%A4rred_Nov_26_Dec_2026_kvartar_med_utomhustemp.xlsx" target="_blank" rel="noopener">kvartsfilen</a> för november och
+      <a href="https://github.com/kentlundgren/Bjerred-el/blob/main/Kraftringen/Forbrukning/El%20-%20Parkall%C3%A9n%2015%2C%20Bj%C3%A4rred_hela_Dec_2026_kvartar_med_utomhustemp.xlsx" target="_blank" rel="noopener">kvartsfilen för hela december</a> på GitHub.
       <em>(Underlag för alla siffror om elen och utetemperaturen.)</em></li>
     <li id="ref-openmeteo">Open-Meteo (u.å.) <em>Historical Weather API</em> [webbtjänst]. Tillgänglig:
       <a href="https://open-meteo.com/en/docs/historical-weather-api" target="_blank" rel="noopener">https://open-meteo.com/en/docs/historical-weather-api</a>
       (hämtad 2026-12-26). <em>(Jämförelse av utetemperaturen: timvärden för Bjärred 1996–2026.)</em></li>
   </ul>
 
-  <footer><p>Version 1.5 · 2026-12-26 · Kent Lundgren</p></footer>
+  <footer><p>Version 2.1 · 2027-01-02 · Kent Lundgren</p></footer>
 </main>
 
 <div id="meddelande" class="meddelande" role="status" hidden></div>
@@ -321,14 +336,14 @@
       </div>
       <div class="tech-card">
         <h4>Siffrorna räknas i Python</h4>
-        <p><code>analys.py</code> läser Kraftringens timfil, räknar modellen och skriver <code>resultat.js</code>. Sidan visar bara resultatet. 15 tester kontrollerar bland annat dygnssummorna mot en separat dygnsfil.</p>
+        <p><code>analys.py</code> läser Kraftringens filer, räknar modellen och skriver <code>resultat.js</code>. Sidan visar bara resultatet. Testerna kontrollerar bland annat dygnssummorna mot en separat dygnsfil.</p>
       </div>
     </div>
     <h3>Metoden</h3>
     <div class="tech-grid">
       <div class="tech-card">
         <h4>Start vald ur en källa</h4>
-        <p>Den 17 december är dagen nyhetsbrevet om sänkt värme skickades. Datumet är inte sökt fram ur mätvärdena, eftersom en brytpunkt som letas upp i datan lätt blir ett slumpfynd.</p>
+        <p>Den 17 december är dagen nyhetsbrevet om sänkt värme skickades (webbsidan är daterad den 15). Datumet är inte sökt fram ur mätvärdena, eftersom en brytpunkt som letas upp i datan lätt blir ett slumpfynd.</p>
       </div>
       <div class="tech-card">
         <h4>Gränsen för vad som syns</h4>
