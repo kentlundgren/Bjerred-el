@@ -12,6 +12,7 @@
      UPPDATERING 2027-01-02: delningsbild med Diagram 5 (og-oppettider.jpg). Version 2.3.
      UPPDATERING 2027-01-02: det väntade värdet för 31 december sänkt för bastuns tidiga stängning. Version 2.4.
      UPPDATERING 2027-01-02: nyårsaftons tidiga stängning sammanfattad i inledningen, per kväll och per timme. Version 2.5.
+     UPPDATERING 2027-01-02: omkring 35 kWh och cirka 120 kr per timme för bastun och varmvattnet. Version 2.6.
      Siffrorna kommer ur resultat.js, som analys.py räknar fram ur Kraftringens tim- och kvartsvärden. -->
 <head>
   <meta charset="utf-8">
@@ -59,7 +60,9 @@
     än en vanlig söndagskväll, alltså omkring <strong><span id="sa-timme">–</span> kWh per timme</strong>. Mest i början,
     ungefär <span id="sa-forsta">–</span> kWh kl. 17–18, och minst sista timmen, ungefär <span id="sa-sista">–</span> kWh
     kl. 21–22. Det bygger på en enda kväll, så se det som en fingervisning. Eventuell extra el för att värma upp
-    bastun nästa morgon är inte med. <a href="#nyar">Så är det jämfört</a>.</p>
+    bastun nästa morgon är inte med. En överslagsräkning ur bastuns och varmvattnets egna mätare ger ungefär samma
+    sak. <strong>Räkna med omkring 35 kWh per timme</strong>, vilket är <strong>cirka 120 kr exkl. moms</strong> med
+    novembers rörliga elpriser. <a href="#nyar">Så är det räknat</a>.</p>
 
   <div class="nyckeltal">
     <div><span class="stort" id="n-efter">–</span>dygn efter 17 december</div>
@@ -78,7 +81,7 @@
   <h2 id="underlag">Underlaget</h2>
   <p>Underlaget är Kraftringens värden för anläggningens huvudmätare, med utetemperatur, från 1 november till
     <span id="u-sista">–</span> 2026: <span id="u-dygn">–</span> hela dygn
-    (<a href="#ref-kraftringen">Kraftringen, 2026</a>). November kommer ur timvärden och december ur kvartsvärden.
+    (<a href="#ref-kraftringen">Kraftringen, 2026a</a>). November kommer ur timvärden och december ur kvartsvärden.
     Mätaren omfattar badet, restaurangen och varmvattnet tillsammans. Decembers värden blir
     <span id="u-huvud">–</span> kWh, vilket stämmer med avläsningen av huvudmätaren, 29 061 kWh. Restaurangen hade
     egna öppettider under julveckan (<a href="#ref-restaurangen">Bjerreds Saltsjöbad, 2026a</a>): stängt 24–25
@@ -300,6 +303,13 @@
     <span id="st-mantis">–</span> kWh). Det väntade värdet för 31 december i <a href="#Diagram3">Diagram 3</a> och i
     modellen är sänkt med <span id="st-son2">–</span> kWh. Det är en jämförelse av en enda kväll, och antalet badare
     spelar också in.</p>
+  <p id="timkostnad">En annan väg är mätarna: bastuaggregaten drog 374 och varmvattnet 132 kWh per dygn i december.
+    Delat på cirka 15 timmar blir det ungefär 25 och 9, tillsammans 34 kWh per timme. Det gäller bastun och
+    varmvattnet, inte restaurangen. Priset per kWh är ännu inte känt för december. I november var de rörliga posterna
+    3,52 kr per kWh exkl. moms: spotpris 277,69 öre, energiskatt 36,00, elöverföring 29,88 och rörliga kostnader och
+    påslag 8,09 (<a href="#ref-faktura">Kraftringen, 2026b</a>). 35 kWh kostar då cirka 120 kr. Fasta avgifter är
+    inte med, eftersom de inte minskar av kortare öppettid, och priset en viss timme kan vara högre eller lägre än
+    månadens snitt.</p>
 
   <h2 id="utlasa">Vad som går att utläsa, och vad som inte går</h2>
   <p><strong>Det går att säga:</strong></p>
@@ -362,17 +372,20 @@
     <li id="ref-webbsidan">Föreningen Bjerreds Saltsjöbad (2026b) <em>Åtgärder mot höga elpriser</em> [webbsida, 2026-12-15]. Tillgänglig:
       <a href="https://bjerredskallbadhus.se/atgarder-mot-hoga-elpriser/" target="_blank" rel="noopener">https://bjerredskallbadhus.se/atgarder-mot-hoga-elpriser/</a>
       (hämtad 2027-01-02). <em>(Sänkt bastutemperatur och kortare duschar.)</em></li>
-    <li id="ref-kraftringen">Kraftringen (2026) <em>Elförbrukning och utomhustemperatur per timme och kvart, Parkallén 15, Bjärred, 1 november–31 december 2026</em> [Excelfiler]. Tillgänglig:
+    <li id="ref-kraftringen">Kraftringen (2026a) <em>Elförbrukning och utomhustemperatur per timme och kvart, Parkallén 15, Bjärred, 1 november–31 december 2026</em> [Excelfiler]. Tillgänglig:
       <a href="https://github.com/kentlundgren/Bjerred-el/blob/main/Kraftringen/Forbrukning/El%20-%20Parkall%C3%A9n%2015%2C%20Bj%C3%A4rred_Nov_26_Dec_2026_med_utomhustemp.xlsx" target="_blank" rel="noopener">timfilen</a> och
       <a href="https://github.com/kentlundgren/Bjerred-el/blob/main/Kraftringen/Forbrukning/El%20-%20Parkall%C3%A9n%2015%2C%20Bj%C3%A4rred_Nov_26_Dec_2026_kvartar_med_utomhustemp.xlsx" target="_blank" rel="noopener">kvartsfilen</a> för november och
       <a href="https://github.com/kentlundgren/Bjerred-el/blob/main/Kraftringen/Forbrukning/El%20-%20Parkall%C3%A9n%2015%2C%20Bj%C3%A4rred_hela_Dec_2026_kvartar_med_utomhustemp.xlsx" target="_blank" rel="noopener">kvartsfilen för hela december</a> på GitHub.
       <em>(Underlag för alla siffror om elen och utetemperaturen.)</em></li>
+    <li id="ref-faktura">Kraftringen (2026b) <em>Faktura 3228066506, elnät och elhandel, november 2026</em> [faktura, PDF]. Tillgänglig:
+      <a href="https://github.com/kentlundgren/Bjerred-el/blob/main/Kraftringen/Fakturor/202611_Kraftringen_Nov_2026_3228066506.pdf" target="_blank" rel="noopener">fakturan på GitHub</a>.
+      <em>(Priset per kWh i räkneexemplet.)</em></li>
     <li id="ref-openmeteo">Open-Meteo (u.å.) <em>Historical Weather API</em> [webbtjänst]. Tillgänglig:
       <a href="https://open-meteo.com/en/docs/historical-weather-api" target="_blank" rel="noopener">https://open-meteo.com/en/docs/historical-weather-api</a>
       (hämtad 2026-12-26). <em>(Jämförelse av utetemperaturen: timvärden för Bjärred 1996–2026.)</em></li>
   </ul>
 
-  <footer><p>Version 2.5 · 2027-01-02 · Kent Lundgren</p></footer>
+  <footer><p>Version 2.6 · 2027-01-02 · Kent Lundgren</p></footer>
 </main>
 
 <div id="meddelande" class="meddelande" role="status" hidden></div>

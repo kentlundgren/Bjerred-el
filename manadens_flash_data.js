@@ -41,7 +41,9 @@ window.MANADENS_FLASH = [
         'anläggningen. En liten minskning kan gömma sig i den vanliga variationen mellan dygnen.',
       'Kortare öppettid märks. På nyårsafton stängde bastun kl. 17 i stället för kl. 22. Under de fem timmarna gick det åt ' +
         'ungefär 165 kWh mindre än en vanlig söndagskväll, alltså omkring 33 kWh per timme. Det bygger på en enda kväll, ' +
-        'så se det som en fingervisning. Eventuell extra el för att värma upp bastun nästa morgon är inte med.'
+        'så se det som en fingervisning. Eventuell extra el för att värma upp bastun nästa morgon är inte med.',
+      'Tumregel: räkna med att bastun och varmvattnet drar omkring 35 kWh per timme. Med novembers rörliga elpriser är det ' +
+        'cirka 120 kr per timme, exkl. moms. Decembers pris är inte klart än.'
     ],
     lar: 'kWh (kilowattimme) är mängden el, det som vi betalar för. En apparat på 1 kW som är på i en timme använder 1 kWh.',
     lank: { text: 'Syns sänkningen av bastutemperaturen i elen?', href: 'temperatur/bastu_sankning/index.html' },
